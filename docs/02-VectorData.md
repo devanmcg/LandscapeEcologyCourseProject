@@ -89,7 +89,7 @@ ggplot() + theme_bw() +
           fill = 'lightgreen') 
 ```
 
-<img src="02-VectorData_files/figure-html/unnamed-chunk-4-1.png" alt="" width="672" />
+![](02-VectorData_files/figure-epub3/unnamed-chunk-4-1.png)<!-- -->
 
 You can also plot the tracts over the map you made in Week 1. 
 Seeing linear features like roads and waterways helps explain why a number of different tracts have the same name: 
@@ -210,7 +210,7 @@ padus_sf %>%
    geom_sf(data = aoi_sf, fill = NA) 
 ```
 
-<img src="02-VectorData_files/figure-html/PownalTractsMap-1.png" alt="" width="672" />
+![](02-VectorData_files/figure-epub3/PownalTractsMap-1.png)<!-- -->
 
 The map shows two tracts on the east side of the landscape. 
 But the dataset lists three tracts. 
@@ -227,7 +227,7 @@ padus_sf %>%
   facet_wrap(~Name) # split map by tract names
 ```
 
-<img src="02-VectorData_files/figure-html/unnamed-chunk-8-1.png" alt="" width="672" />
+![](02-VectorData_files/figure-epub3/unnamed-chunk-8-1.png)<!-- -->
 
 The "Allen Road" designation appears to be redundant---the "Pownal Municipal Woodlot" consists of two tracts, not three. 
 So as to not overestimate the area in the landscape owned by municipalities, it is best to filter the redundant tract out. 
@@ -272,7 +272,7 @@ padus_sf %>%
 ```
 
 <div class="figure">
-<img src="02-VectorData_files/figure-html/RRCT-1.png" alt="Potentially redundant tracts in the PAD-US database." width="672" />
+<img src="02-VectorData_files/figure-epub3/RRCT-1.png" alt="Potentially redundant tracts in the PAD-US database."  />
 <p class="caption">(\#fig:RRCT)Potentially redundant tracts in the PAD-US database.</p>
 </div>
 
@@ -363,7 +363,7 @@ padus_sf %>%
 ```
 
 <div class="figure">
-<img src="02-VectorData_files/figure-html/dissolvedPGH-1.png" alt="The Pisgah Hill Preserve as a single multipolygon feature following data clean-up and dissolve." width="672" />
+<img src="02-VectorData_files/figure-epub3/dissolvedPGH-1.png" alt="The Pisgah Hill Preserve as a single multipolygon feature following data clean-up and dissolve."  />
 <p class="caption">(\#fig:dissolvedPGH)The Pisgah Hill Preserve as a single multipolygon feature following data clean-up and dissolve.</p>
 </div>
 
@@ -571,7 +571,7 @@ ggplot() + theme_void(14) +
 ```
 
 <div class="figure">
-<img src="02-VectorData_files/figure-html/unnamed-chunk-21-1.png" alt="Original AOI in darkred, 10k buffered AOI in green, with two urban areas." width="672" />
+<img src="02-VectorData_files/figure-epub3/unnamed-chunk-21-1.png" alt="Original AOI in darkred, 10k buffered AOI in green, with two urban areas."  />
 <p class="caption">(\#fig:unnamed-chunk-21)Original AOI in darkred, 10k buffered AOI in green, with two urban areas.</p>
 </div>
 
@@ -616,7 +616,7 @@ ggplot() + theme_void(14) +
 ```
 
 <div class="figure">
-<img src="02-VectorData_files/figure-html/unnamed-chunk-24-1.png" alt="A tiny sliver of Gray, ME falls within the original AOI (red square), and could be a potential entity identified as an Interested or Affected Party in the landscape." width="672" />
+<img src="02-VectorData_files/figure-epub3/unnamed-chunk-24-1.png" alt="A tiny sliver of Gray, ME falls within the original AOI (red square), and could be a potential entity identified as an Interested or Affected Party in the landscape."  />
 <p class="caption">(\#fig:unnamed-chunk-24)A tiny sliver of Gray, ME falls within the original AOI (red square), and could be a potential entity identified as an Interested or Affected Party in the landscape.</p>
 </div>
 
@@ -660,7 +660,7 @@ ggplot() + theme_void(14) +
 ```
 
 <div class="figure">
-<img src="02-VectorData_files/figure-html/unnamed-chunk-27-1.png" alt="Three school districts within the original AOI (red square)." width="672" />
+<img src="02-VectorData_files/figure-epub3/unnamed-chunk-27-1.png" alt="Three school districts within the original AOI (red square)."  />
 <p class="caption">(\#fig:unnamed-chunk-27)Three school districts within the original AOI (red square).</p>
 </div>
 

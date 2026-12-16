@@ -262,7 +262,7 @@ ggplot() + theme_bw() +
 ```
 
 <div class="figure" style="text-align: center">
-<img src="01-AdoptALandscape_files/figure-html/unnamed-chunk-11-1.png" alt="The square AOI as it appears when plotted." width="50%" />
+<img src="01-AdoptALandscape_files/figure-epub3/unnamed-chunk-11-1.png" alt="The square AOI as it appears when plotted." width="50%" />
 <p class="caption">(\#fig:unnamed-chunk-11)The square AOI as it appears when plotted.</p>
 </div>
 
