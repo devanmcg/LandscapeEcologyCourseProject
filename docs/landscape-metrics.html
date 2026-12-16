@@ -268,7 +268,7 @@ div.csl-indent {
 <div id="getting-started" class="section level2 hasAnchor" number="6.1">
 <h2><span class="header-section-number">6.1</span> Getting started<a href="landscape-metrics.html#getting-started" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div class="sourceCode" id="cb91"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb91-1"><a href="landscape-metrics.html#cb91-1" tabindex="-1"></a><span class="co"># load this week&#39;s packages</span></span>
-<span id="cb91-2"><a href="landscape-metrics.html#cb91-2" tabindex="-1"></a>  pacman<span class="sc">::</span><span class="fu">p_load</span>(tidyverse, sf, terra, tidyterra, landscapemetrics, spatialEco)</span></code></pre></div>
+<span id="cb91-2"><a href="landscape-metrics.html#cb91-2" tabindex="-1"></a>  pacman<span class="sc">::</span><span class="fu">p_load</span>(tidyverse, sf, terra, tidyterra, landscapemetrics)</span></code></pre></div>
 <p>Load land cover data for the example landscape:</p>
 <div class="sourceCode" id="cb92"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb92-1"><a href="landscape-metrics.html#cb92-1" tabindex="-1"></a>lc_sr <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">&#39;./NLCD.tif&#39;</span>)</span></code></pre></div>
 <p>Ensure the landscape is compatible with <code>landscapemetrics</code>, especially that it has a meters-based projection:</p>

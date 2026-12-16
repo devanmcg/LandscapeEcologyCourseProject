@@ -48,7 +48,7 @@ plot(lc_sr)
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-epub3/lcaoiplot-1.png" alt="Land cover data for the AOI from the National Land Cover Database plotted with the base plot function. Note that the default CRS for the NLCD gives this plot a major rotation to align data from the extreme east of the country (Maine) with North in a map projection centered over the US."  />
+<img src="03-RasterData_files/figure-html/lcaoiplot-1.png" alt="Land cover data for the AOI from the National Land Cover Database plotted with the base plot function. Note that the default CRS for the NLCD gives this plot a major rotation to align data from the extreme east of the country (Maine) with North in a map projection centered over the US." width="672" />
 <p class="caption">(\#fig:lcaoiplot)Land cover data for the AOI from the National Land Cover Database plotted with the base plot function. Note that the default CRS for the NLCD gives this plot a major rotation to align data from the extreme east of the country (Maine) with North in a map projection centered over the US.</p>
 </div>
       
@@ -64,7 +64,7 @@ ggplot() + theme_void() +
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-epub3/lcaoigg-1.png" alt="Land cover data for the AOI from the National Land Cover Database plotted with a tidyterra geom. Note the projection correction and the AOI overlay (dark outline)."  />
+<img src="03-RasterData_files/figure-html/lcaoigg-1.png" alt="Land cover data for the AOI from the National Land Cover Database plotted with a tidyterra geom. Note the projection correction and the AOI overlay (dark outline)." width="672" />
 <p class="caption">(\#fig:lcaoigg)Land cover data for the AOI from the National Land Cover Database plotted with a tidyterra geom. Note the projection correction and the AOI overlay (dark outline).</p>
 </div>
 
@@ -88,7 +88,7 @@ lc_sf %>%
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-epub3/lcaoivec-1.png" alt="Land cover data converted from raster to vector and plotted with geom\_sf."  />
+<img src="03-RasterData_files/figure-html/lcaoivec-1.png" alt="Land cover data converted from raster to vector and plotted with geom\_sf." width="672" />
 <p class="caption">(\#fig:lcaoivec)Land cover data converted from raster to vector and plotted with geom\_sf.</p>
 </div>
 
@@ -175,7 +175,7 @@ ggplot() + theme_void() +
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-epub3/PinelandLC-1.png" alt="Map of land cover classifications for Pineland Public Land, a state park near Unity Environmental University."  />
+<img src="03-RasterData_files/figure-html/PinelandLC-1.png" alt="Map of land cover classifications for Pineland Public Land, a state park near Unity Environmental University." width="672" />
 <p class="caption">(\#fig:PinelandLC)Map of land cover classifications for Pineland Public Land, a state park near Unity Environmental University.</p>
 </div>
 
@@ -250,7 +250,7 @@ pacman::p_load(spatialEco) # provides sf_dissolve() shortcut function
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-epub3/unnamed-chunk-5-1.png" alt="Land cover classifications for two conservation areas near Unity Environmental University: Pineland state park, and the Pisgah Hill private/NGO nature reserve."  />
+<img src="03-RasterData_files/figure-html/unnamed-chunk-5-1.png" alt="Land cover classifications for two conservation areas near Unity Environmental University: Pineland state park, and the Pisgah Hill private/NGO nature reserve." width="672" />
 <p class="caption">(\#fig:unnamed-chunk-5)Land cover classifications for two conservation areas near Unity Environmental University: Pineland state park, and the Pisgah Hill private/NGO nature reserve.</p>
 </div>
 
@@ -310,7 +310,7 @@ Here the proportions of each landscape are calculated and presented as a bar gra
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-epub3/PropBarGraph-1.png" alt="Proportion of two conservation areas near Unity Environmental University assigned to four land cover types in the NLCD."  />
+<img src="03-RasterData_files/figure-html/PropBarGraph-1.png" alt="Proportion of two conservation areas near Unity Environmental University assigned to four land cover types in the NLCD." width="576" />
 <p class="caption">(\#fig:PropBarGraph)Proportion of two conservation areas near Unity Environmental University assigned to four land cover types in the NLCD.</p>
 </div>
 
@@ -453,7 +453,7 @@ When multiple layers are stored in a single spatRaster object, `plot` automatica
   plot(ndvi)
 ```
 
-![](03-RasterData_files/figure-epub3/unnamed-chunk-12-1.png)<!-- -->
+<img src="03-RasterData_files/figure-html/unnamed-chunk-12-1.png" alt="" width="672" />
 
 These NDVI data are what we ultimately wanted; while data so far have been stashed in the temp folder, now we can properly write the multi-layer NDVI raster to the local disk: 
 
@@ -492,7 +492,7 @@ pp_lc %>%
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-epub3/CatLandClassesGG-1.png" alt="Categorical land cover classifications for two conservation areas near Unity Environmental University."  />
+<img src="03-RasterData_files/figure-html/CatLandClassesGG-1.png" alt="Categorical land cover classifications for two conservation areas near Unity Environmental University." width="576" />
 <p class="caption">(\#fig:CatLandClassesGG)Categorical land cover classifications for two conservation areas near Unity Environmental University.</p>
 </div>
 
@@ -565,7 +565,7 @@ pp_lc_sum %>%
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-epub3/NDVItypes-1.png" alt="Seasonal trends in NDVI values for three forest types in two conservation areas near Unity Environmental University."  />
+<img src="03-RasterData_files/figure-html/NDVItypes-1.png" alt="Seasonal trends in NDVI values for three forest types in two conservation areas near Unity Environmental University." width="768" />
 <p class="caption">(\#fig:NDVItypes)Seasonal trends in NDVI values for three forest types in two conservation areas near Unity Environmental University.</p>
 </div>
 
