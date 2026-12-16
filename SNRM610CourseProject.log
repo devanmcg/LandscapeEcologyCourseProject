@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.12.7)  7 DEC 2026 12:36
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.12.7)  15 DEC 2026 18:03
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -759,11 +759,29 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 84.
 )
 \Hy@SectionHShift=\skip72
-) (C:\Users\devan\AppData\Local\Programs\MiKTeX\tex/latex/bookmark\bookmark.sty
+) (C:\Users\devan\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+(C:\Users\devan\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+)
+\Gm@cnth=\count343
+\Gm@cntv=\count344
+\c@Gm@tempcnt=\count345
+\Gm@bindingoffset=\dimen196
+\Gm@wd@mp=\dimen197
+\Gm@odd@mp=\dimen198
+\Gm@even@mp=\dimen199
+\Gm@layoutwidth=\dimen256
+\Gm@layoutheight=\dimen257
+\Gm@layouthoffset=\dimen258
+\Gm@layoutvoffset=\dimen259
+\Gm@dimlist=\toks35
+(C:\Users\devan\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\devan\AppData\Local\Programs\MiKTeX\tex/latex/bookmark\bookmark.sty
 Package: bookmark 2026-05-21 v1.32 PDF bookmarks (HO)
 (C:\Users\devan\AppData\Local\Programs\MiKTeX\tex/latex/bookmark\bkm-xetex.def
 File: bkm-xetex.def 2026-05-21 v1.32 bookmark driver for xetex (HO)
-\BKM@id=\count343
+\BKM@id=\count346
 )) (C:\Users\devan\AppData\Local\Programs\MiKTeX\tex/latex/xurl\xurl.sty
 Package: xurl 2022/01/09 v 0.10 modify URL breaks
 ) (SNRM610CourseProject.aux
@@ -773,40 +791,40 @@ LaTeX Warning: Label `tab:unnamed-chunk-9' multiply defined.
 )
 \openout1 = `SNRM610CourseProject.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 153.
+LaTeX Font Info:    ... okay on input line 153.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 153.
+LaTeX Font Info:    ... okay on input line 153.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 153.
+LaTeX Font Info:    ... okay on input line 153.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 153.
+LaTeX Font Info:    ... okay on input line 153.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 153.
+LaTeX Font Info:    ... okay on input line 153.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 153.
+LaTeX Font Info:    ... okay on input line 153.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 153.
+LaTeX Font Info:    ... okay on input line 153.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 153.
+LaTeX Font Info:    ... okay on input line 153.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 153.
+LaTeX Font Info:    ... okay on input line 153.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 153.
+LaTeX Font Info:    ... okay on input line 153.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/lmr/m/n --> TU/lmr/m/n on input line 151.
+(Font)                  OT1/lmr/m/n --> TU/lmr/m/n on input line 153.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/lmr/m/it --> TU/lmr/m/it on input line 151.
+(Font)                  OT1/lmr/m/it --> TU/lmr/m/it on input line 153.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/lmr/bx/n --> TU/lmr/bx/n on input line 151.
+(Font)                  OT1/lmr/bx/n --> TU/lmr/bx/n on input line 153.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/lmss/m/n --> TU/lmss/m/n on input line 151.
+(Font)                  OT1/lmss/m/n --> TU/lmss/m/n on input line 153.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/lmss/bx/n --> TU/lmss/bx/n on input line 151.
+(Font)                  OT1/lmss/bx/n --> TU/lmss/bx/n on input line 153.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/lmtt/m/n --> TU/lmtt/m/n on input line 151.
+(Font)                  OT1/lmtt/m/n --> TU/lmtt/m/n on input line 153.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/lmtt/m/n --> TU/lmtt/bx/n on input line 151.
+(Font)                  OT1/lmtt/m/n --> TU/lmtt/bx/n on input line 153.
 
 Package fontspec Info: 
 (fontspec)             latinmodern-math scale = 0.9999964596882403.
@@ -837,7 +855,7 @@ pt=math;language=dflt;"
 pt=math;language=dflt;"
 
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(0)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 151.
+(Font)              scaled to size 10.0pt on input line 153.
 
 Package fontspec Info: 
 (fontspec)             latinmodern-math scale = 0.9999964596882403.
@@ -880,18 +898,18 @@ ath.otf]/OT:script=math;language=dflt;+ssty=1;"
 pt=math;language=dflt;"
 
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 151.
+(Font)              scaled to size 10.0pt on input line 153.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 151.
+(Font)              `operators' in the math version `normal' on input line 153.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  OT1/lmr/m/n --> TU/latinmodern-math.otf(1)/m/n on input
- line 151.
+ line 153.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 151.
+(Font)              `operators' in the math version `bold' on input line 153.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  OT1/lmr/bx/n --> TU/latinmodern-math.otf(1)/b/n on inpu
-t line 151.
+t line 153.
 
 Package fontspec Info: 
 (fontspec)             latinmodern-math scale = 0.9999964596882403.
@@ -965,15 +983,15 @@ ript=math;language=dflt;"<6-8.5>s*[1.000096459334209]"[latinmodern-math.otf]/OT
 t=math;language=dflt;"
 
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
-(Font)              `symbols' in the math version `normal' on input line 151.
+(Font)              `symbols' in the math version `normal' on input line 153.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
 (Font)                  OMS/lmsy/m/n --> TU/latinmodern-math.otf(2)/m/n on inpu
-t line 151.
+t line 153.
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
-(Font)              `symbols' in the math version `bold' on input line 151.
+(Font)              `symbols' in the math version `bold' on input line 153.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
 (Font)                  OMS/lmsy/b/n --> TU/latinmodern-math.otf(2)/b/n on inpu
-t line 151.
+t line 153.
 
 Package fontspec Info: 
 (fontspec)             latinmodern-math scale = 0.9999964596882403.
@@ -1042,23 +1060,23 @@ pt=math;language=dflt;"
 
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
 (Font)              `largesymbols' in the math version `normal' on input line 1
-51.
+53.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
 (Font)                  OMX/lmex/m/n --> TU/latinmodern-math.otf(3)/m/n on inpu
-t line 151.
+t line 153.
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
-(Font)              `largesymbols' in the math version `bold' on input line 151
+(Font)              `largesymbols' in the math version `bold' on input line 153
 .
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
 (Font)                  OMX/lmex/m/n --> TU/latinmodern-math.otf(3)/b/n on inpu
-t line 151.
-LaTeX Info: Redefining \microtypecontext on input line 151.
-Package microtype Info: Applying patch `item' on input line 151.
-Package microtype Info: Applying patch `toc' on input line 151.
-Package microtype Info: Applying patch `eqnum' on input line 151.
-Package microtype Info: Applying patch `footnote' on input line 151.
-Package microtype Info: Applying patch `verbatim' on input line 151.
-LaTeX Info: Redefining \microtypesetup on input line 151.
+t line 153.
+LaTeX Info: Redefining \microtypecontext on input line 153.
+Package microtype Info: Applying patch `item' on input line 153.
+Package microtype Info: Applying patch `toc' on input line 153.
+Package microtype Info: Applying patch `eqnum' on input line 153.
+Package microtype Info: Applying patch `footnote' on input line 153.
+Package microtype Info: Applying patch `verbatim' on input line 153.
+LaTeX Info: Redefining \microtypesetup on input line 153.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using protrusion set `basicmath'.
 Package microtype Info: No adjustment of tracking.
@@ -1070,38 +1088,72 @@ nRoman.cfg
 File: mt-LatinModernRoman.cfg 2026/02/26 v1.2 microtype config. file: Latin Mod
 ern Roman (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 151.
+Package hyperref Info: Link coloring OFF on input line 153.
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+*geometry* verbose mode - [ preamble ] result:
+* driver: xetex
+* paper: <default>
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: twoside 
+* h-part:(L,W,R)=(85.35826pt, 443.57848pt, 85.35826pt)
+* v-part:(T,H,B)=(85.35826pt, 624.25346pt, 85.35826pt)
+* \paperwidth=614.295pt
+* \paperheight=794.96999pt
+* \textwidth=443.57848pt
+* \textheight=624.25346pt
+* \oddsidemargin=13.08827pt
+* \evensidemargin=13.08827pt
+* \topmargin=-16.97922pt
+* \headheight=12.0pt
+* \headsep=18.06749pt
+* \topskip=10.0pt
+* \footskip=25.29494pt
+* \marginparwidth=125.0pt
+* \marginparsep=7.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidetrue
+* \@mparswitchtrue
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 12.0pt on input line 153.
+(Font)              scaled to size 12.0pt on input line 155.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 8.0pt on input line 153.
+(Font)              scaled to size 8.0pt on input line 155.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 6.0pt on input line 153.
+(Font)              scaled to size 6.0pt on input line 155.
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
-53.
+55.
 (C:\Users\devan\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 12.0011pt on input line 153.
+(Font)              scaled to size 12.0011pt on input line 155.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 8.00073pt on input line 153.
+(Font)              scaled to size 8.00073pt on input line 155.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.00055pt on input line 153.
+(Font)              scaled to size 6.00055pt on input line 155.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 11.99872pt on input line 153.
+(Font)              scaled to size 11.99872pt on input line 155.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 7.99915pt on input line 153.
+(Font)              scaled to size 7.99915pt on input line 155.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 5.99936pt on input line 153.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 153
+(Font)              scaled to size 5.99936pt on input line 155.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 155
 .
 (C:\Users\devan\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (C:\Users\devan\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 153
+LaTeX Font Info:    Trying to load font information for U+msb on input line 155
 .
 (C:\Users\devan\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -1113,10 +1165,6 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 ] [2
 
 ] (SNRM610CourseProject.toc
-Overfull \hbox (7.82997pt too wide) detected at line 2
-\TU/lmr/m/n/10 Week 1 
- []
-
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
 (Font)              scaled to size 7.0pt on input line 2.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
@@ -1133,66 +1181,6 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 (Font)              scaled to size 6.99925pt on input line 2.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 (Font)              scaled to size 4.99947pt on input line 2.
-
-Overfull \hbox (7.82997pt too wide) detected at line 6
-\TU/lmr/m/n/10 Week 2 
- []
-
-
-Overfull \hbox (7.82997pt too wide) detected at line 11
-\TU/lmr/m/n/10 Week 1 
- []
-
-
-Overfull \hbox (7.82997pt too wide) detected at line 12
-\TU/lmr/m/n/10 Week 2 
- []
-
-
-Overfull \hbox (7.82997pt too wide) detected at line 18
-\TU/lmr/m/n/10 Week 3 
- []
-
-
-Overfull \hbox (7.82997pt too wide) detected at line 24
-\TU/lmr/m/n/10 Week 1 
- []
-
-
-Overfull \hbox (7.82997pt too wide) detected at line 25
-\TU/lmr/m/n/10 Week 2 
- []
-
-
-Overfull \hbox (7.82997pt too wide) detected at line 29
-\TU/lmr/m/n/10 Week 1 
- []
-
-
-Overfull \hbox (7.82997pt too wide) detected at line 32
-\TU/lmr/m/n/10 Week 2 
- []
-
-
-Overfull \hbox (7.82997pt too wide) detected at line 39
-\TU/lmr/m/n/10 Week 1 
- []
-
-
-Overfull \hbox (7.82997pt too wide) detected at line 40
-\TU/lmr/m/n/10 Week 2 
- []
-
-
-Overfull \hbox (7.82997pt too wide) detected at line 41
-\TU/lmr/m/n/10 Week 3 
- []
-
-
-Overfull \hbox (7.82997pt too wide) detected at line 44
-\TU/lmr/m/n/10 Week 4 
- []
-
 )
 \tf@toc=\write4
 \openout4 = `SNRM610CourseProject.toc'.
@@ -1201,58 +1189,35 @@ Overfull \hbox (7.82997pt too wide) detected at line 44
 
 ] [5] [6
 
-]
-
-LaTeX Warning: Hyper reference `AOIptcoord' on page 7 undefined on input line 2
-19.
-
-
-LaTeX Warning: Hyper reference `ViewPatches' on page 7 undefined on input line 
-219.
-
-
-LaTeX Warning: Hyper reference `PinePisgahCreation' on page 7 undefined on inpu
-t line 221.
-
-
-LaTeX Warning: Hyper reference `ForestNDVI' on page 7 undefined on input line 2
-21.
-
-
-LaTeX Warning: Hyper reference `CatLandClassesGG' on page 7 undefined on input 
-line 223.
-
-[7]
+] [7]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 242.
-
-Overfull \hbox (27.82pt too wide) detected at line 255
-[]  \TU/lmtt/m/n/10 req_packs []=[] []\TU/lmtt/b/n/10 c[]\TU/lmtt/m/n/10 ([][]t
-idyverse[][],[][]knitr[][],                   []\TU/lmtt/m/it/10 # Data wrangli
-ng[] 
- []
-
-
-Overfull \hbox (17.25pt too wide) detected at line 256
-[]                [][]\TU/lmtt/m/n/10 sf[][],[][]terra[][],[][]tidyterra[][],[]
-[]spatialEco[][], []\TU/lmtt/m/it/10 # GIS packages[] 
- []
-
-
-Overfull \hbox (48.93pt too wide) detected at line 257
-[]                [][]\TU/lmtt/m/n/10 osmdata[][],[][]OpenStreetMap[][],       
-      []\TU/lmtt/m/it/10 # OpenStreetMap data[] 
- []
-
-
-Overfull \hbox (33.0pt too wide) detected at line 258
-[]                [][]\TU/lmtt/m/n/10 FedData[][], [][]rsi[][])                
-      []\TU/lmtt/m/it/10 # Data connectors[] 
- []
-
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 229.
 [8
 
-] [9] [10]
+] [9]
+
+LaTeX Warning: Hyper reference `AOIptcoord' on page 10 undefined on input line 
+328.
+
+
+LaTeX Warning: Hyper reference `ViewPatches' on page 10 undefined on input line
+ 328.
+
+
+LaTeX Warning: Hyper reference `PinePisgahCreation' on page 10 undefined on inp
+ut line 330.
+
+
+LaTeX Warning: Hyper reference `ForestNDVI' on page 10 undefined on input line 
+330.
+
+
+LaTeX Warning: Hyper reference `CatLandClassesGG' on page 10 undefined on input
+ line 332.
+
+[10
+
+]
 Chapter 1.
 [11
 
@@ -1260,178 +1225,41 @@ Chapter 1.
 File: ./figures/ThreeLandscapes.png Graphic file (type bmp)
 <./figures/ThreeLandscapes.png>
 
-LaTeX Warning: Float too large for page by 2.61037pt on input line 366.
+LaTeX Warning: Float too large for page by 38.39514pt on input line 384.
 
 [12
 
 ] [13]
 File: ./figures/UnityGoogleMaps.png Graphic file (type bmp)
 <./figures/UnityGoogleMaps.png>
+
+Underfull \vbox (badness 4779) has occurred while \output is active []
+
 [14
 
-]
-Overfull \hbox (75.0pt too wide) detected at line 409
-[][]\TU/lmtt/m/it/10 # If one knows the coordinates, create AOI from point (coo
-rds unique to example)[] 
- []
-
-
-Overfull \hbox (43.54pt too wide) detected at line 411
-[]    []\TU/lmtt/b/n/10 c[]\TU/lmtt/m/n/10 ([]\TU/lmtt/b/n/10 -[][]\TU/lmtt/m/n
-/10 70.25754[], []43.905648[]) []\TU/lmtt/b/n/10 %>%[] []\TU/lmtt/m/it/10 # Kno
-wn coordinates as Longitude, Latitude[] 
- []
-
-
-Overfull \hbox (69.89pt too wide) detected at line 412
-[]    []\TU/lmtt/b/n/10 st_point[]\TU/lmtt/m/n/10 () []\TU/lmtt/b/n/10 %>%[]  [
-]\TU/lmtt/m/it/10 # convert coords to simple feature (sf) with point geometry[]
- 
- []
-
-
-Overfull \hbox (54.04pt too wide) detected at line 413
-[]    []\TU/lmtt/b/n/10 st_sfc[]\TU/lmtt/m/n/10 ([]crs =[] []"EPSG:4326"[]) []\
-TU/lmtt/b/n/10 %>%[]   []\TU/lmtt/m/it/10 # define original CRS for simple feas
-ure[] 
- []
-
-
-Overfull \hbox (59.25pt too wide) detected at line 414
-[]    []\TU/lmtt/b/n/10 st_transform[]\TU/lmtt/m/n/10 ([]3857[]) []\TU/lmtt/b/n
-/10 %>%[]          []\TU/lmtt/m/it/10 # Convert CRS in degrees to CRS in meters
-[] 
- []
-
-
-Overfull \hbox (27.75pt too wide) detected at line 415
-[]    []\TU/lmtt/b/n/10 st_buffer[]\TU/lmtt/m/n/10 (buff)                 []\TU
-/lmtt/m/it/10 # Buffer the point by []buff[] meters[] 
- []
-
-
-Overfull \hbox (54.04pt too wide) detected at line 430
-[]    []\TU/lmtt/b/n/10 getbb[]\TU/lmtt/m/n/10 ([]place_name =[] [][]Unity Envi
-ronmental University[][], []\TU/lmtt/m/it/10 # unique to example[] 
- []
-
-
-Overfull \hbox (43.5pt too wide) detected at line 452
-[]  []\TU/lmtt/m/it/10 # If you created your sf point feature with the OSN plac
-e name lookup:  [] 
- []
-
-[15] [16]
-Overfull \hbox (12.0pt too wide) detected at line 557
-[][]\TU/lmtt/b/n/10 tibble[]\TU/lmtt/m/n/10 ([][][][]Centroid (deg Long Lat) []
-[][][] []=[] []\TU/lmtt/b/n/10 paste0[]\TU/lmtt/m/n/10 (cent[[]1[]], [][], [][]
-, cent[[]2[]]),  
- []
-
-[17]
-Overfull \hbox (54.0pt too wide) detected at line 616
-[][]\TU/lmtt/m/it/10 # Create a Geopackage called CourseProject in the current 
-working directory.[] 
- []
-
-[18]
+] [15] [16] [17]
 File: 01-AdoptALandscape_files/figure-latex/unnamed-chunk-11-1.pdf Graphic file
  (type pdf)
 <use 01-AdoptALandscape_files/figure-latex/unnamed-chunk-11-1.pdf>
-[19
+[18
 
 ]
-Overfull \hbox (69.75pt too wide) detected at line 678
-[][]\TU/lmtt/m/it/10 # You cannot copy-paste this chunk without editing to comp
-lete your assignment.[] 
- []
-
-
-Overfull \hbox (43.5pt too wide) detected at line 702
-[]               []\TU/lmtt/m/n/10 type =[] []"osm"[], []\TU/lmtt/m/it/10 # Mai
-nly formatting, some differences in info[] 
- []
-
 File: ./figures/UnityOSM.png Graphic file (type bmp)
 <./figures/UnityOSM.png>
-[20] [21]
 File: ./figures/UnityAOI.png Graphic file (type bmp)
 <./figures/UnityAOI.png>
-[22] [23] [24
-
-]
+[19] [20] [21] [22]
 Chapter 2.
-[25]
-Overfull \hbox (90.75pt too wide) detected at line 771
-[][]\TU/lmtt/m/it/10 # Load packages required for Week 2 (pacman will ignore if
- they are already loaded)[] 
- []
-
-
-Overfull \hbox (64.5pt too wide) in paragraph at lines 787--787
-[]\TU/lmtt/m/n/10 ##   []C:\Users\devan\GitHubLocal\SNRM610CourseProject\data\C
-ourseProject.gpkg[][] 
- []
-
-
-Overfull \hbox (48.75pt too wide) in paragraph at lines 787--787
-[]\TU/lmtt/m/n/10 ## Bounding box:  xmin: -7826022 ymin: 5445845 xmax: -7816011
- ymax: 5455861[] 
- []
-
-
-Overfull \hbox (64.5pt too wide) in paragraph at lines 798--798
-[]\TU/lmtt/m/n/10 ##   []C:\Users\devan\GitHubLocal\SNRM610CourseProject\data\C
-ourseProject.gpkg[][] 
- []
-
-
-Overfull \hbox (48.75pt too wide) in paragraph at lines 798--798
-[]\TU/lmtt/m/n/10 ## Bounding box:  xmin: -7826022 ymin: 5445845 xmax: -7816011
- ymax: 5455861[] 
- []
-
-
-Overfull \hbox (6.75pt too wide) detected at line 812
-[]      []\TU/lmtt/b/n/10 st_transform[]\TU/lmtt/m/n/10 ([]3857[]) []\TU/lmtt/b
-/n/10 %>%[] []\TU/lmtt/m/it/10 # Meters-based CRS for math operations[] 
- []
-
-
-Overfull \hbox (22.5pt too wide) detected at line 814
-[]              []\TU/lmtt/m/n/10 SqM =[] []\TU/lmtt/b/n/10 st_area[]\TU/lmtt/m
-/n/10 (.),        []\TU/lmtt/m/it/10 # st_area returns square meters[] 
- []
-
-
-Overfull \hbox (22.54pt too wide) detected at line 815
-[]              []\TU/lmtt/m/n/10 SqM =[] []\TU/lmtt/b/n/10 as.numeric[]\TU/lmt
-t/m/n/10 (SqM),   []\TU/lmtt/m/it/10 # convert area class to numeric[] 
- []
-
-
-Overfull \hbox (17.25pt too wide) detected at line 819
-[]      []\TU/lmtt/b/n/10 select[]\TU/lmtt/m/n/10 (Own_Type, Loc_Own, Unit_Nm, 
-Ha) []\TU/lmtt/b/n/10 %>%[] []\TU/lmtt/m/it/10 # 4 relevant columns[] 
- []
-
-
-Overfull \hbox (12.0pt too wide) detected at line 820
-[]      []\TU/lmtt/b/n/10 rename[]\TU/lmtt/m/n/10 ([]OwnerType =[] Own_Type, []
-\TU/lmtt/m/it/10 # Class of owner (NGO, GOV, etc.)[] 
- []
-
-[26
+[23
 
 ]
-Overfull \hbox (190.5pt too wide) detected at line 832
-[]  \TU/lmtt/m/n/10 knitr[]\TU/lmtt/b/n/10 ::[][]kable[]\TU/lmtt/m/n/10 ([]capt
-ion=[][]"First 10 rows of the PADUS data for landscape around Unity."[], []book
-tabs =[] []TRUE[]) 
+Overfull \hbox (3.21152pt too wide) detected at line 805
+[][]\TU/lmtt/m/it/10 # FedData::get_padus returns PADUS data as a list to accom
+modate request for >1 layer[] 
  []
 
 
-Overfull \hbox (145.84006pt too wide) in paragraph at lines 840--857
+Overfull \hbox (48.46156pt too wide) in paragraph at lines 845--870
  [][] 
  []
 
@@ -1439,68 +1267,24 @@ File: 02-VectorData_files/figure-latex/unnamed-chunk-4-1.pdf Graphic file (type
  pdf)
 <use 02-VectorData_files/figure-latex/unnamed-chunk-4-1.pdf>
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 3078) has occurred while \output is active []
 
-[27]
-File: ./figures/UnityPADUS.png Graphic file (type bmp)
-<./figures/UnityPADUS.png>
-[28] [29]
-Overfull \hbox (17.25pt too wide) in paragraph at lines 919--919
-[]\TU/lmtt/m/n/10 ## [1] "Royal River Conservation Trust"  "Maine Minor Civil D
-ivision"[] 
- []
-
-
-Overfull \hbox (17.25pt too wide) in paragraph at lines 919--919
-[]\TU/lmtt/m/n/10 ## [3] "Maine Bureau of Parks and Lands" "University of Maine
- System"[] 
- []
-
-
-Overfull \hbox (411.0pt too wide) detected at line 935
-[]  \TU/lmtt/m/n/10 knitr[]\TU/lmtt/b/n/10 ::[][]kable[]\TU/lmtt/m/n/10 ([]capt
-ion=[][]"Landowners around Unity Environmental University identified in the PAD
--US dataset by ownership type."[], []booktabs =[] []TRUE[])  
- []
-
-[30
+[24
 
 ]
-Overfull \hbox (117.0pt too wide) detected at line 972
-[]  \TU/lmtt/m/n/10 knitr[]\TU/lmtt/b/n/10 ::[][]kable[]\TU/lmtt/m/n/10 ([]capt
-ion=[][]"Local government-owned tracts ranked by area."[], []booktabs =[] []TRU
-E[]) 
- []
+File: ./figures/UnityPADUS.png Graphic file (type bmp)
+<./figures/UnityPADUS.png>
+[25] [26] [27
 
-
-Overfull \hbox (21.04005pt too wide) in paragraph at lines 980--994
- [][] 
- []
-
-
-Overfull \hbox (22.5pt too wide) detected at line 1003
-[]  []\TU/lmtt/b/n/10 filter[]\TU/lmtt/m/n/10 ([]\TU/lmtt/b/n/10 str_detect[]\T
-U/lmtt/m/n/10 (Name, [][]Pownal[][])) []\TU/lmtt/b/n/10 %>%[] []\TU/lmtt/m/it/1
-0 # filter any name with Pownal[] 
- []
-
-
-Underfull \vbox (badness 10000) detected at line 1008
- []
-
-[31]
+]
 File: 02-VectorData_files/figure-latex/PownalTractsMap-1.pdf Graphic file (type
  pdf)
 <use 02-VectorData_files/figure-latex/PownalTractsMap-1.pdf>
 
-Overfull \hbox (22.5pt too wide) detected at line 1019
-[]  []\TU/lmtt/b/n/10 filter[]\TU/lmtt/m/n/10 ([]\TU/lmtt/b/n/10 str_detect[]\T
-U/lmtt/m/n/10 (Name, [][]Pownal[][])) []\TU/lmtt/b/n/10 %>%[] []\TU/lmtt/m/it/1
-0 # filter any name with Pownal[] 
- []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-
-Overfull \hbox (101.39pt too wide) detected at line 1020
+[28]
+Overfull \hbox (2.81152pt too wide) detected at line 1051
 []  []\TU/lmtt/b/n/10 mutate[]\TU/lmtt/m/n/10 ([]Name =[] []\TU/lmtt/b/n/10 str
 _remove[]\TU/lmtt/m/n/10 (Name, [][]Pownal Municipal[][])) []\TU/lmtt/b/n/10 %>
 %[] []\TU/lmtt/m/it/10 # shorten label for clarity[] 
@@ -1512,362 +1296,96 @@ File: 02-VectorData_files/figure-latex/unnamed-chunk-8-1.pdf Graphic file (type
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-[32] [33]
+[29] [30]
 File: 02-VectorData_files/figure-latex/RRCT-1.pdf Graphic file (type pdf)
 <use 02-VectorData_files/figure-latex/RRCT-1.pdf>
-ignored error: Infinite glue shrinkage found in box being split [34]
-Overfull \hbox (17.25pt too wide) detected at line 1096
-[]  \TU/lmtt/m/n/10 padus_sf []<-[] []\TU/lmtt/b/n/10 filter[]\TU/lmtt/m/n/10 (
-padus_sf, Name []\TU/lmtt/b/n/10 !=[] [][]\TU/lmtt/m/n/10 Bradley - Pineland Co
-rridor[][]) 
- []
-
-
-Overfull \hbox (279.75pt too wide) detected at line 1108
-[]   \TU/lmtt/m/n/10 knitr[]\TU/lmtt/b/n/10 ::[][]kable[]\TU/lmtt/m/n/10 ([]cap
-tion =[] []"Different ownership information related to Pisgah Hill."[], []bookt
-abs =[] []TRUE[], []longtable =[] []TRUE[]) 
- []
-
-
-Overfull \hbox (69.29005pt too wide) in alignment at lines 1112--1126
- [] [] [] 
- []
-
-
-Overfull \hbox (48.75pt too wide) in paragraph at lines 1153--1153
-[]\TU/lmtt/m/n/10 ## Bounding box:  xmin: -7819321 ymin: 5452014 xmax: -7817213
- ymax: 5454921[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 1153--1153
-[]\TU/lmtt/m/n/10 ##   Name                    Ha                              
-                  geom[] 
- []
-
-[35]
-Overfull \hbox (90.75pt too wide) in paragraph at lines 1153--1153
-[]\TU/lmtt/m/n/10 ##   <chr>                <dbl>                              
-    <MULTIPOLYGON [m]>[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 1153--1153
-[]\TU/lmtt/m/n/10 ## 1 Pisgah Hill Preserve  144. (((-7818563 5452319, -7818683
- 5452140, -7818850 54~[] 
- []
-
+[31] [32]
 File: 02-VectorData_files/figure-latex/dissolvedPGH-1.pdf Graphic file (type pd
 f)
 <use 02-VectorData_files/figure-latex/dissolvedPGH-1.pdf>
-[36]
-Overfull \hbox (64.5pt too wide) detected at line 1207
-[]    []\TU/lmtt/b/n/10 mutate[]\TU/lmtt/m/n/10 ([][][][]% of landscape[][][][]
- []=[] []\TU/lmtt/b/n/10 round[]\TU/lmtt/m/n/10 (([][][][]Total area (Ha)[][][]
-[] []\TU/lmtt/b/n/10 /[] \TU/lmtt/m/n/10 aoi_ha)[]\TU/lmtt/b/n/10 *[][]\TU/lmtt
-/m/n/10 100[], []0[]) ) []\TU/lmtt/b/n/10 %>%[] 
+[33]
+Overfull \hbox (30.86156pt too wide) in paragraph at lines 1295--1314
+ [][] 
  []
 
-
-Overfull \hbox (521.25pt too wide) detected at line 1209
-[]    \TU/lmtt/m/n/10 knitr[]\TU/lmtt/b/n/10 ::[][]kable[]\TU/lmtt/m/n/10 ([]ca
-ption=[][]"Total land area owned by four classes of ownership around Unity Envi
-ronmental University. Source: PAD-US"[], []booktabs =[] []TRUE[], []longtable=[
-][]TRUE[]) 
- []
-
-[37]
-Overfull \hbox (64.5pt too wide) detected at line 1236
-[]    []\TU/lmtt/b/n/10 mutate[]\TU/lmtt/m/n/10 ([][][][]% of landscape[][][][]
- []=[] []\TU/lmtt/b/n/10 round[]\TU/lmtt/m/n/10 (([][][][]Total area (Ha)[][][]
-[] []\TU/lmtt/b/n/10 /[] \TU/lmtt/m/n/10 aoi_ha)[]\TU/lmtt/b/n/10 *[][]\TU/lmtt
-/m/n/10 100[], []0[]) ) []\TU/lmtt/b/n/10 %>%[] 
- []
-
-
-Overfull \hbox (510.75pt too wide) detected at line 1238
-[]    \TU/lmtt/m/n/10 knitr[]\TU/lmtt/b/n/10 ::[][]kable[]\TU/lmtt/m/n/10 ([]ca
-ption=[][]"Total land area owned by the four entities identified in PAD-US arou
-nd Unity Environmental University."[], []booktabs =[] []TRUE[], []longtable=[][
-]TRUE[]) 
- []
-
-
-Overfull \hbox (12.0pt too wide) in paragraph at lines 1249--1249
-[]\TU/lmtt/m/n/10 ## i Use []summarise(.groups = "drop_last")[] to silence this
- message.[] 
- []
-
-
-Overfull \hbox (43.5pt too wide) in paragraph at lines 1249--1249
-[]\TU/lmtt/m/n/10 ## i Use []summarise(.by = c(Owner, OwnerType))[] for per-ope
-ration grouping[] 
- []
-
-
-Overfull \hbox (128.24005pt too wide) in alignment at lines 1251--1265
- [] [] [] [] 
- []
-
-[38]
-Overfull \hbox (6.75pt too wide) detected at line 1298
-[][]\TU/lmtt/b/n/10 st_write[]\TU/lmtt/m/n/10 (padus_sf, [][]./CourseProject.gp
-kg[][], [][]padus[][], []append =[] []FALSE[]) 
- []
-
+[34]
 File: ./figures/UMaineProperty.png Graphic file (type bmp)
 <./figures/UMaineProperty.png>
-[39] [40]
-Chapter 3.
 
-Overfull \hbox (90.75pt too wide) detected at line 1315
-[][]\TU/lmtt/m/it/10 # Load packages required for Week 2 (pacman will ignore if
- they are already loaded)[] 
- []
+LaTeX Warning: Float too large for page by 8.65817pt on input line 1353.
 
-[41
+[35] [36] [37
 
 ]
+File: 02-VectorData_files/figure-latex/unnamed-chunk-21-1.pdf Graphic file (typ
+e pdf)
+<use 02-VectorData_files/figure-latex/unnamed-chunk-21-1.pdf>
+[38] [39]
+File: 02-VectorData_files/figure-latex/unnamed-chunk-24-1.pdf Graphic file (typ
+e pdf)
+<use 02-VectorData_files/figure-latex/unnamed-chunk-24-1.pdf>
+[40]
+File: 02-VectorData_files/figure-latex/unnamed-chunk-27-1.pdf Graphic file (typ
+e pdf)
+<use 02-VectorData_files/figure-latex/unnamed-chunk-27-1.pdf>
+[41] [42
+
+]
+Chapter 3.
+[43]
 File: 03-RasterData_files/figure-latex/lcaoiplot-1.pdf Graphic file (type pdf)
 <use 03-RasterData_files/figure-latex/lcaoiplot-1.pdf>
 File: 03-RasterData_files/figure-latex/lcaoigg-1.pdf Graphic file (type pdf)
 <use 03-RasterData_files/figure-latex/lcaoigg-1.pdf>
-[42
-
-] [43]
-Overfull \hbox (80.89452pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 44 \TU/lmr/m/sl/10 CHAPTER 3.  RASTER DATA: CATEGORICAL AND CONT
-INUOUS VEGETATION DATA
- []
-
-[44]
 File: 03-RasterData_files/figure-latex/lcaoivec-1.pdf Graphic file (type pdf)
 <use 03-RasterData_files/figure-latex/lcaoivec-1.pdf>
+[44
 
-Underfull \vbox (badness 2772) has occurred while \output is active []
+] [45] [46] [47]
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-[45]
-Overfull \hbox (75.0pt too wide) detected at line 1426
-[][]\TU/lmtt/m/it/10 # From last week: total area (ha) of the AOI/landscape, to
- calculate proportions[] 
- []
-
-
-Overfull \hbox (27.75pt too wide) detected at line 1431
-[]    []\TU/lmtt/b/n/10 summarize[]\TU/lmtt/m/n/10 ([]Pixels =[] []\TU/lmtt/b/n
-/10 n[]\TU/lmtt/m/n/10 ()) []\TU/lmtt/b/n/10 %>%[] []\TU/lmtt/m/it/10 # Counts 
-the number of pixels per class[] 
- []
-
-
-Overfull \hbox (48.75pt too wide) detected at line 1433
-[]           []\TU/lmtt/m/n/10 Ha =[] SqM []\TU/lmtt/b/n/10 *[] []\TU/lmtt/m/n/
-10 0.0001[],   []\TU/lmtt/m/it/10 # Convert default square meters to hectares[]
- 
- []
-
-
-Overfull \hbox (10.12006pt too wide) in paragraph at lines 1444--1479
- [][] 
- []
-
-
-Overfull \hbox (80.89452pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 46 \TU/lmr/m/sl/10 CHAPTER 3.  RASTER DATA: CATEGORICAL AND CONT
-INUOUS VEGETATION DATA
- []
-
-[46]
-Overfull \hbox (7.03pt too wide) detected at line 1496
-[]    []\TU/lmtt/b/n/10 filter[]\TU/lmtt/m/n/10 (Name []\TU/lmtt/b/n/10 ==[] []
-[]\TU/lmtt/m/n/10 Pineland[][]) []\TU/lmtt/b/n/10 %>%[]  []\TU/lmtt/m/it/10 # F
-ocus on Pineland state park [] 
- []
-
-
-Overfull \hbox (90.75pt too wide) detected at line 1497
-[]    []\TU/lmtt/b/n/10 vect[]\TU/lmtt/m/n/10 () []\TU/lmtt/b/n/10 %>%[]       
-               []\TU/lmtt/m/it/10 # convert to spatVector (terra[]s vector form
-at)[] 
- []
-
+[48]
 File: 03-RasterData_files/figure-latex/PinelandLC-1.pdf Graphic file (type pdf)
 
 <use 03-RasterData_files/figure-latex/PinelandLC-1.pdf>
-[47]
-Overfull \hbox (17.53pt too wide) detected at line 1572
-[]\TU/lmtt/m/n/10 pacman[]\TU/lmtt/b/n/10 ::[][]p_load[]\TU/lmtt/m/n/10 (spatia
-lEco) []\TU/lmtt/m/it/10 # provides sf_dissolve() shortcut function[] 
+[49]
+Underfull \vbox (badness 1648) detected at line 1844
  []
 
-
-Overfull \hbox (12.04pt too wide) detected at line 1573
-[][]\TU/lmtt/m/it/10 # Copy-Paste warning: place names and named object unique 
-to example[] 
- []
-
-
-Overfull \hbox (80.89452pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 48 \TU/lmr/m/sl/10 CHAPTER 3.  RASTER DATA: CATEGORICAL AND CONT
-INUOUS VEGETATION DATA
- []
-
-[48]
+[50]
 File: 03-RasterData_files/figure-latex/unnamed-chunk-5-1.pdf Graphic file (type
  pdf)
 <use 03-RasterData_files/figure-latex/unnamed-chunk-5-1.pdf>
-[49]
+[51]
 File: 03-RasterData_files/figure-latex/PropBarGraph-1.pdf Graphic file (type pd
 f)
 <use 03-RasterData_files/figure-latex/PropBarGraph-1.pdf>
+[52] [53] [54
 
-Overfull \hbox (80.89452pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 50 \TU/lmr/m/sl/10 CHAPTER 3.  RASTER DATA: CATEGORICAL AND CONT
-INUOUS VEGETATION DATA
- []
-
-[50] [51] [52
-
-]
-Overfull \hbox (27.75pt too wide) detected at line 1726
-[]      []\TU/lmtt/m/n/10 asset_names =[] landsat_band_mapping[]\TU/lmtt/b/n/10
- $[]\TU/lmtt/m/n/10 planetary_computer_v1[[]\TU/lmtt/b/n/10 c[]\TU/lmtt/m/n/10 
-([]4[],[]5[])], 
- []
-
-
-Overfull \hbox (27.75pt too wide) detected at line 1737
-[]      []\TU/lmtt/m/n/10 asset_names =[] landsat_band_mapping[]\TU/lmtt/b/n/10
- $[]\TU/lmtt/m/n/10 planetary_computer_v1[[]\TU/lmtt/b/n/10 c[]\TU/lmtt/m/n/10 
-([]4[],[]5[])], 
- []
-
-
-Overfull \hbox (27.75pt too wide) detected at line 1748
-[]      []\TU/lmtt/m/n/10 asset_names =[] landsat_band_mapping[]\TU/lmtt/b/n/10
- $[]\TU/lmtt/m/n/10 planetary_computer_v1[[]\TU/lmtt/b/n/10 c[]\TU/lmtt/m/n/10 
-([]4[],[]5[])], 
- []
-
-[53]
-Overfull \hbox (43.5pt too wide) detected at line 1774
-[]  \TU/lmtt/m/n/10 asi []=[] []\TU/lmtt/b/n/10 spectral_indices[]\TU/lmtt/m/n/
-10 ([]download_indices =[] []TRUE[]) []\TU/lmtt/m/it/10 # all indices rsi can d
-o[] 
- []
-
-
-Overfull \hbox (23.17pt too wide) detected at line 1775
-[]  \TU/lmtt/m/n/10 NDVI []=[] asi[asi[]\TU/lmtt/b/n/10 $[]\TU/lmtt/m/n/10 shor
-t_name []\TU/lmtt/b/n/10 ==[] []\TU/lmtt/m/n/10 "NDVI"[], ] []\TU/lmtt/m/it/10 
-# get info rsi needs for NDVI[] 
- []
-
-
-Overfull \hbox (80.89452pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 54 \TU/lmr/m/sl/10 CHAPTER 3.  RASTER DATA: CATEGORICAL AND CONT
-INUOUS VEGETATION DATA
- []
-
-[54]
-Overfull \hbox (85.5pt too wide) detected at line 1804
-[][]\TU/lmtt/m/it/10 # retrieve NDVI from temp folder, create multi-layer raste
-r file to save locally  [] 
- []
-
-
-Overfull \hbox (12.28pt too wide) detected at line 1806
-[][]\TU/lmtt/b/n/10 names[]\TU/lmtt/m/n/10 (ndvi) []<-[] []"Spring"[]          
-      []\TU/lmtt/m/it/10 # rename with specific season[] 
- []
-
-
-Overfull \hbox (27.79pt too wide) detected at line 1807
-[]\TU/lmtt/m/n/10 ndvi[]\TU/lmtt/b/n/10 $[]\TU/lmtt/m/n/10 Summer []<-[] []\TU/
-lmtt/b/n/10 rast[]\TU/lmtt/m/n/10 (sum_vi)      []\TU/lmtt/m/it/10 # attach sec
-ond layer to assigned name[] 
- []
-
-
-Overfull \hbox (22.54pt too wide) detected at line 1808
-[]\TU/lmtt/m/n/10 ndvi[]\TU/lmtt/b/n/10 $[]\TU/lmtt/m/n/10 Fall []<-[] []\TU/lm
-tt/b/n/10 rast[]\TU/lmtt/m/n/10 (fall_vi)      []\TU/lmtt/m/it/10 # attach seco
-nd layer to assigned name[] 
- []
-
+] [55]
 File: 03-RasterData_files/figure-latex/unnamed-chunk-12-1.pdf Graphic file (typ
 e pdf)
 <use 03-RasterData_files/figure-latex/unnamed-chunk-12-1.pdf>
 
-Underfull \vbox (badness 2237) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-[55]
+[56] [57]
 File: 03-RasterData_files/figure-latex/CatLandClassesGG-1.pdf Graphic file (typ
 e pdf)
 <use 03-RasterData_files/figure-latex/CatLandClassesGG-1.pdf>
 
-Overfull \hbox (80.89452pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 56 \TU/lmr/m/sl/10 CHAPTER 3.  RASTER DATA: CATEGORICAL AND CONT
-INUOUS VEGETATION DATA
- []
-
-[56]
-Overfull \hbox (12.04pt too wide) detected at line 1873
-[][]\TU/lmtt/m/it/10 # Copy-Paste warning: the filter on forests is unique to t
-he example[] 
- []
-
-
-Overfull \hbox (48.93pt too wide) detected at line 1879
-[]    []\TU/lmtt/b/n/10 cbind[]\TU/lmtt/m/n/10 ([]\TU/lmtt/b/n/10 vect[]\TU/lmt
-t/m/n/10 (pp_lc)) []\TU/lmtt/b/n/10 %>%[]    []\TU/lmtt/m/it/10 # bind NDVI sum
-mary stats to categorical data[] 
- []
-
-
-Overfull \hbox (64.54pt too wide) detected at line 1880
-[]    []\TU/lmtt/b/n/10 filter[]\TU/lmtt/m/n/10 ([]\TU/lmtt/b/n/10 str_detect[]
-\TU/lmtt/m/n/10 (Class, [][]Forest[][]))  []\TU/lmtt/m/it/10 # Focus on forests
-; unique to example[] 
- []
-
-
-Overfull \hbox (205.90009pt too wide) in paragraph at lines 1892--1909
+Overfull \hbox (107.32161pt too wide) in paragraph at lines 2134--2151
  [][] 
  []
 
-
-Overfull \hbox (27.75pt too wide) detected at line 1926
-[]                           []\TU/lmtt/m/n/10 levels =[] []\TU/lmtt/b/n/10 c[]
-\TU/lmtt/m/n/10 ([][]Spring[][], [][]Summer[][], [][]Fall[][]))) []\TU/lmtt/b/n
-/10 %>%[] 
- []
-
-
-Overfull \vbox (1.47993pt too high) detected at line 1945
- []
-
-[57]
+[58]
 File: 03-RasterData_files/figure-latex/NDVItypes-1.pdf Graphic file (type pdf)
 <use 03-RasterData_files/figure-latex/NDVItypes-1.pdf>
-
-Overfull \hbox (80.89452pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 58 \TU/lmr/m/sl/10 CHAPTER 3.  RASTER DATA: CATEGORICAL AND CONT
-INUOUS VEGETATION DATA
- []
-
-[58] [59]
-Overfull \hbox (80.89452pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 60 \TU/lmr/m/sl/10 CHAPTER 3.  RASTER DATA: CATEGORICAL AND CONT
-INUOUS VEGETATION DATA
- []
-
-[60
-
-]
+[59] [60]
 Chapter 4.
-[61] [62
+[61
+
+] [62
 
 ]
 Chapter 5.
@@ -1875,333 +1393,88 @@ Chapter 5.
 
 ]
 Chapter 6.
-[65]
-Overfull \hbox (69.75pt too wide) detected at line 2008
-[]  \TU/lmtt/m/n/10 pacman[]\TU/lmtt/b/n/10 ::[][]p_load[]\TU/lmtt/m/n/10 (tidy
-verse, sf, terra, tidyterra, landscapemetrics, spatialEco) 
- []
-
-[66
+[65] [66
 
 ]
 File: ./figures/neighborness.png Graphic file (type bmp)
 <./figures/neighborness.png>
 [67
 
-] [68] [69]
-Overfull \hbox (59.25pt too wide) detected at line 2195
-[]    []\TU/lmtt/b/n/10 droplevels[]\TU/lmtt/m/n/10 () []\TU/lmtt/b/n/10 %>%[] 
- []\TU/lmtt/m/it/10 # drops unused levels (NLCD classes w/ no pixel in AOI)[] 
- []
-
-[70
+] [68] [69] [70
 
 ]
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ##  1    11 Open Water                   #5475A8 Areas of ope
-n water, generally wi~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ##  2    12 Perennial Ice/Snow           #FFFFFF Areas charac
-terized by a perennia~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ##  3    21 Developed, Open Space        #E8D1D1 Areas with a
- mixture of some cons~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ##  4    22 Developed, Low Intensity     #E29E8C Areas with a
- mixture of construct~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ##  5    23 Developed, Medium Intensity  #ff0000 Areas with a
- mixture of construct~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ##  6    24 Developed High Intensity     #B50000 Highly devel
-oped areas where peop~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ##  7    31 Barren Land (Rock/Sand/Clay) #D2CDC0 Areas of bed
-rock, desert pavement~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ##  8    41 Deciduous Forest             #85C77E Areas domina
-ted by trees generall~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ##  9    42 Evergreen Forest             #38814E Areas domina
-ted by trees generall~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ## 10    43 Mixed Forest                 #D4E7B0 Areas domina
-ted by trees generall~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ## 11    51 Dwarf Scrub                  #AF963C Alaska only 
-areas dominated by sh~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ## 12    52 Shrub/Scrub                  #DCCA8F Areas domina
-ted by shrubs; less t~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ## 13    71 Grassland/Herbaceous         #FDE9AA Areas domina
-ted by gramanoid or h~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ## 14    72 Sedge/Herbaceous             #D1D182 Alaska only 
-areas dominated by se~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ## 15    73 Lichens                      #A3CC51 Alaska only 
-areas dominated by fr~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ## 16    74 Moss                         #82BA9E Alaska only 
-areas dominated by mo~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ## 17    81 Pasture/Hay                  #FBF65D Areas of gra
-sses, legumes, or gra~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ## 18    82 Cultivated Crops             #CA9146 Areas used f
-or the production of ~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ## 19    90 Woody Wetlands               #C8E6F8 Areas where 
-forest or shrubland v~[] 
- []
-
-
-Overfull \hbox (90.75pt too wide) in paragraph at lines 2303--2303
-[]\TU/lmtt/m/n/10 ## 20    95 Emergent Herbaceous Wetlands #64B3D5 Areas where 
-perennial herbaceous ~[] 
- []
-
-[71]
-Overfull \hbox (149.17pt too wide) detected at line 2322
+Overfull \hbox (50.59152pt too wide) detected at line 2550
 []      []\TU/lmtt/b/n/10 left_join[]\TU/lmtt/m/n/10 (nlcd_codes, []by =[] [][]
 ID[][]) []\TU/lmtt/m/it/10 # left_ limits the 20 NLCD classes to the 14 in the 
 AOI[] 
  []
 
-
-Overfull \hbox (22.5pt too wide) detected at line 2350
-[][]\TU/lmtt/m/it/10 # Total area, by land cover classification, in patches    
-            [] 
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-[72] [73]
-Overfull \hbox (48.75pt too wide) detected at line 2472
-[]  []\TU/lmtt/m/it/10 # handy line of script rounds all long decimals; keep in
- your back pocket[] 
- []
-
-[74] [75]
-Overfull \hbox (27.75pt too wide) detected at line 2607
-[]  []\TU/lmtt/b/n/10 unite[]\TU/lmtt/m/n/10 ([][][][]Mean patch size (ha, ± sd
-)[][][][], []\TU/lmtt/b/n/10 c[]\TU/lmtt/m/n/10 (HaMean, HaSD), []sep =[] [][] 
-± [][]) []\TU/lmtt/b/n/10 %>%[] 
- []
-
-[76]
-Overfull \hbox (158.52005pt too wide) in paragraph at lines 2619--2652
+[71] [72] [73] [74]
+Overfull \hbox (146.52159pt too wide) in paragraph at lines 2863--2896
  [][] 
  []
 
-[77] [78
+[75] [76] [77
 
 ]
-Overfull \hbox (48.75pt too wide) detected at line 2700
-[]    []\TU/lmtt/b/n/10 rename[]\TU/lmtt/m/n/10 ([]\TU/lmtt/m/it/10 # wrangle t
-o (a) make names match for join and (b) clarify units[] 
- []
-
-
-Overfull \hbox (38.93pt too wide) detected at line 2709
-[][]\TU/lmtt/m/it/10 # [][]\TU/lmtt/m/n/10 NOTE[][]\TU/lmtt/m/it/10 : []Mixed F
-orest[] and []Evergreen Forest[] are unique to the example. [] 
- []
-
-
-Overfull \hbox (59.25pt too wide) detected at line 2710
-[][]\TU/lmtt/m/it/10 # It is very likely you will want to investigate different
- land cover classes[] 
- []
-
-
-Overfull \hbox (22.5pt too wide) detected at line 2742
-[]            [][][][]\TU/lmtt/m/n/10 Mean area (±SE)[][][][] []=[] []\TU/lmtt/
-b/n/10 paste0[]\TU/lmtt/m/n/10 ([]\TU/lmtt/b/n/10 round[]\TU/lmtt/m/n/10 ([]\TU
-/lmtt/b/n/10 mean[]\TU/lmtt/m/n/10 (PatchHa),[]1[]), [][] ± [][],  
- []
-
-
-Overfull \hbox (80.25pt too wide) detected at line 2743
-[]                                               []\TU/lmtt/b/n/10 round[]\TU/l
-mtt/m/n/10 ([]\TU/lmtt/b/n/10 sd[]\TU/lmtt/m/n/10 (PatchHa[]\TU/lmtt/b/n/10 /[]
-[]sqrt[]\TU/lmtt/m/n/10 ([]\TU/lmtt/b/n/10 n[]\TU/lmtt/m/n/10 ()), []2[]))),  
- []
-
-
-Overfull \hbox (23.35007pt too wide) in paragraph at lines 2749--2758
-[][]  
- []
-
-
-Underfull \vbox (badness 1990) has occurred while \output is active []
-
-[79]
 File: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-23-1.pdf Graphic fil
 e (type pdf)
 <use 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-23-1.pdf>
 
-Overfull \hbox (6.75pt too wide) detected at line 2789
-[]\TU/lmtt/m/n/10 p_sr[]\TU/lmtt/b/n/10 $[][][][][]\TU/lmtt/m/n/10 Evergreen Fo
-rest[][][][] []<-[] []\TU/lmtt/b/n/10 get_patches[]\TU/lmtt/m/n/10 (lc_sr, []cl
-ass =[] []42[])[[[]1[]]][[[]1[]]] 
- []
+Underfull \vbox (badness 3375) has occurred while \output is active []
 
-
-Overfull \hbox (38.93pt too wide) detected at line 2790
-[][]\TU/lmtt/m/it/10 # [][]\TU/lmtt/m/n/10 NOTE[][]\TU/lmtt/m/it/10 : []Mixed F
-orest[] and []Evergreen Forest[] are unique to the example. [] 
- []
-
-
-Overfull \hbox (59.25pt too wide) detected at line 2791
-[][]\TU/lmtt/m/it/10 # It is very likely you will want to investigate different
- land cover classes[] 
- []
-
-
-Overfull \vbox (1.06758pt too high) detected at line 2805
- []
-
-[80]
+[78]
 File: 06-LandscapeMetrics_files/figure-latex/ViewPatches-1.pdf Graphic file (ty
 pe pdf)
 <use 06-LandscapeMetrics_files/figure-latex/ViewPatches-1.pdf>
 
-Overfull \hbox (69.75pt too wide) detected at line 2817
-[][]\TU/lmtt/m/it/10 # You cannot copy-paste this chunk without editing to comp
-lete your assignment.[] 
- []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-[81] [82]
-Overfull \hbox (17.25pt too wide) detected at line 2906
-[]            [][][][]\TU/lmtt/m/n/10 Mean area (±SE)[][][][] []=[] []\TU/lmtt/
-b/n/10 paste0[]\TU/lmtt/m/n/10 ([]\TU/lmtt/b/n/10 round[]\TU/lmtt/m/n/10 ([]\TU
-/lmtt/b/n/10 mean[]\TU/lmtt/m/n/10 (CoreHa),[]1[]), [][] ± [][],  
- []
-
-
-Overfull \hbox (69.75pt too wide) detected at line 2907
-[]                                               []\TU/lmtt/b/n/10 round[]\TU/l
-mtt/m/n/10 ([]\TU/lmtt/b/n/10 sd[]\TU/lmtt/m/n/10 (CoreHa[]\TU/lmtt/b/n/10 /[][
-]sqrt[]\TU/lmtt/m/n/10 ([]\TU/lmtt/b/n/10 n[]\TU/lmtt/m/n/10 ()), []2[]))), 
- []
-
-
-Overfull \hbox (24.15007pt too wide) in paragraph at lines 2917--2926
+[79] [80] [81] [82]
+Overfull \hbox (193.39163pt too wide) in paragraph at lines 3225--3234
  [][] 
  []
 
 
-Overfull \hbox (38.93pt too wide) detected at line 2930
-[][]\TU/lmtt/m/it/10 # [][]\TU/lmtt/m/n/10 NOTE[][]\TU/lmtt/m/it/10 : []Mixed F
-orest[] and []Evergreen Forest[] are unique to the example. [] 
- []
-
-
-Overfull \hbox (59.25pt too wide) detected at line 2931
-[][]\TU/lmtt/m/it/10 # It is very likely you will want to investigate different
- land cover classes[] 
+Underfull \vbox (badness 1365) detected at line 3269
  []
 
 [83]
-Overfull \hbox (12.0pt too wide) detected at line 2944
-[]\TU/lmtt/m/n/10 b_sr[]\TU/lmtt/b/n/10 $[][][][][]\TU/lmtt/m/n/10 Evergreen Fo
-rest[][][][] []<-[] []\TU/lmtt/b/n/10 get_boundaries[]\TU/lmtt/m/n/10 (p_sr, []
-edge_depth =[] []2[])[[[]2[]]] 
- []
-
-
-Overfull \hbox (59.25pt too wide) detected at line 2946
-[][]\TU/lmtt/m/it/10 # It is very likely you will want to investigate a differe
-nt land cover class[] 
- []
-
 File: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-27-1.pdf Graphic fil
 e (type pdf)
 <use 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-27-1.pdf>
 [84]
-Overfull \hbox (69.75pt too wide) detected at line 2972
-[][]\TU/lmtt/m/it/10 # You cannot copy-paste this chunk without editing to comp
-lete your assignment.[] 
- []
-
 File: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-28-1.pdf Graphic fil
 e (type pdf)
 <use 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-28-1.pdf>
 [85]
-Overfull \hbox (69.75pt too wide) detected at line 3007
-[][]\TU/lmtt/m/it/10 # You cannot copy-paste this chunk without editing to comp
-lete your assignment.[] 
- []
+File: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-29-1.pdf Graphic fil
+e (type pdf)
+<use 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-29-1.pdf>
+
+Underfull \vbox (badness 5878) has occurred while \output is active []
 
 [86]
-Chapter 7.
-[87
+File: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-30-1.pdf Graphic fil
+e (type pdf)
+<use 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-30-1.pdf>
+File: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-31-1.pdf Graphic fil
+e (type pdf)
+<use 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-31-1.pdf>
 
-] [88
+Underfull \vbox (badness 1112) has occurred while \output is active []
+
+[87] [88] [89] [90
+
+]
+Chapter 7.
+[91] [92
 
 ]
 Chapter 8.
-(SNRM610CourseProject.bbl [89] [90
+(SNRM610CourseProject.bbl [93] [94
 
-]) [91] (SNRM610CourseProject.aux)
+]) [95] (SNRM610CourseProject.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -2214,12 +1487,12 @@ LaTeX Warning: There were multiply-defined labels.
 
  ) 
 Here is how much of TeX's memory you used:
- 20108 strings out of 402987
- 368599 string characters out of 5448524
- 960264 words of memory out of 5000000
- 48530 multiletter control sequences out of 15000+600000
+ 20666 strings out of 402987
+ 379701 string characters out of 5448524
+ 976195 words of memory out of 5000000
+ 49077 multiletter control sequences out of 15000+600000
  634244 words of font info for 102 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  90i,8n,114p,1211b,588s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on SNRM610CourseProject.pdf (91 pages).
+Output written on SNRM610CourseProject.pdf (95 pages).

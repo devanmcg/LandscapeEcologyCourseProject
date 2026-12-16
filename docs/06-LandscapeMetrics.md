@@ -5,6 +5,8 @@ This example uses the `landscapemetrics` package created by @hesselbarth2019 for
 
 The [`landscapemetrics` package help file](https://r-spatialecology.github.io/landscapemetrics/#using-landscapemetrics) explains the structure of the included functions: All start with `lsm`; the second character specifies the level of analysis (`p` = patch, `c` = class, `l` = landscape); and the third part abbreviates the metric. 
 
+In addition to demonstrating various calculations, the example script emphasises wrangling to produce tables and graphs, because if one cannot summarize and visualize landscape metrics, knowing how to calculate them serves little purpose.
+
 ## Getting started
 
 
@@ -101,48 +103,34 @@ Other functions calculate the mean patch area, and the standard deviation of pat
 
 
 ``` r
-lsm_l_area_mn(lc_sr, 4) 
+bind_rows(
+  lsm_l_area_mn(lc_sr, 4),
+  lsm_l_area_mn(lc_sr, 8) 
+) %>% mutate(value = round(value, 2))
 ```
 
 ```
-## # A tibble: 1 × 6
+## # A tibble: 2 × 6
 ##   layer level     class    id metric  value
 ##   <int> <chr>     <int> <int> <chr>   <dbl>
 ## 1     1 landscape    NA    NA area_mn  1.06
-```
-
-``` r
-lsm_l_area_mn(lc_sr, 8)
-```
-
-```
-## # A tibble: 1 × 6
-##   layer level     class    id metric  value
-##   <int> <chr>     <int> <int> <chr>   <dbl>
-## 1     1 landscape    NA    NA area_mn  2.01
+## 2     1 landscape    NA    NA area_mn  2.01
 ```
 
 
 ``` r
-lsm_l_area_sd(lc_sr, 4)
+bind_rows(
+  lsm_l_area_sd(lc_sr, 4),
+  lsm_l_area_sd(lc_sr, 8)
+)  %>% mutate(value = round(value, 1))
 ```
 
 ```
-## # A tibble: 1 × 6
+## # A tibble: 2 × 6
 ##   layer level     class    id metric  value
 ##   <int> <chr>     <int> <int> <chr>   <dbl>
-## 1     1 landscape    NA    NA area_sd  6.62
-```
-
-``` r
-lsm_l_area_sd(lc_sr, 8)
-```
-
-```
-## # A tibble: 1 × 6
-##   layer level     class    id metric  value
-##   <int> <chr>     <int> <int> <chr>   <dbl>
-## 1     1 landscape    NA    NA area_sd  10.3
+## 1     1 landscape    NA    NA area_sd   6.6
+## 2     1 landscape    NA    NA area_sd  10.3
 ```
 
 Summary statistics for the typical patch area in the AOI under two neighborliness conditions: 
@@ -309,137 +297,96 @@ With a few more steps one can begin to build a table of class-level landscape me
 
 
 ``` r
-# Total area, by land cover classification, in patches                
+# Total area of patches in each land cover classification                
   class_stats <- 
     lsm_c_ca(lc_sr) %>%
       select(class, value) %>%
-      rename(ID = class, 
-             TotalHa = value) %>%
-      left_join(nlcd_codes, by = 'ID') %>%
+      rename(TotalHa = value) %>%
+      left_join(nlcd_codes,  
+                by = c('class' = 'ID') ) %>%
       arrange(desc(TotalHa)) %>%
-    select(ID, Class, TotalHa)
+    select(Class, TotalHa) %>%
+  mutate(TotalHa = round(TotalHa, 0))
   class_stats %>% knitr::kable()
 ```
 
 
 
-| ID|Class                        | TotalHa|
-|--:|:----------------------------|-------:|
-| 43|Mixed Forest                 | 2247.39|
-| 42|Evergreen Forest             |  986.67|
-| 81|Pasture/Hay                  |  534.42|
-| 90|Woody Wetlands               |  448.11|
-| 41|Deciduous Forest             |  366.93|
-| 21|Developed, Open Space        |  232.38|
-| 22|Developed, Low Intensity     |  172.35|
-| 23|Developed, Medium Intensity  |   63.27|
-| 95|Emergent Herbaceous Wetlands |   55.17|
-| 31|Barren Land (Rock/Sand/Clay) |   48.42|
-| 52|Shrub/Scrub                  |   44.55|
-| 71|Grassland/Herbaceous         |   36.54|
-| 24|Developed High Intensity     |   18.36|
-| 11|Open Water                   |    1.89|
+|Class                        | TotalHa|
+|:----------------------------|-------:|
+|Mixed Forest                 |    2247|
+|Evergreen Forest             |     987|
+|Pasture/Hay                  |     534|
+|Woody Wetlands               |     448|
+|Deciduous Forest             |     367|
+|Developed, Open Space        |     232|
+|Developed, Low Intensity     |     172|
+|Developed, Medium Intensity  |      63|
+|Emergent Herbaceous Wetlands |      55|
+|Barren Land (Rock/Sand/Clay) |      48|
+|Shrub/Scrub                  |      45|
+|Grassland/Herbaceous         |      37|
+|Developed High Intensity     |      18|
+|Open Water                   |       2|
 
 There are also functions that calculate summary statistics for the patches in each class: 
 
 
 ``` r
-# Mean patch area (ha) by class
-  lsm_c_area_mn(lc_sr)
-```
-
-```
-## # A tibble: 14 × 6
-##    layer level class    id metric  value
-##    <int> <chr> <int> <int> <chr>   <dbl>
-##  1     1 class    11    NA area_mn 0.236
-##  2     1 class    21    NA area_mn 0.391
-##  3     1 class    22    NA area_mn 0.341
-##  4     1 class    23    NA area_mn 0.250
-##  5     1 class    24    NA area_mn 0.633
-##  6     1 class    31    NA area_mn 3.03 
-##  7     1 class    41    NA area_mn 1.56 
-##  8     1 class    42    NA area_mn 3.98 
-##  9     1 class    43    NA area_mn 8.29 
-## 10     1 class    52    NA area_mn 0.99 
-## 11     1 class    71    NA area_mn 0.914
-## 12     1 class    81    NA area_mn 2.39 
-## 13     1 class    90    NA area_mn 4.15 
-## 14     1 class    95    NA area_mn 1.45
-```
-
-
-``` r
-# Standard deviation of patch area by class
-  lsm_c_area_sd(lc_sr)
-```
-
-```
-## # A tibble: 14 × 6
-##    layer level class    id metric   value
-##    <int> <chr> <int> <int> <chr>    <dbl>
-##  1     1 class    11    NA area_sd  0.245
-##  2     1 class    21    NA area_sd  0.847
-##  3     1 class    22    NA area_sd  0.593
-##  4     1 class    23    NA area_sd  0.709
-##  5     1 class    24    NA area_sd  1.83 
-##  6     1 class    31    NA area_sd  8.29 
-##  7     1 class    41    NA area_sd  3.09 
-##  8     1 class    42    NA area_sd  9.51 
-##  9     1 class    43    NA area_sd 28.3  
-## 10     1 class    52    NA area_sd  0.829
-## 11     1 class    71    NA area_sd  1.24 
-## 12     1 class    81    NA area_sd  5.49 
-## 13     1 class    90    NA area_sd 11.0  
-## 14     1 class    95    NA area_sd  3.22
-```
-
-Add these to the table:
-
-
-``` r
-# Mean patch sizes, by land cover classification
-  class_stats <-
-    lsm_c_area_mn(lc_sr) %>%
-      select(class, value) %>%
-      rename(ID = class, 
-             HaMean = value) %>%
-      full_join(class_stats, ., by = 'ID') 
-# Variability (SD) in patch sizes, by land cover classification
-  class_stats <-
-    lsm_c_area_sd(lc_sr) %>%
-      select(class, value) %>%
-      rename(ID = class, 
-             HaSD = value) %>%
-      full_join(class_stats, ., by = 'ID') 
-class_stats %>%
+class_sums <-
+  bind_rows(
+    lsm_c_area_mn(lc_sr), # mean patch size (area) by class
+    lsm_c_area_sd(lc_sr)  # sd of patch size by class
+         ) %>%
+     pivot_wider(names_from = metric, 
+                values_from = value) %>%
+    left_join(nlcd_codes, 
+              by = c('class' = 'ID') ) %>%
+    select(Class, area_mn, area_sd) %>%
   # handy line of script rounds all long decimals; keep in your back pocket
-    mutate(across(where(is.numeric), ~ round(.x, 1))) %>% 
-    knitr::kable() 
+  mutate(across(where(is.numeric), ~ round(.x, 1))) %>% 
+  arrange(desc(area_mn)) 
+class_sums %>%
+  knitr::kable() 
 ```
 
 
 
 Table: (\#tab:AumCTab)Class-level summary statistics.
 
-| ID|Class                        | TotalHa| HaMean| HaSD|
-|--:|:----------------------------|-------:|------:|----:|
-| 43|Mixed Forest                 |  2247.4|    8.3| 28.3|
-| 42|Evergreen Forest             |   986.7|    4.0|  9.5|
-| 81|Pasture/Hay                  |   534.4|    2.4|  5.5|
-| 90|Woody Wetlands               |   448.1|    4.1| 11.0|
-| 41|Deciduous Forest             |   366.9|    1.6|  3.1|
-| 21|Developed, Open Space        |   232.4|    0.4|  0.8|
-| 22|Developed, Low Intensity     |   172.3|    0.3|  0.6|
-| 23|Developed, Medium Intensity  |    63.3|    0.3|  0.7|
-| 95|Emergent Herbaceous Wetlands |    55.2|    1.5|  3.2|
-| 31|Barren Land (Rock/Sand/Clay) |    48.4|    3.0|  8.3|
-| 52|Shrub/Scrub                  |    44.5|    1.0|  0.8|
-| 71|Grassland/Herbaceous         |    36.5|    0.9|  1.2|
-| 24|Developed High Intensity     |    18.4|    0.6|  1.8|
-| 11|Open Water                   |     1.9|    0.2|  0.2|
+|Class                        | area_mn| area_sd|
+|:----------------------------|-------:|-------:|
+|Mixed Forest                 |     8.3|    28.3|
+|Woody Wetlands               |     4.1|    11.0|
+|Evergreen Forest             |     4.0|     9.5|
+|Barren Land (Rock/Sand/Clay) |     3.0|     8.3|
+|Pasture/Hay                  |     2.4|     5.5|
+|Deciduous Forest             |     1.6|     3.1|
+|Emergent Herbaceous Wetlands |     1.5|     3.2|
+|Shrub/Scrub                  |     1.0|     0.8|
+|Grassland/Herbaceous         |     0.9|     1.2|
+|Developed High Intensity     |     0.6|     1.8|
+|Developed, Open Space        |     0.4|     0.8|
+|Developed, Low Intensity     |     0.3|     0.6|
+|Developed, Medium Intensity  |     0.3|     0.7|
+|Open Water                   |     0.2|     0.2|
 
-### Aggregation Index
+Before we move on, let's add these summary statistics to the class-level table:
+
+
+``` r
+class_stats <-
+  full_join(class_stats,
+            class_sums, 
+            by = 'Class')
+```
+
+### Shape metrics
+
+Dozens of shape metrics have been defined and `landscapemetrics` will calculate many of them. 
+This example focuses on two that are supported with peer-reviewed literature, in case you wish to read more about them. 
+
+**Aggregation Index** 
 
 While `landscapemetrics` provides functions to calculate several measures of *aggregation*---basically, how clumpy are landscape properties?---we focus here on the Aggregation Index, specifically: 
 
@@ -447,7 +394,7 @@ While `landscapemetrics` provides functions to calculate several measures of *ag
 >
 > <footer class="blockquote-footer" style="text-align: right;">@he2000</footer>
 
-Note that `lsm_c_ai` scales from 0 to 100:
+Note that `lsm_c_ai` scales from 0 to 100 instead of 0-1:
 
 
 ``` r
@@ -474,61 +421,101 @@ lsm_c_ai(lc_sr)
 ## 14     1 class    95    NA ai      67.8
 ```
 
-Wrangle a bit to get a better look: 
+**Contiguity Index**
+
+A second shape metric to calculate is the Contiguity Index: 
+
+> values increase, therefore, as patch contiguity, or connectedness, increases.
+>
+> <footer class="blockquote-footer" style="text-align: right;">@lagro1991</footer>
+
+This index is calculated at the patch level, so the `_mn` portion of this function indicates that it is returning the mean CI for each class:
 
 
 ``` r
- # Aggregation index
-  ai_c <- 
-  lsm_c_ai(lc_sr) %>%
-    select(class, value) %>%
-    rename(ID = class, 
-           Agg = value) %>%
-    left_join(nlcd_codes, by = 'ID') %>%
-    arrange(desc(Agg))
-ai_c
+lsm_c_contig_mn(lc_sr)
 ```
 
 ```
-## # A tibble: 14 × 3
-##       ID   Agg Class                       
-##    <dbl> <dbl> <chr>                       
-##  1    31  82.7 Barren Land (Rock/Sand/Clay)
-##  2    43  76.1 Mixed Forest                
-##  3    90  75.6 Woody Wetlands              
-##  4    81  74.7 Pasture/Hay                 
-##  5    42  73.3 Evergreen Forest            
-##  6    95  67.8 Emergent Herbaceous Wetlands
-##  7    24  64.4 Developed High Intensity    
-##  8    41  60.5 Deciduous Forest            
-##  9    71  59.5 Grassland/Herbaceous        
-## 10    52  57.9 Shrub/Scrub                 
-## 11    11  37.5 Open Water                  
-## 12    21  36.0 Developed, Open Space       
-## 13    22  33.5 Developed, Low Intensity    
-## 14    23  33.4 Developed, Medium Intensity
+## # A tibble: 14 × 6
+##    layer level class    id metric     value
+##    <int> <chr> <int> <int> <chr>      <dbl>
+##  1     1 class    11    NA contig_mn 0.130 
+##  2     1 class    21    NA contig_mn 0.113 
+##  3     1 class    22    NA contig_mn 0.127 
+##  4     1 class    23    NA contig_mn 0.0805
+##  5     1 class    24    NA contig_mn 0.144 
+##  6     1 class    31    NA contig_mn 0.282 
+##  7     1 class    41    NA contig_mn 0.383 
+##  8     1 class    42    NA contig_mn 0.463 
+##  9     1 class    43    NA contig_mn 0.424 
+## 10     1 class    52    NA contig_mn 0.411 
+## 11     1 class    71    NA contig_mn 0.337 
+## 12     1 class    81    NA contig_mn 0.366 
+## 13     1 class    90    NA contig_mn 0.464 
+## 14     1 class    95    NA contig_mn 0.321
 ```
+
+Wrangle the output a bit to get a better look. 
+Remember `landscapemetrics` output is designed to combine output with `bind_rows`:
+
+
+``` r
+class_indices <-
+  bind_rows(
+    lsm_c_ai(lc_sr),        # aggregation index
+    lsm_c_contig_mn(lc_sr)  # mean of contiguity index
+         ) %>%
+     pivot_wider(names_from = metric, 
+                values_from = value) %>%
+    left_join(nlcd_codes, 
+              by = c('class' = 'ID') ) %>%
+    select(Class, ai, contig_mn) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 1))) %>% 
+  arrange(desc(ai)) 
+class_indices %>%
+  knitr::kable() 
+```
+
+
+
+|Class                        |   ai| contig_mn|
+|:----------------------------|----:|---------:|
+|Barren Land (Rock/Sand/Clay) | 82.7|       0.3|
+|Mixed Forest                 | 76.1|       0.4|
+|Woody Wetlands               | 75.6|       0.5|
+|Pasture/Hay                  | 74.7|       0.4|
+|Evergreen Forest             | 73.3|       0.5|
+|Emergent Herbaceous Wetlands | 67.8|       0.3|
+|Developed High Intensity     | 64.4|       0.1|
+|Deciduous Forest             | 60.5|       0.4|
+|Grassland/Herbaceous         | 59.5|       0.3|
+|Shrub/Scrub                  | 57.9|       0.4|
+|Open Water                   | 37.5|       0.1|
+|Developed, Open Space        | 36.0|       0.1|
+|Developed, Low Intensity     | 33.5|       0.1|
+|Developed, Medium Intensity  | 33.4|       0.1|
 
 These data indicate that of our vegetation types, Mixed Forest are the most aggregated---pixels classified as Mixed Forest tend to share a lot of edges with each other (AI = 76.1). 
 One could interpret this as Mixed Forest being the "clumpiest" type of vegetation in the landscape around Unity Environmental University. 
 (While Barren Land has a higher AI, recall from Table \@ref(tab:AumCTab) it is relatively rare in the landscape)
 At the other end of the scale, most of the developed pixels are less aggregated (AI = 33-36), meaning they tend to share more edges with different classifications. 
+Meanwhile, patches of Evergreen Forest, on average, tend to be more contiguous than the average patch of Mixed Forest.
 
-Finally, add the Aggregation Index to the table of class-level statistics, and clean it up:
+Finally, add the indices to the table of class-level statistics, and clean it up:
 
 
 ``` r
 class_stats <-
   full_join(class_stats, 
-            ai_c, 
-            by = c('ID', 'Class') ) 
+            class_indices, 
+            by = c('Class') ) 
   
 class_stats %>%
-  mutate(across(where(is.numeric), ~ round(.x, 1))) %>%
-  unite(`Mean patch size (ha, ± sd)`, c(HaMean, HaSD), sep = ' ± ') %>%
+  unite(`Mean patch size (ha, ± sd)`, c(area_mn, area_sd), sep = ' ± ') %>%
   rename(`Total area in patches (ha)` = TotalHa, 
-         `Aggregation Index` = Agg) %>%
-  select(-ID) %>%
+         `Aggregation Index` = ai, 
+         `Contiguity Index` = contig_mn) %>%
   knitr::kable() 
 ```
 
@@ -536,22 +523,22 @@ class_stats %>%
 
 Table: (\#tab:unnamed-chunk-19)Class-level landscape metrics for area around Unity Environmental University.
 
-|Class                        | Total area in patches (ha)|Mean patch size (ha, ± sd) | Aggregation Index|
-|:----------------------------|--------------------------:|:--------------------------|-----------------:|
-|Mixed Forest                 |                     2247.4|8.3 ± 28.3                 |              76.1|
-|Evergreen Forest             |                      986.7|4 ± 9.5                    |              73.3|
-|Pasture/Hay                  |                      534.4|2.4 ± 5.5                  |              74.7|
-|Woody Wetlands               |                      448.1|4.1 ± 11                   |              75.6|
-|Deciduous Forest             |                      366.9|1.6 ± 3.1                  |              60.5|
-|Developed, Open Space        |                      232.4|0.4 ± 0.8                  |              36.0|
-|Developed, Low Intensity     |                      172.3|0.3 ± 0.6                  |              33.5|
-|Developed, Medium Intensity  |                       63.3|0.3 ± 0.7                  |              33.4|
-|Emergent Herbaceous Wetlands |                       55.2|1.5 ± 3.2                  |              67.8|
-|Barren Land (Rock/Sand/Clay) |                       48.4|3 ± 8.3                    |              82.7|
-|Shrub/Scrub                  |                       44.5|1 ± 0.8                    |              57.9|
-|Grassland/Herbaceous         |                       36.5|0.9 ± 1.2                  |              59.5|
-|Developed High Intensity     |                       18.4|0.6 ± 1.8                  |              64.4|
-|Open Water                   |                        1.9|0.2 ± 0.2                  |              37.5|
+|Class                        | Total area in patches (ha)|Mean patch size (ha, ± sd) | Aggregation Index| Contiguity Index|
+|:----------------------------|--------------------------:|:--------------------------|-----------------:|----------------:|
+|Mixed Forest                 |                       2247|8.3 ± 28.3                 |              76.1|              0.4|
+|Evergreen Forest             |                        987|4 ± 9.5                    |              73.3|              0.5|
+|Pasture/Hay                  |                        534|2.4 ± 5.5                  |              74.7|              0.4|
+|Woody Wetlands               |                        448|4.1 ± 11                   |              75.6|              0.5|
+|Deciduous Forest             |                        367|1.6 ± 3.1                  |              60.5|              0.4|
+|Developed, Open Space        |                        232|0.4 ± 0.8                  |              36.0|              0.1|
+|Developed, Low Intensity     |                        172|0.3 ± 0.6                  |              33.5|              0.1|
+|Developed, Medium Intensity  |                         63|0.3 ± 0.7                  |              33.4|              0.1|
+|Emergent Herbaceous Wetlands |                         55|1.5 ± 3.2                  |              67.8|              0.3|
+|Barren Land (Rock/Sand/Clay) |                         48|3 ± 8.3                    |              82.7|              0.3|
+|Shrub/Scrub                  |                         45|1 ± 0.8                    |              57.9|              0.4|
+|Grassland/Herbaceous         |                         37|0.9 ± 1.2                  |              59.5|              0.3|
+|Developed High Intensity     |                         18|0.6 ± 1.8                  |              64.4|              0.1|
+|Open Water                   |                          2|0.2 ± 0.2                  |              37.5|              0.1|
 
 ## Patch-level metrics 
 
@@ -674,7 +661,7 @@ Indeed, both forest types have many small patches.
 Neither have many patches larger than about 50 ha, and all Evergreen Forest patches are less than 100 ha while Mixed Forest has a few patches larger than 100 ha. 
 
 `landscapemetrics` provides functions to visualize several of the calculated results. 
-For example, when a specific class is given to the `get patches` function via the `class` argument, the result is a spatRaster that can be built to show the identified patches by land cover class:
+For example, when a specific class is given to the `get_patches` function via the `class` argument, the result is a spatRaster that can be built to show the identified patches by land cover class:
 
 
 ``` r
@@ -683,6 +670,11 @@ names(p_sr) <- 'Mixed Forest'
 p_sr$`Evergreen Forest` <- get_patches(lc_sr, class = 42)[[1]][[1]]
 # NOTE: `Mixed Forest` and `Evergreen Forest` are unique to the example. 
 # It is very likely you will want to investigate different land cover classes
+
+# NOTE: Values in coord_sf are unique to the example! 
+# You cannot copy-paste this chunk without editing to complete your assignment.
+# Your landscape will require different coordinates to set a map extent. 
+# Run st_bbox(aoi_sf) to find them, using st_transform(3857) if necessary
 
 ggplot() + theme_void(18) + 
   geom_spatraster(data = p_sr,
@@ -702,20 +694,18 @@ ggplot() + theme_void(18) +
 <p class="caption">(\#fig:ViewPatches)Patches of two forest types identified by the `lsm_p_area` function.</p>
 </div>
 
-``` r
-# NOTE: Values in coord_sf are unique to the example! 
-# You cannot copy-paste this chunk without editing to complete your assignment.
-# Your landscape will require different coordinates to set a map extent. 
-# Run st_bbox(aoi_sf) to find them, using st_transform(3857) if necessary
-```
-
 ### Evaluating patch configuration 
 
 The large number of small patches raises the question about the potential quality of these patches---how to identify patches that are actually meaningful chunks of contiguous land cover?
 
+Recall from last week's reading: 
+
+> The size of a refuge patch influences its detectability and availability to different organisms and the number of individuals it can support, whilst patch shape determines the availability of core habitat uncompromised by edge effects. 
+><footer class="blockquote-footer" style="text-align: right;">@robinson2013, p. 1325</footer>
+
 The function `lsm_p_core` calculates *core areas*---the area of a patch that isn't on "the edge".
 What's more, one can define how wide "the edge" is, in terms of number of pixels. 
-Setting the edge count higher means area within the patch will only count as *core* if it is sufficently far away from the edge. 
+Setting the edge count higher means area within the patch will only count as *core* if it is sufficiently far from the edge. 
 This parameter can be very important when studying organisms that are more or less sensitive to edge effects in their habitat.
 
 Let's quickly compare the effect of increasing the edge margin from 30 m (1 pixel) to 90 m (3 pixels):
@@ -773,45 +763,90 @@ Let's quickly compare the effect of increasing the edge margin from 30 m (1 pixe
 When the edge margin is set to 30 m, only 125 of those 271 Mixed Forest patches contain any core area. 
 Increasing the edge margin to 90 m---effectively saying that a core area needs to be at least 3x farther away from the patch edge---reduces the number of Mixed Forest patches with core area to just 36. 
 
-Before moving on, create a table summarizing core area properties for these two forest types in this landscape. 
-We'll set the edge depth to 2 pixels, or 60 m:
+Recall that by swapping out the `c` for a `p` one can calculate patch-level  metrics. 
+Here, we calculate the Contiguity Index that was summarized to the class level above, and we add the Shape metric, which calculates patch complexity as a perimeter-area ratio (@patton1975). 
+Since we are building a table, let's run the core area calculation, as well, this time with an edge depth set to 2 pixels, or 60 m:
 
 
 ``` r
+patch_indices <-
+  bind_rows(
+    lsm_p_contig(lc_sr),               # contiguity index
+    lsm_p_shape(lc_sr),                # Shape, a perimter-area ratio
+    lsm_p_core(lc_sr, edge_depth = 2)  # core area per patch
+         ) %>%
+     pivot_wider(names_from = metric, 
+                values_from = value) %>%
+    left_join(nlcd_codes, 
+              by = c('class' = 'ID') ) %>%
+    select(Class, id, core, contig, shape) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 1))) %>% 
+  arrange(desc(core)) %>%
+  rename("PatchID" = 'id', "CI" = 'contig', 
+         'Shape' = 'shape', 'CoreHa' = 'core')
+patch_indices %>%
+  slice(1:10) %>%
+  knitr::kable() 
+```
+
+
+
+Table: (\#tab:unnamed-chunk-26)First ten rows of patch-level metrics identified by unique patch ID and land cover class.
+
+|Class            | PatchID| CoreHa|  CI| Shape|
+|:----------------|-------:|------:|---:|-----:|
+|Mixed Forest     |    2037|  100.4| 0.8|   9.9|
+|Woody Wetlands   |    2495|   47.8| 0.9|   4.7|
+|Mixed Forest     |    1958|   44.1| 0.8|   8.7|
+|Mixed Forest     |    2053|   42.2| 0.8|   7.9|
+|Evergreen Forest |    1739|   37.8| 0.9|   3.7|
+|Mixed Forest     |    1891|   33.2| 0.8|   7.0|
+|Mixed Forest     |    1895|   28.4| 0.8|   7.5|
+|Mixed Forest     |    2132|   21.3| 0.8|   5.1|
+|Mixed Forest     |    2094|   20.2| 0.8|   5.3|
+|Pasture/Hay      |    2336|   19.8| 0.8|   4.0|
+
+Note the PatchID column, which gives each patch a unique identifier.
+You'll use this below.
+
+Before moving on, let's summarize patches with core area for the two dominant forest types, Mixed Forest and Evergreen Forest:
+
+
+``` r
+# NOTE: `Mixed Forest` and `Evergreen Forest` are unique to the example. 
+# It is very likely you will want to investigate different land cover classes
 mef_p_core <-
-  lsm_p_core(lc_sr, edge_depth = 2) %>%
-    rename(ID = class,    
-           patchID = id, 
-           CoreHa = value) %>%
-    left_join(nlcd_codes, by = 'ID' ) %>%
+  patch_indices %>%
     filter(Class %in% c("Mixed Forest", "Evergreen Forest"), 
-           CoreHa > 0 ) %>%
-    select(ID, Class, patchID, CoreHa)
+           CoreHa > 0 ) 
 mef_p_core %>%
  group_by(Class) %>%
   summarize(`N w/ core` = n(), 
             `Largest (ha)` = max(CoreHa) %>% round(0), 
-            `Smallest (ha)` = min(CoreHa)%>% round(2),
+            `Smallest (ha)` = min(CoreHa)%>% round(2), 
+            `Median area (ha)` = median(CoreHa) %>% round(1),
             `Mean area (±SE)` = paste0(round(mean(CoreHa),1), ' ± ', 
-                                       round(sd(CoreHa/sqrt(n()), 2))) ) %>%
+                                       round(sd(CoreHa/sqrt(n()), 2))), 
+           `Mean CI (±SE)` = paste0(round(mean(CI),2), ' ± ', 
+                                    round(sd(CI/sqrt(n()), 3))), 
+           `Mean Shape (±SE)` = paste0(round(mean(Shape),2), ' ± ', 
+                                       round(sd(Shape/sqrt(n()), 3)))) %>%
   knitr::kable()
 ```
 
 
 
-Table: (\#tab:unnamed-chunk-26)Summary statistics for core area (at least 60 m from patch edge) by forest type.
+Table: (\#tab:ForCore)Summary statistics for core area (at least 60 m from patch edge) by forest type.
 
-|Class            | N w/ core| Largest (ha)| Smallest (ha)|Mean area (±SE) |
-|:----------------|---------:|------------:|-------------:|:---------------|
-|Evergreen Forest |        49|           38|          0.09|3.5 ± 1         |
-|Mixed Forest     |        68|          100|          0.09|6.4 ± 2         |
-
-``` r
-# NOTE: `Mixed Forest` and `Evergreen Forest` are unique to the example. 
-# It is very likely you will want to investigate different land cover classes
-```
+|Class            | N w/ core| Largest (ha)| Smallest (ha)| Median area (ha)|Mean area (±SE) |Mean CI (±SE) |Mean Shape (±SE) |
+|:----------------|---------:|------------:|-------------:|----------------:|:---------------|:-------------|:----------------|
+|Evergreen Forest |        49|           38|           0.1|              1.3|3.5 ± 1         |0.73 ± 0      |2.75 ± 0         |
+|Mixed Forest     |        68|          100|           0.1|              1.4|6.4 ± 2         |0.71 ± 0      |3.69 ± 0         |
 
 The smallest core areas are still a single pixel (0.09 ha), but as configured here, they are in the center of patches that include the core pixel + two pixels in each direction.
+Note also the median area is nearly the same between the two, even though the mean is nearly 2x larger for the Mixed Forest. 
+The median reflects the disproportionate number of small patches in the landscape, and unlike the mean, is not skewed by the fact the largest Mixed Forest patches are much larger than the Evergreen Forest.
+While the two forest types are similar in contiguity, Mixed Forest patches are generally more complex---the minimum value of Shape = 1 and it increases with complexity.
 
 These patch configurations can be visualized as well. 
 The `get_boundaries` function returns not just the boundaries of patches, but distinguishes edges from core areas using the same `edge_depth` argument as above, using values of 1 and 0, respectively. 
@@ -829,6 +864,7 @@ ggplot() + theme_void(18) +
                   aes(fill = after_stat(value)) ) +
   geom_sf(data = aoi_sf, fill = NA, size = 2) + 
   coord_sf(crs = 3857, 
+           # NOTE: Values in coord_sf are unique to the example! See above.
            xlim = c(-7826022, -7816011), 
            ylim = c(5445845, 5455861)) +
   facet_wrap(~lyr) + 
@@ -843,47 +879,148 @@ ggplot() + theme_void(18) +
 
 <img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-27-1.png" alt="" width="672" />
 
+Now we can see some of the patterns summarized in Table \@ref(tab:ForCore)---lots of small patches, several large ones. 
+
+Obviously there are many different directions one can go with these data. 
+For the purpose of demonstration, let's determine the largest patches of the two dominant forest types and focus the last bit of our analysis on them. 
+
+
 ``` r
-# NOTE: Values in coord_sf are unique to the example! See above.
+# ID largest core patches by two forest types
+  mef_p_core %>%
+    group_by(Class) %>%
+    arrange(desc(CoreHa)) %>%
+    slice(1) %>%
+  knitr::kable()
 ```
 
-Getting to see core areas on the map naturally makes one wonder whether they fall into any of the conservation area features analysed previously. 
-It is easy to overlay the PADUS vector data
+
+
+Table: (\#tab:PatchStats)Core area, Contiguity Index (CI), and the Shape complexity metric for the largest patch in each of two dominant forest types.
+
+|Class            | PatchID| CoreHa|  CI| Shape|
+|:----------------|-------:|------:|---:|-----:|
+|Evergreen Forest |    1739|   37.8| 0.9|   3.7|
+|Mixed Forest     |    2037|  100.4| 0.8|   9.9|
+
+We can filter the patch raster by `patchID` to plot only the patches with the largest core area for the two forest types:
 
 
 ``` r
-ggplot() + theme_void(18) + 
-  geom_spatraster(data = b_sr,
-                  aes(fill = after_stat(value)) ) +
-  geom_sf(data = aoi_sf, fill = NA, size = 2) + 
-  geom_sf(data = padus_sf %>% sf_dissolve(), 
-          fill = NA, size = 0.6, color = 'purple') + 
-    coord_sf(crs = 3857, 
-           xlim = c(-7826022, -7816011), 
-           ylim = c(5445845, 5455861)) +
-  facet_wrap(~lyr) + 
-  scale_fill_continuous(n.breaks = 2, 
-                        breaks = c(0,1),
-                        labels = c("Core", "Edge"), 
-                        na.value = 'transparent') +
-  theme(legend.position = "bottom", 
-        legend.direction = "horizontal",
-        legend.title = element_blank())
+# Filter out of patch raster above by patch ID
+  p_sr %in% c(1739, 2037) %>%
+  plot(legend = F)
 ```
 
 <img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-28-1.png" alt="" width="672" />
 
+Raster data can be tricky to manipulate. 
+Now that the data aren't terribly large, it is safe to convert to vector data, which are often a lot easier to plot and wrangle. 
+
+Combine the `merge` and `get_patches` functions to extract the patch data for the two forest types, filter on the patches identified above, and wrangle into an *sf* object : 
+
+
 ``` r
-# NOTE: Values in coord_sf are unique to the example! See above.
+# wrangle raster data into sf object
+  BigP_sf <-
+      merge(
+        get_patches(lc_sr, class = 42)[[1]][[1]], 
+        get_patches(lc_sr, class = 43)[[1]][[1]] 
+          ) %>%
+        rename("Patch" = 'lyr.1') %>%
+        filter(Patch %in% c(1739, 2037) ) %>%
+        as.polygons(dissolve = TRUE) %>% # terra function for spatVector
+        mutate(Patch = as.character(Patch), 
+               Forest = recode(Patch, 
+                              '2037' = 'Mixed Forest', 
+                              '1739' = 'Evergreen Forest')) %>% 
+        st_as_sf() %>% # convert spatVector to sf
+        st_transform(3857)
+# Plot sf object
+  ggplot() + theme_void(14) +
+    geom_sf(data = BigP_sf, 
+            aes(fill =  Forest)) 
+```
+
+<div class="figure">
+<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-29-1.png" alt="The patches with the largest core area in each of two dominant forest types in the landscape around Unity Environmental University." width="672" />
+<p class="caption">(\#fig:unnamed-chunk-29)The patches with the largest core area in each of two dominant forest types in the landscape around Unity Environmental University.</p>
+</div>
+
+This gives us a great look at the patches with the largest amount of core area for the two forest types. 
+Consistent with Table \@ref(tab:PatchStats), the patch of Evergreen Forest is smaller---one-third less core area---than the largest Mixed Forest patch. 
+The Evergreen Forest patch is more contiguous, and the Mixed Forest patch is much more complex in terms of perimter-area ratio.
+
+
+Getting to see core areas on the map naturally makes one wonder whether they fall into any of the conservation area features analysed previously. 
+It is easy to overlay the PADUS vector data for the AOI:
+
+
+``` r
+ggplot() + theme_void(14) +
+  geom_sf(data = BigP_sf, 
+          aes(fill =  Forest)) +
+    geom_sf(data = padus_sf, 
+            fill = NA, size = 0.6, color = 'purple')
+```
+
+<div class="figure">
+<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-30-1.png" alt="All PAD-US tracts and the largest patches of two dominant forest types in the AOI." width="672" />
+<p class="caption">(\#fig:unnamed-chunk-30)All PAD-US tracts and the largest patches of two dominant forest types in the AOI.</p>
+</div>
+
+It is interesting to note that the largest patch of Mixed Forest in the landscape falls into multiple protected areas and a considerable amount of land outside of formal protection. 
+One can use GIS functions to zoom in and learn more by combining with the PAD-US data: 
+
+
+``` r
+# Combine vector datasets
+  mf_sf <-
+    BigP_sf %>%
+      st_intersection(padus_sf) %>%
+      filter(Forest == 'Mixed Forest', 
+             OwnerType != 'UNK') 
+# View zoomed-in map
+  ggplot() + theme_void(14) +
+    geom_sf(data = BigP_sf %>% filter(Forest == 'Mixed Forest'), 
+            fill = 'grey50', color = 'black')  +
+    geom_sf(data = mf_sf, fill = NA, color = 'darkgreen', lwd = 2) 
+```
+
+<div class="figure">
+<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-31-1.png" alt="Tracts identified in the PAD-US dataset that overlay the largest patch of Mixed Forest in the landscape around Unity Environmental University." width="672" />
+<p class="caption">(\#fig:unnamed-chunk-31)Tracts identified in the PAD-US dataset that overlay the largest patch of Mixed Forest in the landscape around Unity Environmental University.</p>
+</div>
+
+
+``` r
+mf_sf %>%
+  tibble() %>%
+  select(Owner, Name, Ha) %>%
+  knitr::kable()
 ```
 
 
-Several landscape metrics allow one to evaluate patch configuration. 
-Three properties of patches we'll focus on here include
 
+Table: (\#tab:unnamed-chunk-32)Protected areas in the Mixed Forest patch with the largest amount of core area.
 
-* Perimeter:Area Ratio, 
+|Owner                          |Name                                              |    Ha|
+|:------------------------------|:-------------------------------------------------|-----:|
+|Royal River Conservation Trust |Bradley - Pineland Corridor                       |  84.6|
+|Maine Minor Civil Division     |Pownal Municipal Woodlot-Allen Road               |  72.9|
+|Royal River Conservation Trust |Bradbury-Pineland Corridor                        |  42.9|
+|Royal River Conservation Trust |Pisgah Hill Preserve-Pisgah Hill Preserve - Snow  |   1.5|
+|Maine Minor Civil Division     |Pownal Municipal Woodlot                          | 142.6|
+|Royal River Conservation Trust |Pisgah Hill Preserve                              |  35.8|
+|Royal River Conservation Trust |Pisgah Hill Preserve                              |  83.8|
+|Royal River Conservation Trust |Pisgah Hill Preserve                              |   8.5|
+|Royal River Conservation Trust |Pisgah Hill Preserve                              |  14.0|
+|PVT                            |Pisgah Hill Project                               |   8.0|
+|PVT                            |Crain-Lawrence Easement                           |  36.9|
+|Private                        |Waterhouse Farm                                   |  37.0|
+|Private                        |Crain-Lawrence Easement                           |  36.9|
+|Private                        |Pisgah Hill Preserve-Pisgah Hill Preserve - Chhem |   0.0|
 
-For the Contiguity Index, 
+From the PAD-US data, we see that the Royal River Trust owns a considerable amount of this mixed-forest patch, but the town of Pownal owns some of it, too.
+These are the Interested and Affected Parties---along with the owners of the unprotected lands between the conservation tracts---that a Landscape Action Plan might target for Mixed Forest conservation in this landscape.
 
-> values increase, therefore, as patch contiguity, or connectedness, increases.

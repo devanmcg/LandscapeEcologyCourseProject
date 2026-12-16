@@ -1,7 +1,7 @@
 --- 
 title: "Landscape Ecology Course Project Handbook"
 subtitle: "Script and worked examples of weekly assignments for the SNRM 610 course project"
-date: "Last compiled: 2026-12-11"
+date: "Last compiled: 2026-12-15"
 site: bookdown::bookdown_site
 output: 
   bookdown::gitbook:
@@ -13,6 +13,7 @@ documentclass: book
 bibliography: [resources.bib, packages.bib]
 biblio-style: apalike
 link-citations: yes
+suppress-bibliography: false
 ---
 
 # Introduction to the Course Project {- #intro}
@@ -89,17 +90,17 @@ Run this little chunk to determine whether packages are currently installed:
                 'sf','terra','tidyterra','spatialEco', # GIS packages
                 'osmdata','OpenStreetMap',             # OpenStreetMap data
                 'tigris', 'FedData', 'rsi')            # Data connectors
-# empty tibble object to store results
+# create empty data.frame to store results
   pack_status = data.frame(Package = as.character(), 
-                       Installed = as.logical() ) 
-# Loop through required packages and populate status tibble  
+                           Installed = as.logical() ) 
+# Loop through required packages and populate status table  
   for(i in 1:length(req_packs)) {
         data.frame(
                 Package = req_packs[i], 
                 Installed = pacman::p_isinstalled(req_packs[i]) 
                 ) |>
           rbind(pack_status) -> pack_status }
-# Print a table of required packages and their current status 
+# Print table of required packages and their current status 
   pack_status 
 ```
 

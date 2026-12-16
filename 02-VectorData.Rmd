@@ -22,10 +22,10 @@ Lots more information about PAD-US, including links to the  definitions of vario
   aoi_sf <- st_read('./data/CourseProject.gpkg', 'AOI', quiet = T)
   padus_sf <- st_read('./data/CourseProject.gpkg', 'padus0', quiet = T) 
   # tigris data
-  ua5k_sf <- st_read('./data/CourseProject.gpkg', 'ua5k')
-  ua10k_sf <- st_read('./data/CourseProject.gpkg', 'ua10k')
-  places_sf2 <- st_read('./data/CourseProject.gpkg', 'places')
-  schools_sf2 <- st_read('./data/CourseProject.gpkg', 'schools')
+  ua5k_sf <- st_read('./data/CourseProject.gpkg', 'ua5k', quiet = T)
+  ua10k_sf <- st_read('./data/CourseProject.gpkg', 'ua10k', quiet = T)
+  places_sf2 <- st_read('./data/CourseProject.gpkg', 'places', quiet = T)
+  schools_sf2 <- st_read('./data/CourseProject.gpkg', 'schools', quiet = T)
 ```
 
 ```{r eval = FALSE}

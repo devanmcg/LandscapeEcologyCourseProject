@@ -229,7 +229,7 @@ div.csl-indent {
 <li class="chapter" data-level="6.3" data-path="landscape-metrics.html"><a href="landscape-metrics.html#class-level-metrics"><i class="fa fa-check"></i><b>6.3</b> Class-level metrics</a>
 <ul>
 <li class="chapter" data-level="6.3.1" data-path="landscape-metrics.html"><a href="landscape-metrics.html#summary-statistics"><i class="fa fa-check"></i><b>6.3.1</b> Summary statistics</a></li>
-<li class="chapter" data-level="6.3.2" data-path="landscape-metrics.html"><a href="landscape-metrics.html#aggregation-index"><i class="fa fa-check"></i><b>6.3.2</b> Aggregation Index</a></li>
+<li class="chapter" data-level="6.3.2" data-path="landscape-metrics.html"><a href="landscape-metrics.html#shape-metrics"><i class="fa fa-check"></i><b>6.3.2</b> Shape metrics</a></li>
 </ul></li>
 <li class="chapter" data-level="6.4" data-path="landscape-metrics.html"><a href="landscape-metrics.html#patch-level-metrics"><i class="fa fa-check"></i><b>6.4</b> Patch-level metrics</a>
 <ul>
@@ -239,6 +239,7 @@ div.csl-indent {
 </ul></li>
 <li class="chapter" data-level="7" data-path="submit-landscape-action-plan.html"><a href="submit-landscape-action-plan.html"><i class="fa fa-check"></i><b>7</b> Submit Landscape Action Plan</a></li>
 <li class="chapter" data-level="8" data-path="landscape-action-plan-presentation.html"><a href="landscape-action-plan-presentation.html"><i class="fa fa-check"></i><b>8</b> Landscape Action Plan presentation</a></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
 <li class="divider"></li>
 <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
 
@@ -263,14 +264,15 @@ div.csl-indent {
 <h1><span class="header-section-number">Week 6</span> Landscape Metrics<a href="landscape-metrics.html#landscape-metrics" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <p>This example uses the <code>landscapemetrics</code> package created by <span class="citation">Hesselbarth et al. (<a href="#ref-hesselbarth2019">2019</a>)</span> for <strong>R</strong> to demonstrate several landscape metrics, through their calculation and visualization.</p>
 <p>The <a href="https://r-spatialecology.github.io/landscapemetrics/#using-landscapemetrics"><code>landscapemetrics</code> package help file</a> explains the structure of the included functions: All start with <code>lsm</code>; the second character specifies the level of analysis (<code>p</code> = patch, <code>c</code> = class, <code>l</code> = landscape); and the third part abbreviates the metric.</p>
+<p>In addition to demonstrating various calculations, the example script emphasises wrangling to produce tables and graphs, because if one cannot summarize and visualize landscape metrics, knowing how to calculate them serves little purpose.</p>
 <div id="getting-started" class="section level2 hasAnchor" number="6.1">
 <h2><span class="header-section-number">6.1</span> Getting started<a href="landscape-metrics.html#getting-started" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<div class="sourceCode" id="cb95"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb95-1"><a href="landscape-metrics.html#cb95-1" tabindex="-1"></a><span class="co"># load this week&#39;s packages</span></span>
-<span id="cb95-2"><a href="landscape-metrics.html#cb95-2" tabindex="-1"></a>  pacman<span class="sc">::</span><span class="fu">p_load</span>(tidyverse, sf, terra, tidyterra, landscapemetrics, spatialEco)</span></code></pre></div>
+<div class="sourceCode" id="cb91"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb91-1"><a href="landscape-metrics.html#cb91-1" tabindex="-1"></a><span class="co"># load this week&#39;s packages</span></span>
+<span id="cb91-2"><a href="landscape-metrics.html#cb91-2" tabindex="-1"></a>  pacman<span class="sc">::</span><span class="fu">p_load</span>(tidyverse, sf, terra, tidyterra, landscapemetrics, spatialEco)</span></code></pre></div>
 <p>Load land cover data for the example landscape:</p>
-<div class="sourceCode" id="cb96"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb96-1"><a href="landscape-metrics.html#cb96-1" tabindex="-1"></a>lc_sr <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">&#39;./NLCD.tif&#39;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb92"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb92-1"><a href="landscape-metrics.html#cb92-1" tabindex="-1"></a>lc_sr <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">&#39;./NLCD.tif&#39;</span>)</span></code></pre></div>
 <p>Ensure the landscape is compatible with <code>landscapemetrics</code>, especially that it has a meters-based projection:</p>
-<div class="sourceCode" id="cb97"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb97-1"><a href="landscape-metrics.html#cb97-1" tabindex="-1"></a><span class="fu">check_landscape</span>(lc_sr)</span></code></pre></div>
+<div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="landscape-metrics.html#cb93-1" tabindex="-1"></a><span class="fu">check_landscape</span>(lc_sr)</span></code></pre></div>
 <pre><code>##   layer       crs units   class n_classes OK
 ## 1     1 projected     m integer        14  ✔</code></pre>
 <p>The examples that follow use several functions from <code>landscapemetrics</code> and usually first show the raw output of the function being demonstrated.
@@ -300,41 +302,39 @@ Figure 6.1: Illustration of two common options for defining neighborliness in la
 </p>
 </div>
 <p><code>lsm_l_ta</code> calculates the total area of the landscape that falls into patches by the two different definitions:</p>
-<div class="sourceCode" id="cb99"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb99-1"><a href="landscape-metrics.html#cb99-1" tabindex="-1"></a><span class="fu">lsm_l_ta</span>(lc_sr, <span class="at">directions =</span> <span class="dv">4</span>) </span></code></pre></div>
+<div class="sourceCode" id="cb95"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb95-1"><a href="landscape-metrics.html#cb95-1" tabindex="-1"></a><span class="fu">lsm_l_ta</span>(lc_sr, <span class="at">directions =</span> <span class="dv">4</span>) </span></code></pre></div>
 <pre><code>## # A tibble: 1 × 6
 ##   layer level     class    id metric value
 ##   &lt;int&gt; &lt;chr&gt;     &lt;int&gt; &lt;int&gt; &lt;chr&gt;  &lt;dbl&gt;
 ## 1     1 landscape    NA    NA ta     5256.</code></pre>
-<div class="sourceCode" id="cb101"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb101-1"><a href="landscape-metrics.html#cb101-1" tabindex="-1"></a><span class="fu">lsm_l_ta</span>(lc_sr, <span class="at">directions =</span> <span class="dv">8</span>) </span></code></pre></div>
+<div class="sourceCode" id="cb97"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb97-1"><a href="landscape-metrics.html#cb97-1" tabindex="-1"></a><span class="fu">lsm_l_ta</span>(lc_sr, <span class="at">directions =</span> <span class="dv">8</span>) </span></code></pre></div>
 <pre><code>## # A tibble: 1 × 6
 ##   layer level     class    id metric value
 ##   &lt;int&gt; &lt;chr&gt;     &lt;int&gt; &lt;int&gt; &lt;chr&gt;  &lt;dbl&gt;
 ## 1     1 landscape    NA    NA ta     5256.</code></pre>
 <p>To calculate what proportion of the landscape is in patches, find the total landscape area, and divide from the above:</p>
-<div class="sourceCode" id="cb103"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb103-1"><a href="landscape-metrics.html#cb103-1" tabindex="-1"></a>aoi_ha <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">st_area</span>(aoi_sf) <span class="sc">*</span> <span class="fl">0.0001</span>)</span>
-<span id="cb103-2"><a href="landscape-metrics.html#cb103-2" tabindex="-1"></a>aoi_ha</span></code></pre></div>
+<div class="sourceCode" id="cb99"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb99-1"><a href="landscape-metrics.html#cb99-1" tabindex="-1"></a>aoi_ha <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">st_area</span>(aoi_sf) <span class="sc">*</span> <span class="fl">0.0001</span>)</span>
+<span id="cb99-2"><a href="landscape-metrics.html#cb99-2" tabindex="-1"></a>aoi_ha</span></code></pre></div>
 <pre><code>## [1] 10026.6</code></pre>
 <p>Other functions calculate the mean patch area, and the standard deviation of patch area, as a measure of variability around the mean:</p>
-<div class="sourceCode" id="cb105"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb105-1"><a href="landscape-metrics.html#cb105-1" tabindex="-1"></a><span class="fu">lsm_l_area_mn</span>(lc_sr, <span class="dv">4</span>) </span></code></pre></div>
-<pre><code>## # A tibble: 1 × 6
+<div class="sourceCode" id="cb101"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb101-1"><a href="landscape-metrics.html#cb101-1" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb101-2"><a href="landscape-metrics.html#cb101-2" tabindex="-1"></a>  <span class="fu">lsm_l_area_mn</span>(lc_sr, <span class="dv">4</span>),</span>
+<span id="cb101-3"><a href="landscape-metrics.html#cb101-3" tabindex="-1"></a>  <span class="fu">lsm_l_area_mn</span>(lc_sr, <span class="dv">8</span>) </span>
+<span id="cb101-4"><a href="landscape-metrics.html#cb101-4" tabindex="-1"></a>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">value =</span> <span class="fu">round</span>(value, <span class="dv">2</span>))</span></code></pre></div>
+<pre><code>## # A tibble: 2 × 6
 ##   layer level     class    id metric  value
 ##   &lt;int&gt; &lt;chr&gt;     &lt;int&gt; &lt;int&gt; &lt;chr&gt;   &lt;dbl&gt;
-## 1     1 landscape    NA    NA area_mn  1.06</code></pre>
-<div class="sourceCode" id="cb107"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb107-1"><a href="landscape-metrics.html#cb107-1" tabindex="-1"></a><span class="fu">lsm_l_area_mn</span>(lc_sr, <span class="dv">8</span>)</span></code></pre></div>
-<pre><code>## # A tibble: 1 × 6
+## 1     1 landscape    NA    NA area_mn  1.06
+## 2     1 landscape    NA    NA area_mn  2.01</code></pre>
+<div class="sourceCode" id="cb103"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb103-1"><a href="landscape-metrics.html#cb103-1" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb103-2"><a href="landscape-metrics.html#cb103-2" tabindex="-1"></a>  <span class="fu">lsm_l_area_sd</span>(lc_sr, <span class="dv">4</span>),</span>
+<span id="cb103-3"><a href="landscape-metrics.html#cb103-3" tabindex="-1"></a>  <span class="fu">lsm_l_area_sd</span>(lc_sr, <span class="dv">8</span>)</span>
+<span id="cb103-4"><a href="landscape-metrics.html#cb103-4" tabindex="-1"></a>)  <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">value =</span> <span class="fu">round</span>(value, <span class="dv">1</span>))</span></code></pre></div>
+<pre><code>## # A tibble: 2 × 6
 ##   layer level     class    id metric  value
 ##   &lt;int&gt; &lt;chr&gt;     &lt;int&gt; &lt;int&gt; &lt;chr&gt;   &lt;dbl&gt;
-## 1     1 landscape    NA    NA area_mn  2.01</code></pre>
-<div class="sourceCode" id="cb109"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb109-1"><a href="landscape-metrics.html#cb109-1" tabindex="-1"></a><span class="fu">lsm_l_area_sd</span>(lc_sr, <span class="dv">4</span>)</span></code></pre></div>
-<pre><code>## # A tibble: 1 × 6
-##   layer level     class    id metric  value
-##   &lt;int&gt; &lt;chr&gt;     &lt;int&gt; &lt;int&gt; &lt;chr&gt;   &lt;dbl&gt;
-## 1     1 landscape    NA    NA area_sd  6.62</code></pre>
-<div class="sourceCode" id="cb111"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb111-1"><a href="landscape-metrics.html#cb111-1" tabindex="-1"></a><span class="fu">lsm_l_area_sd</span>(lc_sr, <span class="dv">8</span>)</span></code></pre></div>
-<pre><code>## # A tibble: 1 × 6
-##   layer level     class    id metric  value
-##   &lt;int&gt; &lt;chr&gt;     &lt;int&gt; &lt;int&gt; &lt;chr&gt;   &lt;dbl&gt;
-## 1     1 landscape    NA    NA area_sd  10.3</code></pre>
+## 1     1 landscape    NA    NA area_sd   6.6
+## 2     1 landscape    NA    NA area_sd  10.3</code></pre>
 <p>Summary statistics for the typical patch area in the AOI under two neighborliness conditions:</p>
 <table>
 <colgroup>
@@ -373,10 +373,10 @@ You are, however, welcome always to compare the effects of setting <code>directi
 <h2><span class="header-section-number">6.3</span> Class-level metrics<a href="landscape-metrics.html#class-level-metrics" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>For the purpose of landscape analysis, <em>classes</em> refer to the classifications used in categorical landscape raster data.
 The examples use the land cover classifications from the National Land Cover Database, which is the <code>lc_sr</code> raster:</p>
-<div class="sourceCode" id="cb113"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb113-1"><a href="landscape-metrics.html#cb113-1" tabindex="-1"></a> lc_sr <span class="sc">%&gt;%</span></span>
-<span id="cb113-2"><a href="landscape-metrics.html#cb113-2" tabindex="-1"></a>    <span class="fu">droplevels</span>() <span class="sc">%&gt;%</span>  <span class="co"># drops unused levels (NLCD classes w/ no pixel in AOI)</span></span>
-<span id="cb113-3"><a href="landscape-metrics.html#cb113-3" tabindex="-1"></a>    <span class="fu">levels</span>() <span class="sc">%&gt;%</span> </span>
-<span id="cb113-4"><a href="landscape-metrics.html#cb113-4" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>() </span></code></pre></div>
+<div class="sourceCode" id="cb105"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb105-1"><a href="landscape-metrics.html#cb105-1" tabindex="-1"></a> lc_sr <span class="sc">%&gt;%</span></span>
+<span id="cb105-2"><a href="landscape-metrics.html#cb105-2" tabindex="-1"></a>    <span class="fu">droplevels</span>() <span class="sc">%&gt;%</span>  <span class="co"># drops unused levels (NLCD classes w/ no pixel in AOI)</span></span>
+<span id="cb105-3"><a href="landscape-metrics.html#cb105-3" tabindex="-1"></a>    <span class="fu">levels</span>() <span class="sc">%&gt;%</span> </span>
+<span id="cb105-4"><a href="landscape-metrics.html#cb105-4" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>() </span></code></pre></div>
 <table class="kable_wrapper">
 <caption>
 <span id="tab:unnamed-chunk-9">Table 1.1: </span>The 14 land cover classifications identified in the NLCD around Unity Environmental University.
@@ -457,7 +457,7 @@ The examples use the land cover classifications from the National Land Cover Dat
 <div id="summary-statistics" class="section level3 hasAnchor" number="6.3.1">
 <h3><span class="header-section-number">6.3.1</span> Summary statistics<a href="landscape-metrics.html#summary-statistics" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>View the total area of each land cover classification:</p>
-<div class="sourceCode" id="cb114"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb114-1"><a href="landscape-metrics.html#cb114-1" tabindex="-1"></a><span class="fu">lsm_c_ca</span>(lc_sr)</span></code></pre></div>
+<div class="sourceCode" id="cb106"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb106-1"><a href="landscape-metrics.html#cb106-1" tabindex="-1"></a><span class="fu">lsm_c_ca</span>(lc_sr)</span></code></pre></div>
 <pre><code>## # A tibble: 14 × 6
 ##    layer level class    id metric   value
 ##    &lt;int&gt; &lt;chr&gt; &lt;int&gt; &lt;int&gt; &lt;chr&gt;    &lt;dbl&gt;
@@ -477,7 +477,7 @@ The examples use the land cover classifications from the National Land Cover Dat
 ## 14     1 class    95    NA ca       55.2</code></pre>
 <p>Note that the function identifies the classes by their numeric ID, not their descriptive name, which isn’t terribly helpful for interpretation.
 Fortunately, the <em>FedData</em> package has a function that provides information used in mapping land cover classifications, including the names for each class ID:</p>
-<div class="sourceCode" id="cb116"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb116-1"><a href="landscape-metrics.html#cb116-1" tabindex="-1"></a>FedData<span class="sc">::</span><span class="fu">nlcd_colors</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb108"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb108-1"><a href="landscape-metrics.html#cb108-1" tabindex="-1"></a>FedData<span class="sc">::</span><span class="fu">nlcd_colors</span>()</span></code></pre></div>
 <pre><code>## # A tibble: 20 × 4
 ##       ID Class                        Color   Description                       
 ##    &lt;dbl&gt; &lt;chr&gt;                        &lt;chr&gt;   &lt;chr&gt;                             
@@ -502,14 +502,14 @@ Fortunately, the <em>FedData</em> package has a function that provides informati
 ## 19    90 Woody Wetlands               #C8E6F8 Areas where forest or shrubland v…
 ## 20    95 Emergent Herbaceous Wetlands #64B3D5 Areas where perennial herbaceous …</code></pre>
 <p>Pull out and store the relevant columns…</p>
-<div class="sourceCode" id="cb118"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb118-1"><a href="landscape-metrics.html#cb118-1" tabindex="-1"></a>nlcd_codes <span class="ot">&lt;-</span> FedData<span class="sc">::</span><span class="fu">nlcd_colors</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb118-2"><a href="landscape-metrics.html#cb118-2" tabindex="-1"></a>                <span class="fu">select</span>(ID, Class)</span></code></pre></div>
+<div class="sourceCode" id="cb110"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb110-1"><a href="landscape-metrics.html#cb110-1" tabindex="-1"></a>nlcd_codes <span class="ot">&lt;-</span> FedData<span class="sc">::</span><span class="fu">nlcd_colors</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb110-2"><a href="landscape-metrics.html#cb110-2" tabindex="-1"></a>                <span class="fu">select</span>(ID, Class)</span></code></pre></div>
 <p>… then complete a join operation to combine the categorical information with the class-level patch area statistics by the common ID column:</p>
-<div class="sourceCode" id="cb119"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb119-1"><a href="landscape-metrics.html#cb119-1" tabindex="-1"></a><span class="fu">lsm_c_ca</span>(lc_sr) <span class="sc">%&gt;%</span></span>
-<span id="cb119-2"><a href="landscape-metrics.html#cb119-2" tabindex="-1"></a>      <span class="fu">select</span>(class, value) <span class="sc">%&gt;%</span></span>
-<span id="cb119-3"><a href="landscape-metrics.html#cb119-3" tabindex="-1"></a>      <span class="fu">rename</span>(<span class="at">ID =</span> class, </span>
-<span id="cb119-4"><a href="landscape-metrics.html#cb119-4" tabindex="-1"></a>             <span class="at">TotalHa =</span> value) <span class="sc">%&gt;%</span></span>
-<span id="cb119-5"><a href="landscape-metrics.html#cb119-5" tabindex="-1"></a>      <span class="fu">left_join</span>(nlcd_codes, <span class="at">by =</span> <span class="st">&#39;ID&#39;</span>) <span class="co"># left_ limits the 20 NLCD classes to the 14 in the AOI</span></span></code></pre></div>
+<div class="sourceCode" id="cb111"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb111-1"><a href="landscape-metrics.html#cb111-1" tabindex="-1"></a><span class="fu">lsm_c_ca</span>(lc_sr) <span class="sc">%&gt;%</span></span>
+<span id="cb111-2"><a href="landscape-metrics.html#cb111-2" tabindex="-1"></a>      <span class="fu">select</span>(class, value) <span class="sc">%&gt;%</span></span>
+<span id="cb111-3"><a href="landscape-metrics.html#cb111-3" tabindex="-1"></a>      <span class="fu">rename</span>(<span class="at">ID =</span> class, </span>
+<span id="cb111-4"><a href="landscape-metrics.html#cb111-4" tabindex="-1"></a>             <span class="at">TotalHa =</span> value) <span class="sc">%&gt;%</span></span>
+<span id="cb111-5"><a href="landscape-metrics.html#cb111-5" tabindex="-1"></a>      <span class="fu">left_join</span>(nlcd_codes, <span class="at">by =</span> <span class="st">&#39;ID&#39;</span>) <span class="co"># left_ limits the 20 NLCD classes to the 14 in the AOI</span></span></code></pre></div>
 <pre><code>## # A tibble: 14 × 3
 ##       ID TotalHa Class                       
 ##    &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;                       
@@ -528,270 +528,192 @@ Fortunately, the <em>FedData</em> package has a function that provides informati
 ## 13    90  448.   Woody Wetlands              
 ## 14    95   55.2  Emergent Herbaceous Wetlands</code></pre>
 <p>With a few more steps one can begin to build a table of class-level landscape metrics:</p>
-<div class="sourceCode" id="cb121"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb121-1"><a href="landscape-metrics.html#cb121-1" tabindex="-1"></a><span class="co"># Total area, by land cover classification, in patches                </span></span>
-<span id="cb121-2"><a href="landscape-metrics.html#cb121-2" tabindex="-1"></a>  class_stats <span class="ot">&lt;-</span> </span>
-<span id="cb121-3"><a href="landscape-metrics.html#cb121-3" tabindex="-1"></a>    <span class="fu">lsm_c_ca</span>(lc_sr) <span class="sc">%&gt;%</span></span>
-<span id="cb121-4"><a href="landscape-metrics.html#cb121-4" tabindex="-1"></a>      <span class="fu">select</span>(class, value) <span class="sc">%&gt;%</span></span>
-<span id="cb121-5"><a href="landscape-metrics.html#cb121-5" tabindex="-1"></a>      <span class="fu">rename</span>(<span class="at">ID =</span> class, </span>
-<span id="cb121-6"><a href="landscape-metrics.html#cb121-6" tabindex="-1"></a>             <span class="at">TotalHa =</span> value) <span class="sc">%&gt;%</span></span>
-<span id="cb121-7"><a href="landscape-metrics.html#cb121-7" tabindex="-1"></a>      <span class="fu">left_join</span>(nlcd_codes, <span class="at">by =</span> <span class="st">&#39;ID&#39;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb121-8"><a href="landscape-metrics.html#cb121-8" tabindex="-1"></a>      <span class="fu">arrange</span>(<span class="fu">desc</span>(TotalHa)) <span class="sc">%&gt;%</span></span>
-<span id="cb121-9"><a href="landscape-metrics.html#cb121-9" tabindex="-1"></a>    <span class="fu">select</span>(ID, Class, TotalHa)</span>
-<span id="cb121-10"><a href="landscape-metrics.html#cb121-10" tabindex="-1"></a>  class_stats <span class="sc">%&gt;%</span> knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb113"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb113-1"><a href="landscape-metrics.html#cb113-1" tabindex="-1"></a><span class="co"># Total area of patches in each land cover classification                </span></span>
+<span id="cb113-2"><a href="landscape-metrics.html#cb113-2" tabindex="-1"></a>  class_stats <span class="ot">&lt;-</span> </span>
+<span id="cb113-3"><a href="landscape-metrics.html#cb113-3" tabindex="-1"></a>    <span class="fu">lsm_c_ca</span>(lc_sr) <span class="sc">%&gt;%</span></span>
+<span id="cb113-4"><a href="landscape-metrics.html#cb113-4" tabindex="-1"></a>      <span class="fu">select</span>(class, value) <span class="sc">%&gt;%</span></span>
+<span id="cb113-5"><a href="landscape-metrics.html#cb113-5" tabindex="-1"></a>      <span class="fu">rename</span>(<span class="at">TotalHa =</span> value) <span class="sc">%&gt;%</span></span>
+<span id="cb113-6"><a href="landscape-metrics.html#cb113-6" tabindex="-1"></a>      <span class="fu">left_join</span>(nlcd_codes,  </span>
+<span id="cb113-7"><a href="landscape-metrics.html#cb113-7" tabindex="-1"></a>                <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&#39;class&#39;</span> <span class="ot">=</span> <span class="st">&#39;ID&#39;</span>) ) <span class="sc">%&gt;%</span></span>
+<span id="cb113-8"><a href="landscape-metrics.html#cb113-8" tabindex="-1"></a>      <span class="fu">arrange</span>(<span class="fu">desc</span>(TotalHa)) <span class="sc">%&gt;%</span></span>
+<span id="cb113-9"><a href="landscape-metrics.html#cb113-9" tabindex="-1"></a>    <span class="fu">select</span>(Class, TotalHa) <span class="sc">%&gt;%</span></span>
+<span id="cb113-10"><a href="landscape-metrics.html#cb113-10" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">TotalHa =</span> <span class="fu">round</span>(TotalHa, <span class="dv">0</span>))</span>
+<span id="cb113-11"><a href="landscape-metrics.html#cb113-11" tabindex="-1"></a>  class_stats <span class="sc">%&gt;%</span> knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
 <table>
 <thead>
 <tr class="header">
-<th align="right">ID</th>
 <th align="left">Class</th>
 <th align="right">TotalHa</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="right">43</td>
 <td align="left">Mixed Forest</td>
-<td align="right">2247.39</td>
+<td align="right">2247</td>
 </tr>
 <tr class="even">
-<td align="right">42</td>
 <td align="left">Evergreen Forest</td>
-<td align="right">986.67</td>
+<td align="right">987</td>
 </tr>
 <tr class="odd">
-<td align="right">81</td>
 <td align="left">Pasture/Hay</td>
-<td align="right">534.42</td>
+<td align="right">534</td>
 </tr>
 <tr class="even">
-<td align="right">90</td>
 <td align="left">Woody Wetlands</td>
-<td align="right">448.11</td>
+<td align="right">448</td>
 </tr>
 <tr class="odd">
-<td align="right">41</td>
 <td align="left">Deciduous Forest</td>
-<td align="right">366.93</td>
+<td align="right">367</td>
 </tr>
 <tr class="even">
-<td align="right">21</td>
 <td align="left">Developed, Open Space</td>
-<td align="right">232.38</td>
+<td align="right">232</td>
 </tr>
 <tr class="odd">
-<td align="right">22</td>
 <td align="left">Developed, Low Intensity</td>
-<td align="right">172.35</td>
+<td align="right">172</td>
 </tr>
 <tr class="even">
-<td align="right">23</td>
 <td align="left">Developed, Medium Intensity</td>
-<td align="right">63.27</td>
+<td align="right">63</td>
 </tr>
 <tr class="odd">
-<td align="right">95</td>
 <td align="left">Emergent Herbaceous Wetlands</td>
-<td align="right">55.17</td>
+<td align="right">55</td>
 </tr>
 <tr class="even">
-<td align="right">31</td>
 <td align="left">Barren Land (Rock/Sand/Clay)</td>
-<td align="right">48.42</td>
+<td align="right">48</td>
 </tr>
 <tr class="odd">
-<td align="right">52</td>
 <td align="left">Shrub/Scrub</td>
-<td align="right">44.55</td>
+<td align="right">45</td>
 </tr>
 <tr class="even">
-<td align="right">71</td>
 <td align="left">Grassland/Herbaceous</td>
-<td align="right">36.54</td>
+<td align="right">37</td>
 </tr>
 <tr class="odd">
-<td align="right">24</td>
 <td align="left">Developed High Intensity</td>
-<td align="right">18.36</td>
+<td align="right">18</td>
 </tr>
 <tr class="even">
-<td align="right">11</td>
 <td align="left">Open Water</td>
-<td align="right">1.89</td>
+<td align="right">2</td>
 </tr>
 </tbody>
 </table>
 <p>There are also functions that calculate summary statistics for the patches in each class:</p>
-<div class="sourceCode" id="cb122"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb122-1"><a href="landscape-metrics.html#cb122-1" tabindex="-1"></a><span class="co"># Mean patch area (ha) by class</span></span>
-<span id="cb122-2"><a href="landscape-metrics.html#cb122-2" tabindex="-1"></a>  <span class="fu">lsm_c_area_mn</span>(lc_sr)</span></code></pre></div>
-<pre><code>## # A tibble: 14 × 6
-##    layer level class    id metric  value
-##    &lt;int&gt; &lt;chr&gt; &lt;int&gt; &lt;int&gt; &lt;chr&gt;   &lt;dbl&gt;
-##  1     1 class    11    NA area_mn 0.236
-##  2     1 class    21    NA area_mn 0.391
-##  3     1 class    22    NA area_mn 0.341
-##  4     1 class    23    NA area_mn 0.250
-##  5     1 class    24    NA area_mn 0.633
-##  6     1 class    31    NA area_mn 3.03 
-##  7     1 class    41    NA area_mn 1.56 
-##  8     1 class    42    NA area_mn 3.98 
-##  9     1 class    43    NA area_mn 8.29 
-## 10     1 class    52    NA area_mn 0.99 
-## 11     1 class    71    NA area_mn 0.914
-## 12     1 class    81    NA area_mn 2.39 
-## 13     1 class    90    NA area_mn 4.15 
-## 14     1 class    95    NA area_mn 1.45</code></pre>
-<div class="sourceCode" id="cb124"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb124-1"><a href="landscape-metrics.html#cb124-1" tabindex="-1"></a><span class="co"># Standard deviation of patch area by class</span></span>
-<span id="cb124-2"><a href="landscape-metrics.html#cb124-2" tabindex="-1"></a>  <span class="fu">lsm_c_area_sd</span>(lc_sr)</span></code></pre></div>
-<pre><code>## # A tibble: 14 × 6
-##    layer level class    id metric   value
-##    &lt;int&gt; &lt;chr&gt; &lt;int&gt; &lt;int&gt; &lt;chr&gt;    &lt;dbl&gt;
-##  1     1 class    11    NA area_sd  0.245
-##  2     1 class    21    NA area_sd  0.847
-##  3     1 class    22    NA area_sd  0.593
-##  4     1 class    23    NA area_sd  0.709
-##  5     1 class    24    NA area_sd  1.83 
-##  6     1 class    31    NA area_sd  8.29 
-##  7     1 class    41    NA area_sd  3.09 
-##  8     1 class    42    NA area_sd  9.51 
-##  9     1 class    43    NA area_sd 28.3  
-## 10     1 class    52    NA area_sd  0.829
-## 11     1 class    71    NA area_sd  1.24 
-## 12     1 class    81    NA area_sd  5.49 
-## 13     1 class    90    NA area_sd 11.0  
-## 14     1 class    95    NA area_sd  3.22</code></pre>
-<p>Add these to the table:</p>
-<div class="sourceCode" id="cb126"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb126-1"><a href="landscape-metrics.html#cb126-1" tabindex="-1"></a><span class="co"># Mean patch sizes, by land cover classification</span></span>
-<span id="cb126-2"><a href="landscape-metrics.html#cb126-2" tabindex="-1"></a>  class_stats <span class="ot">&lt;-</span></span>
-<span id="cb126-3"><a href="landscape-metrics.html#cb126-3" tabindex="-1"></a>    <span class="fu">lsm_c_area_mn</span>(lc_sr) <span class="sc">%&gt;%</span></span>
-<span id="cb126-4"><a href="landscape-metrics.html#cb126-4" tabindex="-1"></a>      <span class="fu">select</span>(class, value) <span class="sc">%&gt;%</span></span>
-<span id="cb126-5"><a href="landscape-metrics.html#cb126-5" tabindex="-1"></a>      <span class="fu">rename</span>(<span class="at">ID =</span> class, </span>
-<span id="cb126-6"><a href="landscape-metrics.html#cb126-6" tabindex="-1"></a>             <span class="at">HaMean =</span> value) <span class="sc">%&gt;%</span></span>
-<span id="cb126-7"><a href="landscape-metrics.html#cb126-7" tabindex="-1"></a>      <span class="fu">full_join</span>(class_stats, ., <span class="at">by =</span> <span class="st">&#39;ID&#39;</span>) </span>
-<span id="cb126-8"><a href="landscape-metrics.html#cb126-8" tabindex="-1"></a><span class="co"># Variability (SD) in patch sizes, by land cover classification</span></span>
-<span id="cb126-9"><a href="landscape-metrics.html#cb126-9" tabindex="-1"></a>  class_stats <span class="ot">&lt;-</span></span>
-<span id="cb126-10"><a href="landscape-metrics.html#cb126-10" tabindex="-1"></a>    <span class="fu">lsm_c_area_sd</span>(lc_sr) <span class="sc">%&gt;%</span></span>
-<span id="cb126-11"><a href="landscape-metrics.html#cb126-11" tabindex="-1"></a>      <span class="fu">select</span>(class, value) <span class="sc">%&gt;%</span></span>
-<span id="cb126-12"><a href="landscape-metrics.html#cb126-12" tabindex="-1"></a>      <span class="fu">rename</span>(<span class="at">ID =</span> class, </span>
-<span id="cb126-13"><a href="landscape-metrics.html#cb126-13" tabindex="-1"></a>             <span class="at">HaSD =</span> value) <span class="sc">%&gt;%</span></span>
-<span id="cb126-14"><a href="landscape-metrics.html#cb126-14" tabindex="-1"></a>      <span class="fu">full_join</span>(class_stats, ., <span class="at">by =</span> <span class="st">&#39;ID&#39;</span>) </span>
-<span id="cb126-15"><a href="landscape-metrics.html#cb126-15" tabindex="-1"></a>class_stats <span class="sc">%&gt;%</span></span>
-<span id="cb126-16"><a href="landscape-metrics.html#cb126-16" tabindex="-1"></a>  <span class="co"># handy line of script rounds all long decimals; keep in your back pocket</span></span>
-<span id="cb126-17"><a href="landscape-metrics.html#cb126-17" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">1</span>))) <span class="sc">%&gt;%</span> </span>
-<span id="cb126-18"><a href="landscape-metrics.html#cb126-18" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>() </span></code></pre></div>
+<div class="sourceCode" id="cb114"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb114-1"><a href="landscape-metrics.html#cb114-1" tabindex="-1"></a>class_sums <span class="ot">&lt;-</span></span>
+<span id="cb114-2"><a href="landscape-metrics.html#cb114-2" tabindex="-1"></a>  <span class="fu">bind_rows</span>(</span>
+<span id="cb114-3"><a href="landscape-metrics.html#cb114-3" tabindex="-1"></a>    <span class="fu">lsm_c_area_mn</span>(lc_sr), <span class="co"># mean patch size (area) by class</span></span>
+<span id="cb114-4"><a href="landscape-metrics.html#cb114-4" tabindex="-1"></a>    <span class="fu">lsm_c_area_sd</span>(lc_sr)  <span class="co"># sd of patch size by class</span></span>
+<span id="cb114-5"><a href="landscape-metrics.html#cb114-5" tabindex="-1"></a>         ) <span class="sc">%&gt;%</span></span>
+<span id="cb114-6"><a href="landscape-metrics.html#cb114-6" tabindex="-1"></a>     <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> metric, </span>
+<span id="cb114-7"><a href="landscape-metrics.html#cb114-7" tabindex="-1"></a>                <span class="at">values_from =</span> value) <span class="sc">%&gt;%</span></span>
+<span id="cb114-8"><a href="landscape-metrics.html#cb114-8" tabindex="-1"></a>    <span class="fu">left_join</span>(nlcd_codes, </span>
+<span id="cb114-9"><a href="landscape-metrics.html#cb114-9" tabindex="-1"></a>              <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&#39;class&#39;</span> <span class="ot">=</span> <span class="st">&#39;ID&#39;</span>) ) <span class="sc">%&gt;%</span></span>
+<span id="cb114-10"><a href="landscape-metrics.html#cb114-10" tabindex="-1"></a>    <span class="fu">select</span>(Class, area_mn, area_sd) <span class="sc">%&gt;%</span></span>
+<span id="cb114-11"><a href="landscape-metrics.html#cb114-11" tabindex="-1"></a>  <span class="co"># handy line of script rounds all long decimals; keep in your back pocket</span></span>
+<span id="cb114-12"><a href="landscape-metrics.html#cb114-12" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">1</span>))) <span class="sc">%&gt;%</span> </span>
+<span id="cb114-13"><a href="landscape-metrics.html#cb114-13" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(area_mn)) </span>
+<span id="cb114-14"><a href="landscape-metrics.html#cb114-14" tabindex="-1"></a>class_sums <span class="sc">%&gt;%</span></span>
+<span id="cb114-15"><a href="landscape-metrics.html#cb114-15" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>() </span></code></pre></div>
 <table>
 <caption><span id="tab:AumCTab">Table 6.1: </span>Class-level summary statistics.</caption>
 <thead>
 <tr class="header">
-<th align="right">ID</th>
 <th align="left">Class</th>
-<th align="right">TotalHa</th>
-<th align="right">HaMean</th>
-<th align="right">HaSD</th>
+<th align="right">area_mn</th>
+<th align="right">area_sd</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="right">43</td>
 <td align="left">Mixed Forest</td>
-<td align="right">2247.4</td>
 <td align="right">8.3</td>
 <td align="right">28.3</td>
 </tr>
 <tr class="even">
-<td align="right">42</td>
-<td align="left">Evergreen Forest</td>
-<td align="right">986.7</td>
-<td align="right">4.0</td>
-<td align="right">9.5</td>
-</tr>
-<tr class="odd">
-<td align="right">81</td>
-<td align="left">Pasture/Hay</td>
-<td align="right">534.4</td>
-<td align="right">2.4</td>
-<td align="right">5.5</td>
-</tr>
-<tr class="even">
-<td align="right">90</td>
 <td align="left">Woody Wetlands</td>
-<td align="right">448.1</td>
 <td align="right">4.1</td>
 <td align="right">11.0</td>
 </tr>
 <tr class="odd">
-<td align="right">41</td>
-<td align="left">Deciduous Forest</td>
-<td align="right">366.9</td>
-<td align="right">1.6</td>
-<td align="right">3.1</td>
+<td align="left">Evergreen Forest</td>
+<td align="right">4.0</td>
+<td align="right">9.5</td>
 </tr>
 <tr class="even">
-<td align="right">21</td>
-<td align="left">Developed, Open Space</td>
-<td align="right">232.4</td>
-<td align="right">0.4</td>
-<td align="right">0.8</td>
-</tr>
-<tr class="odd">
-<td align="right">22</td>
-<td align="left">Developed, Low Intensity</td>
-<td align="right">172.3</td>
-<td align="right">0.3</td>
-<td align="right">0.6</td>
-</tr>
-<tr class="even">
-<td align="right">23</td>
-<td align="left">Developed, Medium Intensity</td>
-<td align="right">63.3</td>
-<td align="right">0.3</td>
-<td align="right">0.7</td>
-</tr>
-<tr class="odd">
-<td align="right">95</td>
-<td align="left">Emergent Herbaceous Wetlands</td>
-<td align="right">55.2</td>
-<td align="right">1.5</td>
-<td align="right">3.2</td>
-</tr>
-<tr class="even">
-<td align="right">31</td>
 <td align="left">Barren Land (Rock/Sand/Clay)</td>
-<td align="right">48.4</td>
 <td align="right">3.0</td>
 <td align="right">8.3</td>
 </tr>
 <tr class="odd">
-<td align="right">52</td>
+<td align="left">Pasture/Hay</td>
+<td align="right">2.4</td>
+<td align="right">5.5</td>
+</tr>
+<tr class="even">
+<td align="left">Deciduous Forest</td>
+<td align="right">1.6</td>
+<td align="right">3.1</td>
+</tr>
+<tr class="odd">
+<td align="left">Emergent Herbaceous Wetlands</td>
+<td align="right">1.5</td>
+<td align="right">3.2</td>
+</tr>
+<tr class="even">
 <td align="left">Shrub/Scrub</td>
-<td align="right">44.5</td>
 <td align="right">1.0</td>
 <td align="right">0.8</td>
 </tr>
-<tr class="even">
-<td align="right">71</td>
+<tr class="odd">
 <td align="left">Grassland/Herbaceous</td>
-<td align="right">36.5</td>
 <td align="right">0.9</td>
 <td align="right">1.2</td>
 </tr>
-<tr class="odd">
-<td align="right">24</td>
+<tr class="even">
 <td align="left">Developed High Intensity</td>
-<td align="right">18.4</td>
 <td align="right">0.6</td>
 <td align="right">1.8</td>
 </tr>
+<tr class="odd">
+<td align="left">Developed, Open Space</td>
+<td align="right">0.4</td>
+<td align="right">0.8</td>
+</tr>
 <tr class="even">
-<td align="right">11</td>
+<td align="left">Developed, Low Intensity</td>
+<td align="right">0.3</td>
+<td align="right">0.6</td>
+</tr>
+<tr class="odd">
+<td align="left">Developed, Medium Intensity</td>
+<td align="right">0.3</td>
+<td align="right">0.7</td>
+</tr>
+<tr class="even">
 <td align="left">Open Water</td>
-<td align="right">1.9</td>
 <td align="right">0.2</td>
 <td align="right">0.2</td>
 </tr>
 </tbody>
 </table>
+<p>Before we move on, let’s add these summary statistics to the class-level table:</p>
+<div class="sourceCode" id="cb115"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb115-1"><a href="landscape-metrics.html#cb115-1" tabindex="-1"></a>class_stats <span class="ot">&lt;-</span></span>
+<span id="cb115-2"><a href="landscape-metrics.html#cb115-2" tabindex="-1"></a>  <span class="fu">full_join</span>(class_stats,</span>
+<span id="cb115-3"><a href="landscape-metrics.html#cb115-3" tabindex="-1"></a>            class_sums, </span>
+<span id="cb115-4"><a href="landscape-metrics.html#cb115-4" tabindex="-1"></a>            <span class="at">by =</span> <span class="st">&#39;Class&#39;</span>)</span></code></pre></div>
 </div>
-<div id="aggregation-index" class="section level3 hasAnchor" number="6.3.2">
-<h3><span class="header-section-number">6.3.2</span> Aggregation Index<a href="landscape-metrics.html#aggregation-index" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="shape-metrics" class="section level3 hasAnchor" number="6.3.2">
+<h3><span class="header-section-number">6.3.2</span> Shape metrics<a href="landscape-metrics.html#shape-metrics" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Dozens of shape metrics have been defined and <code>landscapemetrics</code> will calculate many of them.
+This example focuses on two that are supported with peer-reviewed literature, in case you wish to read more about them.</p>
+<p><strong>Aggregation Index</strong></p>
 <p>While <code>landscapemetrics</code> provides functions to calculate several measures of <em>aggregation</em>—basically, how clumpy are landscape properties?—we focus here on the Aggregation Index, specifically:</p>
 <blockquote>
 <p>AI assumes that a class with the highest level of aggregation (AI = 1) is comprised of pixels sharing the most possible edges. A class whose pixels share no edges (completely disaggregated) has the lowest level of aggregation (AI = 0).</p>
@@ -799,8 +721,8 @@ Fortunately, the <em>FedData</em> package has a function that provides informati
 <span class="citation">He et al. (<a href="#ref-he2000">2000</a>)</span>
 </footer>
 </blockquote>
-<p>Note that <code>lsm_c_ai</code> scales from 0 to 100:</p>
-<div class="sourceCode" id="cb127"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb127-1"><a href="landscape-metrics.html#cb127-1" tabindex="-1"></a><span class="fu">lsm_c_ai</span>(lc_sr)</span></code></pre></div>
+<p>Note that <code>lsm_c_ai</code> scales from 0 to 100 instead of 0-1:</p>
+<div class="sourceCode" id="cb116"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb116-1"><a href="landscape-metrics.html#cb116-1" tabindex="-1"></a><span class="fu">lsm_c_ai</span>(lc_sr)</span></code></pre></div>
 <pre><code>## # A tibble: 14 × 6
 ##    layer level class    id metric value
 ##    &lt;int&gt; &lt;chr&gt; &lt;int&gt; &lt;int&gt; &lt;chr&gt;  &lt;dbl&gt;
@@ -818,57 +740,155 @@ Fortunately, the <em>FedData</em> package has a function that provides informati
 ## 12     1 class    81    NA ai      74.7
 ## 13     1 class    90    NA ai      75.6
 ## 14     1 class    95    NA ai      67.8</code></pre>
-<p>Wrangle a bit to get a better look:</p>
-<div class="sourceCode" id="cb129"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb129-1"><a href="landscape-metrics.html#cb129-1" tabindex="-1"></a> <span class="co"># Aggregation index</span></span>
-<span id="cb129-2"><a href="landscape-metrics.html#cb129-2" tabindex="-1"></a>  ai_c <span class="ot">&lt;-</span> </span>
-<span id="cb129-3"><a href="landscape-metrics.html#cb129-3" tabindex="-1"></a>  <span class="fu">lsm_c_ai</span>(lc_sr) <span class="sc">%&gt;%</span></span>
-<span id="cb129-4"><a href="landscape-metrics.html#cb129-4" tabindex="-1"></a>    <span class="fu">select</span>(class, value) <span class="sc">%&gt;%</span></span>
-<span id="cb129-5"><a href="landscape-metrics.html#cb129-5" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">ID =</span> class, </span>
-<span id="cb129-6"><a href="landscape-metrics.html#cb129-6" tabindex="-1"></a>           <span class="at">Agg =</span> value) <span class="sc">%&gt;%</span></span>
-<span id="cb129-7"><a href="landscape-metrics.html#cb129-7" tabindex="-1"></a>    <span class="fu">left_join</span>(nlcd_codes, <span class="at">by =</span> <span class="st">&#39;ID&#39;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb129-8"><a href="landscape-metrics.html#cb129-8" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(Agg))</span>
-<span id="cb129-9"><a href="landscape-metrics.html#cb129-9" tabindex="-1"></a>ai_c</span></code></pre></div>
-<pre><code>## # A tibble: 14 × 3
-##       ID   Agg Class                       
-##    &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt;                       
-##  1    31  82.7 Barren Land (Rock/Sand/Clay)
-##  2    43  76.1 Mixed Forest                
-##  3    90  75.6 Woody Wetlands              
-##  4    81  74.7 Pasture/Hay                 
-##  5    42  73.3 Evergreen Forest            
-##  6    95  67.8 Emergent Herbaceous Wetlands
-##  7    24  64.4 Developed High Intensity    
-##  8    41  60.5 Deciduous Forest            
-##  9    71  59.5 Grassland/Herbaceous        
-## 10    52  57.9 Shrub/Scrub                 
-## 11    11  37.5 Open Water                  
-## 12    21  36.0 Developed, Open Space       
-## 13    22  33.5 Developed, Low Intensity    
-## 14    23  33.4 Developed, Medium Intensity</code></pre>
+<p><strong>Contiguity Index</strong></p>
+<p>A second shape metric to calculate is the Contiguity Index:</p>
+<blockquote>
+<p>values increase, therefore, as patch contiguity, or connectedness, increases.</p>
+<footer class="blockquote-footer" style="text-align: right;">
+<span class="citation"><span class="nocase">LaGro et al.</span> (<a href="#ref-lagro1991">1991</a>)</span>
+</footer>
+</blockquote>
+<p>This index is calculated at the patch level, so the <code>_mn</code> portion of this function indicates that it is returning the mean CI for each class:</p>
+<div class="sourceCode" id="cb118"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb118-1"><a href="landscape-metrics.html#cb118-1" tabindex="-1"></a><span class="fu">lsm_c_contig_mn</span>(lc_sr)</span></code></pre></div>
+<pre><code>## # A tibble: 14 × 6
+##    layer level class    id metric     value
+##    &lt;int&gt; &lt;chr&gt; &lt;int&gt; &lt;int&gt; &lt;chr&gt;      &lt;dbl&gt;
+##  1     1 class    11    NA contig_mn 0.130 
+##  2     1 class    21    NA contig_mn 0.113 
+##  3     1 class    22    NA contig_mn 0.127 
+##  4     1 class    23    NA contig_mn 0.0805
+##  5     1 class    24    NA contig_mn 0.144 
+##  6     1 class    31    NA contig_mn 0.282 
+##  7     1 class    41    NA contig_mn 0.383 
+##  8     1 class    42    NA contig_mn 0.463 
+##  9     1 class    43    NA contig_mn 0.424 
+## 10     1 class    52    NA contig_mn 0.411 
+## 11     1 class    71    NA contig_mn 0.337 
+## 12     1 class    81    NA contig_mn 0.366 
+## 13     1 class    90    NA contig_mn 0.464 
+## 14     1 class    95    NA contig_mn 0.321</code></pre>
+<p>Wrangle the output a bit to get a better look.
+Remember <code>landscapemetrics</code> output is designed to combine output with <code>bind_rows</code>:</p>
+<div class="sourceCode" id="cb120"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb120-1"><a href="landscape-metrics.html#cb120-1" tabindex="-1"></a>class_indices <span class="ot">&lt;-</span></span>
+<span id="cb120-2"><a href="landscape-metrics.html#cb120-2" tabindex="-1"></a>  <span class="fu">bind_rows</span>(</span>
+<span id="cb120-3"><a href="landscape-metrics.html#cb120-3" tabindex="-1"></a>    <span class="fu">lsm_c_ai</span>(lc_sr),        <span class="co"># aggregation index</span></span>
+<span id="cb120-4"><a href="landscape-metrics.html#cb120-4" tabindex="-1"></a>    <span class="fu">lsm_c_contig_mn</span>(lc_sr)  <span class="co"># mean of contiguity index</span></span>
+<span id="cb120-5"><a href="landscape-metrics.html#cb120-5" tabindex="-1"></a>         ) <span class="sc">%&gt;%</span></span>
+<span id="cb120-6"><a href="landscape-metrics.html#cb120-6" tabindex="-1"></a>     <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> metric, </span>
+<span id="cb120-7"><a href="landscape-metrics.html#cb120-7" tabindex="-1"></a>                <span class="at">values_from =</span> value) <span class="sc">%&gt;%</span></span>
+<span id="cb120-8"><a href="landscape-metrics.html#cb120-8" tabindex="-1"></a>    <span class="fu">left_join</span>(nlcd_codes, </span>
+<span id="cb120-9"><a href="landscape-metrics.html#cb120-9" tabindex="-1"></a>              <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&#39;class&#39;</span> <span class="ot">=</span> <span class="st">&#39;ID&#39;</span>) ) <span class="sc">%&gt;%</span></span>
+<span id="cb120-10"><a href="landscape-metrics.html#cb120-10" tabindex="-1"></a>    <span class="fu">select</span>(Class, ai, contig_mn) <span class="sc">%&gt;%</span></span>
+<span id="cb120-11"><a href="landscape-metrics.html#cb120-11" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">1</span>))) <span class="sc">%&gt;%</span> </span>
+<span id="cb120-12"><a href="landscape-metrics.html#cb120-12" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(ai)) </span>
+<span id="cb120-13"><a href="landscape-metrics.html#cb120-13" tabindex="-1"></a>class_indices <span class="sc">%&gt;%</span></span>
+<span id="cb120-14"><a href="landscape-metrics.html#cb120-14" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>() </span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Class</th>
+<th align="right">ai</th>
+<th align="right">contig_mn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Barren Land (Rock/Sand/Clay)</td>
+<td align="right">82.7</td>
+<td align="right">0.3</td>
+</tr>
+<tr class="even">
+<td align="left">Mixed Forest</td>
+<td align="right">76.1</td>
+<td align="right">0.4</td>
+</tr>
+<tr class="odd">
+<td align="left">Woody Wetlands</td>
+<td align="right">75.6</td>
+<td align="right">0.5</td>
+</tr>
+<tr class="even">
+<td align="left">Pasture/Hay</td>
+<td align="right">74.7</td>
+<td align="right">0.4</td>
+</tr>
+<tr class="odd">
+<td align="left">Evergreen Forest</td>
+<td align="right">73.3</td>
+<td align="right">0.5</td>
+</tr>
+<tr class="even">
+<td align="left">Emergent Herbaceous Wetlands</td>
+<td align="right">67.8</td>
+<td align="right">0.3</td>
+</tr>
+<tr class="odd">
+<td align="left">Developed High Intensity</td>
+<td align="right">64.4</td>
+<td align="right">0.1</td>
+</tr>
+<tr class="even">
+<td align="left">Deciduous Forest</td>
+<td align="right">60.5</td>
+<td align="right">0.4</td>
+</tr>
+<tr class="odd">
+<td align="left">Grassland/Herbaceous</td>
+<td align="right">59.5</td>
+<td align="right">0.3</td>
+</tr>
+<tr class="even">
+<td align="left">Shrub/Scrub</td>
+<td align="right">57.9</td>
+<td align="right">0.4</td>
+</tr>
+<tr class="odd">
+<td align="left">Open Water</td>
+<td align="right">37.5</td>
+<td align="right">0.1</td>
+</tr>
+<tr class="even">
+<td align="left">Developed, Open Space</td>
+<td align="right">36.0</td>
+<td align="right">0.1</td>
+</tr>
+<tr class="odd">
+<td align="left">Developed, Low Intensity</td>
+<td align="right">33.5</td>
+<td align="right">0.1</td>
+</tr>
+<tr class="even">
+<td align="left">Developed, Medium Intensity</td>
+<td align="right">33.4</td>
+<td align="right">0.1</td>
+</tr>
+</tbody>
+</table>
 <p>These data indicate that of our vegetation types, Mixed Forest are the most aggregated—pixels classified as Mixed Forest tend to share a lot of edges with each other (AI = 76.1).
 One could interpret this as Mixed Forest being the “clumpiest” type of vegetation in the landscape around Unity Environmental University.
 (While Barren Land has a higher AI, recall from Table <a href="landscape-metrics.html#tab:AumCTab">6.1</a> it is relatively rare in the landscape)
-At the other end of the scale, most of the developed pixels are less aggregated (AI = 33-36), meaning they tend to share more edges with different classifications.</p>
-<p>Finally, add the Aggregation Index to the table of class-level statistics, and clean it up:</p>
-<div class="sourceCode" id="cb131"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb131-1"><a href="landscape-metrics.html#cb131-1" tabindex="-1"></a>class_stats <span class="ot">&lt;-</span></span>
-<span id="cb131-2"><a href="landscape-metrics.html#cb131-2" tabindex="-1"></a>  <span class="fu">full_join</span>(class_stats, </span>
-<span id="cb131-3"><a href="landscape-metrics.html#cb131-3" tabindex="-1"></a>            ai_c, </span>
-<span id="cb131-4"><a href="landscape-metrics.html#cb131-4" tabindex="-1"></a>            <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&#39;ID&#39;</span>, <span class="st">&#39;Class&#39;</span>) ) </span>
-<span id="cb131-5"><a href="landscape-metrics.html#cb131-5" tabindex="-1"></a>  </span>
-<span id="cb131-6"><a href="landscape-metrics.html#cb131-6" tabindex="-1"></a>class_stats <span class="sc">%&gt;%</span></span>
-<span id="cb131-7"><a href="landscape-metrics.html#cb131-7" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">1</span>))) <span class="sc">%&gt;%</span></span>
-<span id="cb131-8"><a href="landscape-metrics.html#cb131-8" tabindex="-1"></a>  <span class="fu">unite</span>(<span class="st">`</span><span class="at">Mean patch size (ha, ± sd)</span><span class="st">`</span>, <span class="fu">c</span>(HaMean, HaSD), <span class="at">sep =</span> <span class="st">&#39; ± &#39;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb131-9"><a href="landscape-metrics.html#cb131-9" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="st">`</span><span class="at">Total area in patches (ha)</span><span class="st">`</span> <span class="ot">=</span> TotalHa, </span>
-<span id="cb131-10"><a href="landscape-metrics.html#cb131-10" tabindex="-1"></a>         <span class="st">`</span><span class="at">Aggregation Index</span><span class="st">`</span> <span class="ot">=</span> Agg) <span class="sc">%&gt;%</span></span>
-<span id="cb131-11"><a href="landscape-metrics.html#cb131-11" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>ID) <span class="sc">%&gt;%</span></span>
-<span id="cb131-12"><a href="landscape-metrics.html#cb131-12" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>() </span></code></pre></div>
+At the other end of the scale, most of the developed pixels are less aggregated (AI = 33-36), meaning they tend to share more edges with different classifications.
+Meanwhile, patches of Evergreen Forest, on average, tend to be more contiguous than the average patch of Mixed Forest.</p>
+<p>Finally, add the indices to the table of class-level statistics, and clean it up:</p>
+<div class="sourceCode" id="cb121"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb121-1"><a href="landscape-metrics.html#cb121-1" tabindex="-1"></a>class_stats <span class="ot">&lt;-</span></span>
+<span id="cb121-2"><a href="landscape-metrics.html#cb121-2" tabindex="-1"></a>  <span class="fu">full_join</span>(class_stats, </span>
+<span id="cb121-3"><a href="landscape-metrics.html#cb121-3" tabindex="-1"></a>            class_indices, </span>
+<span id="cb121-4"><a href="landscape-metrics.html#cb121-4" tabindex="-1"></a>            <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&#39;Class&#39;</span>) ) </span>
+<span id="cb121-5"><a href="landscape-metrics.html#cb121-5" tabindex="-1"></a>  </span>
+<span id="cb121-6"><a href="landscape-metrics.html#cb121-6" tabindex="-1"></a>class_stats <span class="sc">%&gt;%</span></span>
+<span id="cb121-7"><a href="landscape-metrics.html#cb121-7" tabindex="-1"></a>  <span class="fu">unite</span>(<span class="st">`</span><span class="at">Mean patch size (ha, ± sd)</span><span class="st">`</span>, <span class="fu">c</span>(area_mn, area_sd), <span class="at">sep =</span> <span class="st">&#39; ± &#39;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb121-8"><a href="landscape-metrics.html#cb121-8" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="st">`</span><span class="at">Total area in patches (ha)</span><span class="st">`</span> <span class="ot">=</span> TotalHa, </span>
+<span id="cb121-9"><a href="landscape-metrics.html#cb121-9" tabindex="-1"></a>         <span class="st">`</span><span class="at">Aggregation Index</span><span class="st">`</span> <span class="ot">=</span> ai, </span>
+<span id="cb121-10"><a href="landscape-metrics.html#cb121-10" tabindex="-1"></a>         <span class="st">`</span><span class="at">Contiguity Index</span><span class="st">`</span> <span class="ot">=</span> contig_mn) <span class="sc">%&gt;%</span></span>
+<span id="cb121-11"><a href="landscape-metrics.html#cb121-11" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>() </span></code></pre></div>
 <table>
 <caption><span id="tab:unnamed-chunk-19">Table 6.2: </span>Class-level landscape metrics for area around Unity Environmental University.</caption>
 <colgroup>
-<col width="28%" />
-<col width="26%" />
-<col width="26%" />
-<col width="17%" />
+<col width="24%" />
+<col width="22%" />
+<col width="22%" />
+<col width="15%" />
+<col width="14%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -876,92 +896,107 @@ At the other end of the scale, most of the developed pixels are less aggregated 
 <th align="right">Total area in patches (ha)</th>
 <th align="left">Mean patch size (ha, ± sd)</th>
 <th align="right">Aggregation Index</th>
+<th align="right">Contiguity Index</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td align="left">Mixed Forest</td>
-<td align="right">2247.4</td>
+<td align="right">2247</td>
 <td align="left">8.3 ± 28.3</td>
 <td align="right">76.1</td>
+<td align="right">0.4</td>
 </tr>
 <tr class="even">
 <td align="left">Evergreen Forest</td>
-<td align="right">986.7</td>
+<td align="right">987</td>
 <td align="left">4 ± 9.5</td>
 <td align="right">73.3</td>
+<td align="right">0.5</td>
 </tr>
 <tr class="odd">
 <td align="left">Pasture/Hay</td>
-<td align="right">534.4</td>
+<td align="right">534</td>
 <td align="left">2.4 ± 5.5</td>
 <td align="right">74.7</td>
+<td align="right">0.4</td>
 </tr>
 <tr class="even">
 <td align="left">Woody Wetlands</td>
-<td align="right">448.1</td>
+<td align="right">448</td>
 <td align="left">4.1 ± 11</td>
 <td align="right">75.6</td>
+<td align="right">0.5</td>
 </tr>
 <tr class="odd">
 <td align="left">Deciduous Forest</td>
-<td align="right">366.9</td>
+<td align="right">367</td>
 <td align="left">1.6 ± 3.1</td>
 <td align="right">60.5</td>
+<td align="right">0.4</td>
 </tr>
 <tr class="even">
 <td align="left">Developed, Open Space</td>
-<td align="right">232.4</td>
+<td align="right">232</td>
 <td align="left">0.4 ± 0.8</td>
 <td align="right">36.0</td>
+<td align="right">0.1</td>
 </tr>
 <tr class="odd">
 <td align="left">Developed, Low Intensity</td>
-<td align="right">172.3</td>
+<td align="right">172</td>
 <td align="left">0.3 ± 0.6</td>
 <td align="right">33.5</td>
+<td align="right">0.1</td>
 </tr>
 <tr class="even">
 <td align="left">Developed, Medium Intensity</td>
-<td align="right">63.3</td>
+<td align="right">63</td>
 <td align="left">0.3 ± 0.7</td>
 <td align="right">33.4</td>
+<td align="right">0.1</td>
 </tr>
 <tr class="odd">
 <td align="left">Emergent Herbaceous Wetlands</td>
-<td align="right">55.2</td>
+<td align="right">55</td>
 <td align="left">1.5 ± 3.2</td>
 <td align="right">67.8</td>
+<td align="right">0.3</td>
 </tr>
 <tr class="even">
 <td align="left">Barren Land (Rock/Sand/Clay)</td>
-<td align="right">48.4</td>
+<td align="right">48</td>
 <td align="left">3 ± 8.3</td>
 <td align="right">82.7</td>
+<td align="right">0.3</td>
 </tr>
 <tr class="odd">
 <td align="left">Shrub/Scrub</td>
-<td align="right">44.5</td>
+<td align="right">45</td>
 <td align="left">1 ± 0.8</td>
 <td align="right">57.9</td>
+<td align="right">0.4</td>
 </tr>
 <tr class="even">
 <td align="left">Grassland/Herbaceous</td>
-<td align="right">36.5</td>
+<td align="right">37</td>
 <td align="left">0.9 ± 1.2</td>
 <td align="right">59.5</td>
+<td align="right">0.3</td>
 </tr>
 <tr class="odd">
 <td align="left">Developed High Intensity</td>
-<td align="right">18.4</td>
+<td align="right">18</td>
 <td align="left">0.6 ± 1.8</td>
 <td align="right">64.4</td>
+<td align="right">0.1</td>
 </tr>
 <tr class="even">
 <td align="left">Open Water</td>
-<td align="right">1.9</td>
+<td align="right">2</td>
 <td align="left">0.2 ± 0.2</td>
 <td align="right">37.5</td>
+<td align="right">0.1</td>
 </tr>
 </tbody>
 </table>
@@ -977,7 +1012,7 @@ Third, quantify shape metrics and distances to neighbors.</p>
 <h3><span class="header-section-number">6.4.1</span> Summarize patch number, area<a href="landscape-metrics.html#summarize-patch-number-area" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Function <code>lsm_p_area</code> is the first step in identifying patches and calculating their area.
 Note the function automatically identifies land cover class for each patch (albeit by numerical code, not descriptive class name):</p>
-<div class="sourceCode" id="cb132"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb132-1"><a href="landscape-metrics.html#cb132-1" tabindex="-1"></a><span class="fu">lsm_p_area</span>(lc_sr) </span></code></pre></div>
+<div class="sourceCode" id="cb122"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb122-1"><a href="landscape-metrics.html#cb122-1" tabindex="-1"></a><span class="fu">lsm_p_area</span>(lc_sr) </span></code></pre></div>
 <pre><code>## # A tibble: 2,616 × 6
 ##    layer level class    id metric value
 ##    &lt;int&gt; &lt;chr&gt; &lt;int&gt; &lt;int&gt; &lt;chr&gt;  &lt;dbl&gt;
@@ -997,20 +1032,20 @@ Note the “id” column—each patch in the landscape is given a unique ID, whi
 <p>As one can see in the value column—which is area in hectares—many of the patches are quite small.
 And we know from above (Table <a href="landscape-metrics.html#tab:AumCTab">6.1</a>) that several classes are small portions of the landscape, and that Mixed Forest and Evergreen Forest are the dominant land cover classes.
 So let’s wrangle these data to get the classes identified clearly, and focus on patches of the two forest types:</p>
-<div class="sourceCode" id="cb134"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb134-1"><a href="landscape-metrics.html#cb134-1" tabindex="-1"></a>mef_p_stats <span class="ot">&lt;-</span>    </span>
-<span id="cb134-2"><a href="landscape-metrics.html#cb134-2" tabindex="-1"></a>  <span class="fu">lsm_p_area</span>(lc_sr) <span class="sc">%&gt;%</span></span>
-<span id="cb134-3"><a href="landscape-metrics.html#cb134-3" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="co"># wrangle to (a) make names match for join and (b) clarify units</span></span>
-<span id="cb134-4"><a href="landscape-metrics.html#cb134-4" tabindex="-1"></a>           <span class="at">ID =</span> class,      <span class="co"># a</span></span>
-<span id="cb134-5"><a href="landscape-metrics.html#cb134-5" tabindex="-1"></a>           <span class="at">patchID =</span> id,    <span class="co"># a</span></span>
-<span id="cb134-6"><a href="landscape-metrics.html#cb134-6" tabindex="-1"></a>           <span class="at">PatchHa =</span> value  <span class="co"># b</span></span>
-<span id="cb134-7"><a href="landscape-metrics.html#cb134-7" tabindex="-1"></a>           ) <span class="sc">%&gt;%</span></span>
-<span id="cb134-8"><a href="landscape-metrics.html#cb134-8" tabindex="-1"></a>    <span class="fu">left_join</span>(nlcd_codes, <span class="at">by =</span> <span class="st">&#39;ID&#39;</span> ) <span class="sc">%&gt;%</span></span>
-<span id="cb134-9"><a href="landscape-metrics.html#cb134-9" tabindex="-1"></a>    <span class="fu">filter</span>(Class <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Mixed Forest&quot;</span>, <span class="st">&quot;Evergreen Forest&quot;</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb134-10"><a href="landscape-metrics.html#cb134-10" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(PatchHa)) <span class="sc">%&gt;%</span></span>
-<span id="cb134-11"><a href="landscape-metrics.html#cb134-11" tabindex="-1"></a>    <span class="fu">select</span>(ID, Class, patchID, PatchHa) <span class="co"># drop unnecessary columns</span></span>
-<span id="cb134-12"><a href="landscape-metrics.html#cb134-12" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: `Mixed Forest` and `Evergreen Forest` are unique to the example. </span></span>
-<span id="cb134-13"><a href="landscape-metrics.html#cb134-13" tabindex="-1"></a><span class="co"># It is very likely you will want to investigate different land cover classes</span></span>
-<span id="cb134-14"><a href="landscape-metrics.html#cb134-14" tabindex="-1"></a>mef_p_stats</span></code></pre></div>
+<div class="sourceCode" id="cb124"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb124-1"><a href="landscape-metrics.html#cb124-1" tabindex="-1"></a>mef_p_stats <span class="ot">&lt;-</span>    </span>
+<span id="cb124-2"><a href="landscape-metrics.html#cb124-2" tabindex="-1"></a>  <span class="fu">lsm_p_area</span>(lc_sr) <span class="sc">%&gt;%</span></span>
+<span id="cb124-3"><a href="landscape-metrics.html#cb124-3" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="co"># wrangle to (a) make names match for join and (b) clarify units</span></span>
+<span id="cb124-4"><a href="landscape-metrics.html#cb124-4" tabindex="-1"></a>           <span class="at">ID =</span> class,      <span class="co"># a</span></span>
+<span id="cb124-5"><a href="landscape-metrics.html#cb124-5" tabindex="-1"></a>           <span class="at">patchID =</span> id,    <span class="co"># a</span></span>
+<span id="cb124-6"><a href="landscape-metrics.html#cb124-6" tabindex="-1"></a>           <span class="at">PatchHa =</span> value  <span class="co"># b</span></span>
+<span id="cb124-7"><a href="landscape-metrics.html#cb124-7" tabindex="-1"></a>           ) <span class="sc">%&gt;%</span></span>
+<span id="cb124-8"><a href="landscape-metrics.html#cb124-8" tabindex="-1"></a>    <span class="fu">left_join</span>(nlcd_codes, <span class="at">by =</span> <span class="st">&#39;ID&#39;</span> ) <span class="sc">%&gt;%</span></span>
+<span id="cb124-9"><a href="landscape-metrics.html#cb124-9" tabindex="-1"></a>    <span class="fu">filter</span>(Class <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Mixed Forest&quot;</span>, <span class="st">&quot;Evergreen Forest&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb124-10"><a href="landscape-metrics.html#cb124-10" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(PatchHa)) <span class="sc">%&gt;%</span></span>
+<span id="cb124-11"><a href="landscape-metrics.html#cb124-11" tabindex="-1"></a>    <span class="fu">select</span>(ID, Class, patchID, PatchHa) <span class="co"># drop unnecessary columns</span></span>
+<span id="cb124-12"><a href="landscape-metrics.html#cb124-12" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: `Mixed Forest` and `Evergreen Forest` are unique to the example. </span></span>
+<span id="cb124-13"><a href="landscape-metrics.html#cb124-13" tabindex="-1"></a><span class="co"># It is very likely you will want to investigate different land cover classes</span></span>
+<span id="cb124-14"><a href="landscape-metrics.html#cb124-14" tabindex="-1"></a>mef_p_stats</span></code></pre></div>
 <pre><code>## # A tibble: 519 × 4
 ##       ID Class            patchID PatchHa
 ##    &lt;dbl&gt; &lt;chr&gt;              &lt;int&gt;   &lt;dbl&gt;
@@ -1027,14 +1062,14 @@ So let’s wrangle these data to get the classes identified clearly, and focus o
 ## # ℹ 509 more rows</code></pre>
 <p>There are 519 patches of Mixed Forest and Evergreen Forest in the landscape.
 Further wrangling helps summarize these data:</p>
-<div class="sourceCode" id="cb136"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb136-1"><a href="landscape-metrics.html#cb136-1" tabindex="-1"></a>mef_p_stats <span class="sc">%&gt;%</span></span>
-<span id="cb136-2"><a href="landscape-metrics.html#cb136-2" tabindex="-1"></a>  <span class="fu">group_by</span>(Class) <span class="sc">%&gt;%</span></span>
-<span id="cb136-3"><a href="landscape-metrics.html#cb136-3" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="st">`</span><span class="at">N patches</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">n</span>(), </span>
-<span id="cb136-4"><a href="landscape-metrics.html#cb136-4" tabindex="-1"></a>            <span class="st">`</span><span class="at">Largest (ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">max</span>(PatchHa) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">0</span>), </span>
-<span id="cb136-5"><a href="landscape-metrics.html#cb136-5" tabindex="-1"></a>            <span class="st">`</span><span class="at">Smallest (ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">min</span>(PatchHa)<span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>),</span>
-<span id="cb136-6"><a href="landscape-metrics.html#cb136-6" tabindex="-1"></a>            <span class="st">`</span><span class="at">Mean area (±SE)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(<span class="fu">round</span>(<span class="fu">mean</span>(PatchHa),<span class="dv">1</span>), <span class="st">&#39; ± &#39;</span>, </span>
-<span id="cb136-7"><a href="landscape-metrics.html#cb136-7" tabindex="-1"></a>                                       <span class="fu">round</span>(<span class="fu">sd</span>(PatchHa<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">n</span>()), <span class="dv">2</span>))) ) <span class="sc">%&gt;%</span></span>
-<span id="cb136-8"><a href="landscape-metrics.html#cb136-8" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb126"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb126-1"><a href="landscape-metrics.html#cb126-1" tabindex="-1"></a>mef_p_stats <span class="sc">%&gt;%</span></span>
+<span id="cb126-2"><a href="landscape-metrics.html#cb126-2" tabindex="-1"></a>  <span class="fu">group_by</span>(Class) <span class="sc">%&gt;%</span></span>
+<span id="cb126-3"><a href="landscape-metrics.html#cb126-3" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="st">`</span><span class="at">N patches</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">n</span>(), </span>
+<span id="cb126-4"><a href="landscape-metrics.html#cb126-4" tabindex="-1"></a>            <span class="st">`</span><span class="at">Largest (ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">max</span>(PatchHa) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">0</span>), </span>
+<span id="cb126-5"><a href="landscape-metrics.html#cb126-5" tabindex="-1"></a>            <span class="st">`</span><span class="at">Smallest (ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">min</span>(PatchHa)<span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>),</span>
+<span id="cb126-6"><a href="landscape-metrics.html#cb126-6" tabindex="-1"></a>            <span class="st">`</span><span class="at">Mean area (±SE)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(<span class="fu">round</span>(<span class="fu">mean</span>(PatchHa),<span class="dv">1</span>), <span class="st">&#39; ± &#39;</span>, </span>
+<span id="cb126-7"><a href="landscape-metrics.html#cb126-7" tabindex="-1"></a>                                       <span class="fu">round</span>(<span class="fu">sd</span>(PatchHa<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">n</span>()), <span class="dv">2</span>))) ) <span class="sc">%&gt;%</span></span>
+<span id="cb126-8"><a href="landscape-metrics.html#cb126-8" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
 <table style="width:100%;">
 <colgroup>
 <col width="24%" />
@@ -1073,58 +1108,66 @@ Further wrangling helps summarize these data:</p>
 The smallest patch size for both is 0.09 ha, which is the smallest possible patch in this landscape given the resolution of the raster—30 m <span class="math inline">\(\times\)</span> 30 m pixel edges = 900m<sup>2</sup>, or 0.09 ha.
 These single-pixel patches qualify as patches because they have eight neighbors of the same forest type, but the neighboring cells do not meet the Queen’s case—the other sides of neighboring pixels are not bordered by the same forest type.</p>
 <p>To visualize the distributions of patch sizes, we can plot histograms:</p>
-<div class="sourceCode" id="cb137"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb137-1"><a href="landscape-metrics.html#cb137-1" tabindex="-1"></a>mef_p_stats <span class="sc">%&gt;%</span></span>
-<span id="cb137-2"><a href="landscape-metrics.html#cb137-2" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>(<span class="dv">14</span>) <span class="sc">+</span></span>
-<span id="cb137-3"><a href="landscape-metrics.html#cb137-3" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="fu">aes</span>(<span class="at">x =</span> PatchHa), </span>
-<span id="cb137-4"><a href="landscape-metrics.html#cb137-4" tabindex="-1"></a>                 <span class="at">stat =</span> <span class="st">&#39;bin&#39;</span>, <span class="at">binwidth =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
-<span id="cb137-5"><a href="landscape-metrics.html#cb137-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Patch area (Ha)&quot;</span>, </span>
-<span id="cb137-6"><a href="landscape-metrics.html#cb137-6" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Number of patches&quot;</span>) <span class="sc">+</span></span>
-<span id="cb137-7"><a href="landscape-metrics.html#cb137-7" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Class)</span></code></pre></div>
+<div class="sourceCode" id="cb127"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb127-1"><a href="landscape-metrics.html#cb127-1" tabindex="-1"></a>mef_p_stats <span class="sc">%&gt;%</span></span>
+<span id="cb127-2"><a href="landscape-metrics.html#cb127-2" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>(<span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb127-3"><a href="landscape-metrics.html#cb127-3" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="fu">aes</span>(<span class="at">x =</span> PatchHa), </span>
+<span id="cb127-4"><a href="landscape-metrics.html#cb127-4" tabindex="-1"></a>                 <span class="at">stat =</span> <span class="st">&#39;bin&#39;</span>, <span class="at">binwidth =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
+<span id="cb127-5"><a href="landscape-metrics.html#cb127-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Patch area (Ha)&quot;</span>, </span>
+<span id="cb127-6"><a href="landscape-metrics.html#cb127-6" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Number of patches&quot;</span>) <span class="sc">+</span></span>
+<span id="cb127-7"><a href="landscape-metrics.html#cb127-7" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Class)</span></code></pre></div>
 <p><img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-23-1.png" alt="" width="672" /></p>
 <p>Indeed, both forest types have many small patches.
 Neither have many patches larger than about 50 ha, and all Evergreen Forest patches are less than 100 ha while Mixed Forest has a few patches larger than 100 ha.</p>
 <p><code>landscapemetrics</code> provides functions to visualize several of the calculated results.
-For example, when a specific class is given to the <code>get patches</code> function via the <code>class</code> argument, the result is a spatRaster that can be built to show the identified patches by land cover class:</p>
-<div class="sourceCode" id="cb138"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb138-1"><a href="landscape-metrics.html#cb138-1" tabindex="-1"></a>p_sr <span class="ot">&lt;-</span> <span class="fu">get_patches</span>(lc_sr, <span class="at">class =</span> <span class="dv">43</span>)[[<span class="dv">1</span>]][[<span class="dv">1</span>]]</span>
-<span id="cb138-2"><a href="landscape-metrics.html#cb138-2" tabindex="-1"></a><span class="fu">names</span>(p_sr) <span class="ot">&lt;-</span> <span class="st">&#39;Mixed Forest&#39;</span></span>
-<span id="cb138-3"><a href="landscape-metrics.html#cb138-3" tabindex="-1"></a>p_sr<span class="sc">$</span><span class="st">`</span><span class="at">Evergreen Forest</span><span class="st">`</span> <span class="ot">&lt;-</span> <span class="fu">get_patches</span>(lc_sr, <span class="at">class =</span> <span class="dv">42</span>)[[<span class="dv">1</span>]][[<span class="dv">1</span>]]</span>
-<span id="cb138-4"><a href="landscape-metrics.html#cb138-4" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: `Mixed Forest` and `Evergreen Forest` are unique to the example. </span></span>
-<span id="cb138-5"><a href="landscape-metrics.html#cb138-5" tabindex="-1"></a><span class="co"># It is very likely you will want to investigate different land cover classes</span></span>
-<span id="cb138-6"><a href="landscape-metrics.html#cb138-6" tabindex="-1"></a></span>
-<span id="cb138-7"><a href="landscape-metrics.html#cb138-7" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>(<span class="dv">18</span>) <span class="sc">+</span> </span>
-<span id="cb138-8"><a href="landscape-metrics.html#cb138-8" tabindex="-1"></a>  <span class="fu">geom_spatraster</span>(<span class="at">data =</span> p_sr,</span>
-<span id="cb138-9"><a href="landscape-metrics.html#cb138-9" tabindex="-1"></a>                  <span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">after_stat</span>(value)), </span>
-<span id="cb138-10"><a href="landscape-metrics.html#cb138-10" tabindex="-1"></a>                  <span class="at">show.legend =</span> F) <span class="sc">+</span></span>
-<span id="cb138-11"><a href="landscape-metrics.html#cb138-11" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span> </span>
-<span id="cb138-12"><a href="landscape-metrics.html#cb138-12" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">3857</span>, </span>
-<span id="cb138-13"><a href="landscape-metrics.html#cb138-13" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: unique values specific to this example!</span></span>
-<span id="cb138-14"><a href="landscape-metrics.html#cb138-14" tabindex="-1"></a>       <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">7826022</span>, <span class="sc">-</span><span class="dv">7816011</span>), </span>
-<span id="cb138-15"><a href="landscape-metrics.html#cb138-15" tabindex="-1"></a>       <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">5445845</span>, <span class="dv">5455861</span>)) <span class="sc">+</span></span>
-<span id="cb138-16"><a href="landscape-metrics.html#cb138-16" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>lyr) <span class="sc">+</span> </span>
-<span id="cb138-17"><a href="landscape-metrics.html#cb138-17" tabindex="-1"></a>  <span class="fu">scale_fill_continuous</span>( <span class="at">na.value =</span> <span class="st">&#39;transparent&#39;</span>)</span></code></pre></div>
+For example, when a specific class is given to the <code>get_patches</code> function via the <code>class</code> argument, the result is a spatRaster that can be built to show the identified patches by land cover class:</p>
+<div class="sourceCode" id="cb128"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb128-1"><a href="landscape-metrics.html#cb128-1" tabindex="-1"></a>p_sr <span class="ot">&lt;-</span> <span class="fu">get_patches</span>(lc_sr, <span class="at">class =</span> <span class="dv">43</span>)[[<span class="dv">1</span>]][[<span class="dv">1</span>]]</span>
+<span id="cb128-2"><a href="landscape-metrics.html#cb128-2" tabindex="-1"></a><span class="fu">names</span>(p_sr) <span class="ot">&lt;-</span> <span class="st">&#39;Mixed Forest&#39;</span></span>
+<span id="cb128-3"><a href="landscape-metrics.html#cb128-3" tabindex="-1"></a>p_sr<span class="sc">$</span><span class="st">`</span><span class="at">Evergreen Forest</span><span class="st">`</span> <span class="ot">&lt;-</span> <span class="fu">get_patches</span>(lc_sr, <span class="at">class =</span> <span class="dv">42</span>)[[<span class="dv">1</span>]][[<span class="dv">1</span>]]</span>
+<span id="cb128-4"><a href="landscape-metrics.html#cb128-4" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: `Mixed Forest` and `Evergreen Forest` are unique to the example. </span></span>
+<span id="cb128-5"><a href="landscape-metrics.html#cb128-5" tabindex="-1"></a><span class="co"># It is very likely you will want to investigate different land cover classes</span></span>
+<span id="cb128-6"><a href="landscape-metrics.html#cb128-6" tabindex="-1"></a></span>
+<span id="cb128-7"><a href="landscape-metrics.html#cb128-7" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: Values in coord_sf are unique to the example! </span></span>
+<span id="cb128-8"><a href="landscape-metrics.html#cb128-8" tabindex="-1"></a><span class="co"># You cannot copy-paste this chunk without editing to complete your assignment.</span></span>
+<span id="cb128-9"><a href="landscape-metrics.html#cb128-9" tabindex="-1"></a><span class="co"># Your landscape will require different coordinates to set a map extent. </span></span>
+<span id="cb128-10"><a href="landscape-metrics.html#cb128-10" tabindex="-1"></a><span class="co"># Run st_bbox(aoi_sf) to find them, using st_transform(3857) if necessary</span></span>
+<span id="cb128-11"><a href="landscape-metrics.html#cb128-11" tabindex="-1"></a></span>
+<span id="cb128-12"><a href="landscape-metrics.html#cb128-12" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>(<span class="dv">18</span>) <span class="sc">+</span> </span>
+<span id="cb128-13"><a href="landscape-metrics.html#cb128-13" tabindex="-1"></a>  <span class="fu">geom_spatraster</span>(<span class="at">data =</span> p_sr,</span>
+<span id="cb128-14"><a href="landscape-metrics.html#cb128-14" tabindex="-1"></a>                  <span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">after_stat</span>(value)), </span>
+<span id="cb128-15"><a href="landscape-metrics.html#cb128-15" tabindex="-1"></a>                  <span class="at">show.legend =</span> F) <span class="sc">+</span></span>
+<span id="cb128-16"><a href="landscape-metrics.html#cb128-16" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span> </span>
+<span id="cb128-17"><a href="landscape-metrics.html#cb128-17" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">3857</span>, </span>
+<span id="cb128-18"><a href="landscape-metrics.html#cb128-18" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: unique values specific to this example!</span></span>
+<span id="cb128-19"><a href="landscape-metrics.html#cb128-19" tabindex="-1"></a>       <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">7826022</span>, <span class="sc">-</span><span class="dv">7816011</span>), </span>
+<span id="cb128-20"><a href="landscape-metrics.html#cb128-20" tabindex="-1"></a>       <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">5445845</span>, <span class="dv">5455861</span>)) <span class="sc">+</span></span>
+<span id="cb128-21"><a href="landscape-metrics.html#cb128-21" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>lyr) <span class="sc">+</span> </span>
+<span id="cb128-22"><a href="landscape-metrics.html#cb128-22" tabindex="-1"></a>  <span class="fu">scale_fill_continuous</span>( <span class="at">na.value =</span> <span class="st">&#39;transparent&#39;</span>)</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:ViewPatches"></span>
 <img src="06-LandscapeMetrics_files/figure-html/ViewPatches-1.png" alt="Patches of two forest types identified by the `lsm_p_area` function." width="672" />
 <p class="caption">
 Figure 6.2: Patches of two forest types identified by the <code>lsm_p_area</code> function.
 </p>
 </div>
-<div class="sourceCode" id="cb139"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb139-1"><a href="landscape-metrics.html#cb139-1" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: Values in coord_sf are unique to the example! </span></span>
-<span id="cb139-2"><a href="landscape-metrics.html#cb139-2" tabindex="-1"></a><span class="co"># You cannot copy-paste this chunk without editing to complete your assignment.</span></span>
-<span id="cb139-3"><a href="landscape-metrics.html#cb139-3" tabindex="-1"></a><span class="co"># Your landscape will require different coordinates to set a map extent. </span></span>
-<span id="cb139-4"><a href="landscape-metrics.html#cb139-4" tabindex="-1"></a><span class="co"># Run st_bbox(aoi_sf) to find them, using st_transform(3857) if necessary</span></span></code></pre></div>
 </div>
 <div id="evaluating-patch-configuration" class="section level3 hasAnchor" number="6.4.2">
 <h3><span class="header-section-number">6.4.2</span> Evaluating patch configuration<a href="landscape-metrics.html#evaluating-patch-configuration" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The large number of small patches raises the question about the potential quality of these patches—how to identify patches that are actually meaningful chunks of contiguous land cover?</p>
+<p>Recall from last week’s reading:</p>
+<blockquote>
+The size of a refuge patch influences its detectability and availability to different organisms and the number of individuals it can support, whilst patch shape determines the availability of core habitat uncompromised by edge effects.
+<footer class="blockquote-footer" style="text-align: right;">
+<span class="citation">Robinson et al. (<a href="#ref-robinson2013">2013</a>)</span>, p. 1325
+</footer>
+</blockquote>
 <p>The function <code>lsm_p_core</code> calculates <em>core areas</em>—the area of a patch that isn’t on “the edge”.
 What’s more, one can define how wide “the edge” is, in terms of number of pixels.
-Setting the edge count higher means area within the patch will only count as <em>core</em> if it is sufficently far away from the edge.
+Setting the edge count higher means area within the patch will only count as <em>core</em> if it is sufficiently far from the edge.
 This parameter can be very important when studying organisms that are more or less sensitive to edge effects in their habitat.</p>
 <p>Let’s quickly compare the effect of increasing the edge margin from 30 m (1 pixel) to 90 m (3 pixels):</p>
-<div class="sourceCode" id="cb140"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb140-1"><a href="landscape-metrics.html#cb140-1" tabindex="-1"></a><span class="co"># Edge margin = 30 m</span></span>
-<span id="cb140-2"><a href="landscape-metrics.html#cb140-2" tabindex="-1"></a>  <span class="fu">lsm_p_core</span>(lc_sr, <span class="at">edge_depth =</span> <span class="dv">1</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb140-3"><a href="landscape-metrics.html#cb140-3" tabindex="-1"></a>  <span class="fu">filter</span>(class <span class="sc">==</span> <span class="dv">43</span>, <span class="co"># NLCD code for Mixed Forest</span></span>
-<span id="cb140-4"><a href="landscape-metrics.html#cb140-4" tabindex="-1"></a>         value <span class="sc">&gt;</span> <span class="dv">0</span>)   <span class="co"># return only non-zero core areas</span></span></code></pre></div>
+<div class="sourceCode" id="cb129"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb129-1"><a href="landscape-metrics.html#cb129-1" tabindex="-1"></a><span class="co"># Edge margin = 30 m</span></span>
+<span id="cb129-2"><a href="landscape-metrics.html#cb129-2" tabindex="-1"></a>  <span class="fu">lsm_p_core</span>(lc_sr, <span class="at">edge_depth =</span> <span class="dv">1</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb129-3"><a href="landscape-metrics.html#cb129-3" tabindex="-1"></a>  <span class="fu">filter</span>(class <span class="sc">==</span> <span class="dv">43</span>, <span class="co"># NLCD code for Mixed Forest</span></span>
+<span id="cb129-4"><a href="landscape-metrics.html#cb129-4" tabindex="-1"></a>         value <span class="sc">&gt;</span> <span class="dv">0</span>)   <span class="co"># return only non-zero core areas</span></span></code></pre></div>
 <pre><code>## # A tibble: 125 × 6
 ##    layer level class    id metric value
 ##    &lt;int&gt; &lt;chr&gt; &lt;int&gt; &lt;int&gt; &lt;chr&gt;  &lt;dbl&gt;
@@ -1139,10 +1182,10 @@ This parameter can be very important when studying organisms that are more or le
 ##  9     1 patch    43  1909 core   22.0 
 ## 10     1 patch    43  1911 core    1.62
 ## # ℹ 115 more rows</code></pre>
-<div class="sourceCode" id="cb142"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb142-1"><a href="landscape-metrics.html#cb142-1" tabindex="-1"></a><span class="co"># Edge margin = 90 m</span></span>
-<span id="cb142-2"><a href="landscape-metrics.html#cb142-2" tabindex="-1"></a>  <span class="fu">lsm_p_core</span>(lc_sr, <span class="at">edge_depth =</span> <span class="dv">3</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb142-3"><a href="landscape-metrics.html#cb142-3" tabindex="-1"></a>  <span class="fu">filter</span>(class <span class="sc">==</span> <span class="dv">43</span>, <span class="co"># NLCD code for Mixed Forest</span></span>
-<span id="cb142-4"><a href="landscape-metrics.html#cb142-4" tabindex="-1"></a>         value <span class="sc">&gt;</span> <span class="dv">0</span>)   <span class="co"># return only non-zero core areas</span></span></code></pre></div>
+<div class="sourceCode" id="cb131"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb131-1"><a href="landscape-metrics.html#cb131-1" tabindex="-1"></a><span class="co"># Edge margin = 90 m</span></span>
+<span id="cb131-2"><a href="landscape-metrics.html#cb131-2" tabindex="-1"></a>  <span class="fu">lsm_p_core</span>(lc_sr, <span class="at">edge_depth =</span> <span class="dv">3</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb131-3"><a href="landscape-metrics.html#cb131-3" tabindex="-1"></a>  <span class="fu">filter</span>(class <span class="sc">==</span> <span class="dv">43</span>, <span class="co"># NLCD code for Mixed Forest</span></span>
+<span id="cb131-4"><a href="landscape-metrics.html#cb131-4" tabindex="-1"></a>         value <span class="sc">&gt;</span> <span class="dv">0</span>)   <span class="co"># return only non-zero core areas</span></span></code></pre></div>
 <pre><code>## # A tibble: 36 × 6
 ##    layer level class    id metric value
 ##    &lt;int&gt; &lt;chr&gt; &lt;int&gt; &lt;int&gt; &lt;chr&gt;  &lt;dbl&gt;
@@ -1159,33 +1202,144 @@ This parameter can be very important when studying organisms that are more or le
 ## # ℹ 26 more rows</code></pre>
 <p>When the edge margin is set to 30 m, only 125 of those 271 Mixed Forest patches contain any core area.
 Increasing the edge margin to 90 m—effectively saying that a core area needs to be at least 3x farther away from the patch edge—reduces the number of Mixed Forest patches with core area to just 36.</p>
-<p>Before moving on, create a table summarizing core area properties for these two forest types in this landscape.
-We’ll set the edge depth to 2 pixels, or 60 m:</p>
-<div class="sourceCode" id="cb144"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb144-1"><a href="landscape-metrics.html#cb144-1" tabindex="-1"></a>mef_p_core <span class="ot">&lt;-</span></span>
-<span id="cb144-2"><a href="landscape-metrics.html#cb144-2" tabindex="-1"></a>  <span class="fu">lsm_p_core</span>(lc_sr, <span class="at">edge_depth =</span> <span class="dv">2</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb144-3"><a href="landscape-metrics.html#cb144-3" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">ID =</span> class,    </span>
-<span id="cb144-4"><a href="landscape-metrics.html#cb144-4" tabindex="-1"></a>           <span class="at">patchID =</span> id, </span>
-<span id="cb144-5"><a href="landscape-metrics.html#cb144-5" tabindex="-1"></a>           <span class="at">CoreHa =</span> value) <span class="sc">%&gt;%</span></span>
-<span id="cb144-6"><a href="landscape-metrics.html#cb144-6" tabindex="-1"></a>    <span class="fu">left_join</span>(nlcd_codes, <span class="at">by =</span> <span class="st">&#39;ID&#39;</span> ) <span class="sc">%&gt;%</span></span>
-<span id="cb144-7"><a href="landscape-metrics.html#cb144-7" tabindex="-1"></a>    <span class="fu">filter</span>(Class <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Mixed Forest&quot;</span>, <span class="st">&quot;Evergreen Forest&quot;</span>), </span>
-<span id="cb144-8"><a href="landscape-metrics.html#cb144-8" tabindex="-1"></a>           CoreHa <span class="sc">&gt;</span> <span class="dv">0</span> ) <span class="sc">%&gt;%</span></span>
-<span id="cb144-9"><a href="landscape-metrics.html#cb144-9" tabindex="-1"></a>    <span class="fu">select</span>(ID, Class, patchID, CoreHa)</span>
-<span id="cb144-10"><a href="landscape-metrics.html#cb144-10" tabindex="-1"></a>mef_p_core <span class="sc">%&gt;%</span></span>
-<span id="cb144-11"><a href="landscape-metrics.html#cb144-11" tabindex="-1"></a> <span class="fu">group_by</span>(Class) <span class="sc">%&gt;%</span></span>
-<span id="cb144-12"><a href="landscape-metrics.html#cb144-12" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="st">`</span><span class="at">N w/ core</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">n</span>(), </span>
-<span id="cb144-13"><a href="landscape-metrics.html#cb144-13" tabindex="-1"></a>            <span class="st">`</span><span class="at">Largest (ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">max</span>(CoreHa) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">0</span>), </span>
-<span id="cb144-14"><a href="landscape-metrics.html#cb144-14" tabindex="-1"></a>            <span class="st">`</span><span class="at">Smallest (ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">min</span>(CoreHa)<span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>),</span>
-<span id="cb144-15"><a href="landscape-metrics.html#cb144-15" tabindex="-1"></a>            <span class="st">`</span><span class="at">Mean area (±SE)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(<span class="fu">round</span>(<span class="fu">mean</span>(CoreHa),<span class="dv">1</span>), <span class="st">&#39; ± &#39;</span>, </span>
-<span id="cb144-16"><a href="landscape-metrics.html#cb144-16" tabindex="-1"></a>                                       <span class="fu">round</span>(<span class="fu">sd</span>(CoreHa<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">n</span>()), <span class="dv">2</span>))) ) <span class="sc">%&gt;%</span></span>
-<span id="cb144-17"><a href="landscape-metrics.html#cb144-17" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
-<table style="width:100%;">
-<caption><span id="tab:unnamed-chunk-26">Table 6.3: </span>Summary statistics for core area (at least 60 m from patch edge) by forest type.</caption>
+<p>Recall that by swapping out the <code>c</code> for a <code>p</code> one can calculate patch-level metrics.
+Here, we calculate the Contiguity Index that was summarized to the class level above, and we add the Shape metric, which calculates patch complexity as a perimeter-area ratio (<span class="citation">Patton (<a href="#ref-patton1975">1975</a>)</span>).
+Since we are building a table, let’s run the core area calculation, as well, this time with an edge depth set to 2 pixels, or 60 m:</p>
+<div class="sourceCode" id="cb133"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb133-1"><a href="landscape-metrics.html#cb133-1" tabindex="-1"></a>patch_indices <span class="ot">&lt;-</span></span>
+<span id="cb133-2"><a href="landscape-metrics.html#cb133-2" tabindex="-1"></a>  <span class="fu">bind_rows</span>(</span>
+<span id="cb133-3"><a href="landscape-metrics.html#cb133-3" tabindex="-1"></a>    <span class="fu">lsm_p_contig</span>(lc_sr),               <span class="co"># contiguity index</span></span>
+<span id="cb133-4"><a href="landscape-metrics.html#cb133-4" tabindex="-1"></a>    <span class="fu">lsm_p_shape</span>(lc_sr),                <span class="co"># Shape, a perimter-area ratio</span></span>
+<span id="cb133-5"><a href="landscape-metrics.html#cb133-5" tabindex="-1"></a>    <span class="fu">lsm_p_core</span>(lc_sr, <span class="at">edge_depth =</span> <span class="dv">2</span>)  <span class="co"># core area per patch</span></span>
+<span id="cb133-6"><a href="landscape-metrics.html#cb133-6" tabindex="-1"></a>         ) <span class="sc">%&gt;%</span></span>
+<span id="cb133-7"><a href="landscape-metrics.html#cb133-7" tabindex="-1"></a>     <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> metric, </span>
+<span id="cb133-8"><a href="landscape-metrics.html#cb133-8" tabindex="-1"></a>                <span class="at">values_from =</span> value) <span class="sc">%&gt;%</span></span>
+<span id="cb133-9"><a href="landscape-metrics.html#cb133-9" tabindex="-1"></a>    <span class="fu">left_join</span>(nlcd_codes, </span>
+<span id="cb133-10"><a href="landscape-metrics.html#cb133-10" tabindex="-1"></a>              <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&#39;class&#39;</span> <span class="ot">=</span> <span class="st">&#39;ID&#39;</span>) ) <span class="sc">%&gt;%</span></span>
+<span id="cb133-11"><a href="landscape-metrics.html#cb133-11" tabindex="-1"></a>    <span class="fu">select</span>(Class, id, core, contig, shape) <span class="sc">%&gt;%</span></span>
+<span id="cb133-12"><a href="landscape-metrics.html#cb133-12" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">1</span>))) <span class="sc">%&gt;%</span> </span>
+<span id="cb133-13"><a href="landscape-metrics.html#cb133-13" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(core)) <span class="sc">%&gt;%</span></span>
+<span id="cb133-14"><a href="landscape-metrics.html#cb133-14" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="st">&quot;PatchID&quot;</span> <span class="ot">=</span> <span class="st">&#39;id&#39;</span>, <span class="st">&quot;CI&quot;</span> <span class="ot">=</span> <span class="st">&#39;contig&#39;</span>, </span>
+<span id="cb133-15"><a href="landscape-metrics.html#cb133-15" tabindex="-1"></a>         <span class="st">&#39;Shape&#39;</span> <span class="ot">=</span> <span class="st">&#39;shape&#39;</span>, <span class="st">&#39;CoreHa&#39;</span> <span class="ot">=</span> <span class="st">&#39;core&#39;</span>)</span>
+<span id="cb133-16"><a href="landscape-metrics.html#cb133-16" tabindex="-1"></a>patch_indices <span class="sc">%&gt;%</span></span>
+<span id="cb133-17"><a href="landscape-metrics.html#cb133-17" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb133-18"><a href="landscape-metrics.html#cb133-18" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>() </span></code></pre></div>
+<table>
+<caption><span id="tab:unnamed-chunk-26">Table 6.3: </span>First ten rows of patch-level metrics identified by unique patch ID and land cover class.</caption>
+<thead>
+<tr class="header">
+<th align="left">Class</th>
+<th align="right">PatchID</th>
+<th align="right">CoreHa</th>
+<th align="right">CI</th>
+<th align="right">Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Mixed Forest</td>
+<td align="right">2037</td>
+<td align="right">100.4</td>
+<td align="right">0.8</td>
+<td align="right">9.9</td>
+</tr>
+<tr class="even">
+<td align="left">Woody Wetlands</td>
+<td align="right">2495</td>
+<td align="right">47.8</td>
+<td align="right">0.9</td>
+<td align="right">4.7</td>
+</tr>
+<tr class="odd">
+<td align="left">Mixed Forest</td>
+<td align="right">1958</td>
+<td align="right">44.1</td>
+<td align="right">0.8</td>
+<td align="right">8.7</td>
+</tr>
+<tr class="even">
+<td align="left">Mixed Forest</td>
+<td align="right">2053</td>
+<td align="right">42.2</td>
+<td align="right">0.8</td>
+<td align="right">7.9</td>
+</tr>
+<tr class="odd">
+<td align="left">Evergreen Forest</td>
+<td align="right">1739</td>
+<td align="right">37.8</td>
+<td align="right">0.9</td>
+<td align="right">3.7</td>
+</tr>
+<tr class="even">
+<td align="left">Mixed Forest</td>
+<td align="right">1891</td>
+<td align="right">33.2</td>
+<td align="right">0.8</td>
+<td align="right">7.0</td>
+</tr>
+<tr class="odd">
+<td align="left">Mixed Forest</td>
+<td align="right">1895</td>
+<td align="right">28.4</td>
+<td align="right">0.8</td>
+<td align="right">7.5</td>
+</tr>
+<tr class="even">
+<td align="left">Mixed Forest</td>
+<td align="right">2132</td>
+<td align="right">21.3</td>
+<td align="right">0.8</td>
+<td align="right">5.1</td>
+</tr>
+<tr class="odd">
+<td align="left">Mixed Forest</td>
+<td align="right">2094</td>
+<td align="right">20.2</td>
+<td align="right">0.8</td>
+<td align="right">5.3</td>
+</tr>
+<tr class="even">
+<td align="left">Pasture/Hay</td>
+<td align="right">2336</td>
+<td align="right">19.8</td>
+<td align="right">0.8</td>
+<td align="right">4.0</td>
+</tr>
+</tbody>
+</table>
+<p>Note the PatchID column, which gives each patch a unique identifier.
+You’ll use this below.</p>
+<p>Before moving on, let’s summarize patches with core area for the two dominant forest types, Mixed Forest and Evergreen Forest:</p>
+<div class="sourceCode" id="cb134"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb134-1"><a href="landscape-metrics.html#cb134-1" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: `Mixed Forest` and `Evergreen Forest` are unique to the example. </span></span>
+<span id="cb134-2"><a href="landscape-metrics.html#cb134-2" tabindex="-1"></a><span class="co"># It is very likely you will want to investigate different land cover classes</span></span>
+<span id="cb134-3"><a href="landscape-metrics.html#cb134-3" tabindex="-1"></a>mef_p_core <span class="ot">&lt;-</span></span>
+<span id="cb134-4"><a href="landscape-metrics.html#cb134-4" tabindex="-1"></a>  patch_indices <span class="sc">%&gt;%</span></span>
+<span id="cb134-5"><a href="landscape-metrics.html#cb134-5" tabindex="-1"></a>    <span class="fu">filter</span>(Class <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Mixed Forest&quot;</span>, <span class="st">&quot;Evergreen Forest&quot;</span>), </span>
+<span id="cb134-6"><a href="landscape-metrics.html#cb134-6" tabindex="-1"></a>           CoreHa <span class="sc">&gt;</span> <span class="dv">0</span> ) </span>
+<span id="cb134-7"><a href="landscape-metrics.html#cb134-7" tabindex="-1"></a>mef_p_core <span class="sc">%&gt;%</span></span>
+<span id="cb134-8"><a href="landscape-metrics.html#cb134-8" tabindex="-1"></a> <span class="fu">group_by</span>(Class) <span class="sc">%&gt;%</span></span>
+<span id="cb134-9"><a href="landscape-metrics.html#cb134-9" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="st">`</span><span class="at">N w/ core</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">n</span>(), </span>
+<span id="cb134-10"><a href="landscape-metrics.html#cb134-10" tabindex="-1"></a>            <span class="st">`</span><span class="at">Largest (ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">max</span>(CoreHa) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">0</span>), </span>
+<span id="cb134-11"><a href="landscape-metrics.html#cb134-11" tabindex="-1"></a>            <span class="st">`</span><span class="at">Smallest (ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">min</span>(CoreHa)<span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>), </span>
+<span id="cb134-12"><a href="landscape-metrics.html#cb134-12" tabindex="-1"></a>            <span class="st">`</span><span class="at">Median area (ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">median</span>(CoreHa) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">1</span>),</span>
+<span id="cb134-13"><a href="landscape-metrics.html#cb134-13" tabindex="-1"></a>            <span class="st">`</span><span class="at">Mean area (±SE)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(<span class="fu">round</span>(<span class="fu">mean</span>(CoreHa),<span class="dv">1</span>), <span class="st">&#39; ± &#39;</span>, </span>
+<span id="cb134-14"><a href="landscape-metrics.html#cb134-14" tabindex="-1"></a>                                       <span class="fu">round</span>(<span class="fu">sd</span>(CoreHa<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">n</span>()), <span class="dv">2</span>))), </span>
+<span id="cb134-15"><a href="landscape-metrics.html#cb134-15" tabindex="-1"></a>           <span class="st">`</span><span class="at">Mean CI (±SE)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(<span class="fu">round</span>(<span class="fu">mean</span>(CI),<span class="dv">2</span>), <span class="st">&#39; ± &#39;</span>, </span>
+<span id="cb134-16"><a href="landscape-metrics.html#cb134-16" tabindex="-1"></a>                                    <span class="fu">round</span>(<span class="fu">sd</span>(CI<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">n</span>()), <span class="dv">3</span>))), </span>
+<span id="cb134-17"><a href="landscape-metrics.html#cb134-17" tabindex="-1"></a>           <span class="st">`</span><span class="at">Mean Shape (±SE)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(<span class="fu">round</span>(<span class="fu">mean</span>(Shape),<span class="dv">2</span>), <span class="st">&#39; ± &#39;</span>, </span>
+<span id="cb134-18"><a href="landscape-metrics.html#cb134-18" tabindex="-1"></a>                                       <span class="fu">round</span>(<span class="fu">sd</span>(Shape<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">n</span>()), <span class="dv">3</span>)))) <span class="sc">%&gt;%</span></span>
+<span id="cb134-19"><a href="landscape-metrics.html#cb134-19" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<table>
+<caption><span id="tab:ForCore">Table 6.4: </span>Summary statistics for core area (at least 60 m from patch edge) by forest type.</caption>
 <colgroup>
-<col width="24%" />
 <col width="14%" />
-<col width="18%" />
-<col width="20%" />
-<col width="22%" />
+<col width="8%" />
+<col width="11%" />
+<col width="11%" />
+<col width="14%" />
+<col width="13%" />
+<col width="11%" />
+<col width="14%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1193,7 +1347,10 @@ We’ll set the edge depth to 2 pixels, or 60 m:</p>
 <th align="right">N w/ core</th>
 <th align="right">Largest (ha)</th>
 <th align="right">Smallest (ha)</th>
+<th align="right">Median area (ha)</th>
 <th align="left">Mean area (±SE)</th>
+<th align="left">Mean CI (±SE)</th>
+<th align="left">Mean Shape (±SE)</th>
 </tr>
 </thead>
 <tbody>
@@ -1201,81 +1358,256 @@ We’ll set the edge depth to 2 pixels, or 60 m:</p>
 <td align="left">Evergreen Forest</td>
 <td align="right">49</td>
 <td align="right">38</td>
-<td align="right">0.09</td>
+<td align="right">0.1</td>
+<td align="right">1.3</td>
 <td align="left">3.5 ± 1</td>
+<td align="left">0.73 ± 0</td>
+<td align="left">2.75 ± 0</td>
 </tr>
 <tr class="even">
 <td align="left">Mixed Forest</td>
 <td align="right">68</td>
 <td align="right">100</td>
-<td align="right">0.09</td>
+<td align="right">0.1</td>
+<td align="right">1.4</td>
 <td align="left">6.4 ± 2</td>
+<td align="left">0.71 ± 0</td>
+<td align="left">3.69 ± 0</td>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb145"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb145-1"><a href="landscape-metrics.html#cb145-1" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: `Mixed Forest` and `Evergreen Forest` are unique to the example. </span></span>
-<span id="cb145-2"><a href="landscape-metrics.html#cb145-2" tabindex="-1"></a><span class="co"># It is very likely you will want to investigate different land cover classes</span></span></code></pre></div>
-<p>The smallest core areas are still a single pixel (0.09 ha), but as configured here, they are in the center of patches that include the core pixel + two pixels in each direction.</p>
+<p>The smallest core areas are still a single pixel (0.09 ha), but as configured here, they are in the center of patches that include the core pixel + two pixels in each direction.
+Note also the median area is nearly the same between the two, even though the mean is nearly 2x larger for the Mixed Forest.
+The median reflects the disproportionate number of small patches in the landscape, and unlike the mean, is not skewed by the fact the largest Mixed Forest patches are much larger than the Evergreen Forest.
+While the two forest types are similar in contiguity, Mixed Forest patches are generally more complex—the minimum value of Shape = 1 and it increases with complexity.</p>
 <p>These patch configurations can be visualized as well.
 The <code>get_boundaries</code> function returns not just the boundaries of patches, but distinguishes edges from core areas using the same <code>edge_depth</code> argument as above, using values of 1 and 0, respectively.</p>
-<div class="sourceCode" id="cb146"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb146-1"><a href="landscape-metrics.html#cb146-1" tabindex="-1"></a>b_sr <span class="ot">&lt;-</span> <span class="fu">get_boundaries</span>(p_sr, <span class="at">edge_depth =</span> <span class="dv">2</span>)[[<span class="dv">1</span>]]</span>
-<span id="cb146-2"><a href="landscape-metrics.html#cb146-2" tabindex="-1"></a><span class="fu">names</span>(b_sr) <span class="ot">&lt;-</span> <span class="st">&#39;Mixed Forest&#39;</span></span>
-<span id="cb146-3"><a href="landscape-metrics.html#cb146-3" tabindex="-1"></a>b_sr<span class="sc">$</span><span class="st">`</span><span class="at">Evergreen Forest</span><span class="st">`</span> <span class="ot">&lt;-</span> <span class="fu">get_boundaries</span>(p_sr, <span class="at">edge_depth =</span> <span class="dv">2</span>)[[<span class="dv">2</span>]]</span>
-<span id="cb146-4"><a href="landscape-metrics.html#cb146-4" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: `Mixed Forest` is unique to the example. </span></span>
-<span id="cb146-5"><a href="landscape-metrics.html#cb146-5" tabindex="-1"></a><span class="co"># It is very likely you will want to investigate a different land cover class</span></span>
-<span id="cb146-6"><a href="landscape-metrics.html#cb146-6" tabindex="-1"></a></span>
-<span id="cb146-7"><a href="landscape-metrics.html#cb146-7" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>(<span class="dv">18</span>) <span class="sc">+</span> </span>
-<span id="cb146-8"><a href="landscape-metrics.html#cb146-8" tabindex="-1"></a>  <span class="fu">geom_spatraster</span>(<span class="at">data =</span> b_sr,</span>
-<span id="cb146-9"><a href="landscape-metrics.html#cb146-9" tabindex="-1"></a>                  <span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">after_stat</span>(value)) ) <span class="sc">+</span></span>
-<span id="cb146-10"><a href="landscape-metrics.html#cb146-10" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span> </span>
-<span id="cb146-11"><a href="landscape-metrics.html#cb146-11" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">3857</span>, </span>
-<span id="cb146-12"><a href="landscape-metrics.html#cb146-12" tabindex="-1"></a>           <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">7826022</span>, <span class="sc">-</span><span class="dv">7816011</span>), </span>
-<span id="cb146-13"><a href="landscape-metrics.html#cb146-13" tabindex="-1"></a>           <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">5445845</span>, <span class="dv">5455861</span>)) <span class="sc">+</span></span>
-<span id="cb146-14"><a href="landscape-metrics.html#cb146-14" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>lyr) <span class="sc">+</span> </span>
-<span id="cb146-15"><a href="landscape-metrics.html#cb146-15" tabindex="-1"></a>  <span class="fu">scale_fill_continuous</span>(<span class="at">n.breaks =</span> <span class="dv">2</span>, </span>
-<span id="cb146-16"><a href="landscape-metrics.html#cb146-16" tabindex="-1"></a>                        <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>), </span>
-<span id="cb146-17"><a href="landscape-metrics.html#cb146-17" tabindex="-1"></a>                        <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Core&quot;</span>, <span class="st">&quot;Edge&quot;</span>), </span>
-<span id="cb146-18"><a href="landscape-metrics.html#cb146-18" tabindex="-1"></a>                        <span class="at">na.value =</span> <span class="st">&#39;transparent&#39;</span>) <span class="sc">+</span></span>
-<span id="cb146-19"><a href="landscape-metrics.html#cb146-19" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>, </span>
-<span id="cb146-20"><a href="landscape-metrics.html#cb146-20" tabindex="-1"></a>        <span class="at">legend.direction =</span> <span class="st">&quot;horizontal&quot;</span>,</span>
-<span id="cb146-21"><a href="landscape-metrics.html#cb146-21" tabindex="-1"></a>        <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span></code></pre></div>
+<div class="sourceCode" id="cb135"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb135-1"><a href="landscape-metrics.html#cb135-1" tabindex="-1"></a>b_sr <span class="ot">&lt;-</span> <span class="fu">get_boundaries</span>(p_sr, <span class="at">edge_depth =</span> <span class="dv">2</span>)[[<span class="dv">1</span>]]</span>
+<span id="cb135-2"><a href="landscape-metrics.html#cb135-2" tabindex="-1"></a><span class="fu">names</span>(b_sr) <span class="ot">&lt;-</span> <span class="st">&#39;Mixed Forest&#39;</span></span>
+<span id="cb135-3"><a href="landscape-metrics.html#cb135-3" tabindex="-1"></a>b_sr<span class="sc">$</span><span class="st">`</span><span class="at">Evergreen Forest</span><span class="st">`</span> <span class="ot">&lt;-</span> <span class="fu">get_boundaries</span>(p_sr, <span class="at">edge_depth =</span> <span class="dv">2</span>)[[<span class="dv">2</span>]]</span>
+<span id="cb135-4"><a href="landscape-metrics.html#cb135-4" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: `Mixed Forest` is unique to the example. </span></span>
+<span id="cb135-5"><a href="landscape-metrics.html#cb135-5" tabindex="-1"></a><span class="co"># It is very likely you will want to investigate a different land cover class</span></span>
+<span id="cb135-6"><a href="landscape-metrics.html#cb135-6" tabindex="-1"></a></span>
+<span id="cb135-7"><a href="landscape-metrics.html#cb135-7" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>(<span class="dv">18</span>) <span class="sc">+</span> </span>
+<span id="cb135-8"><a href="landscape-metrics.html#cb135-8" tabindex="-1"></a>  <span class="fu">geom_spatraster</span>(<span class="at">data =</span> b_sr,</span>
+<span id="cb135-9"><a href="landscape-metrics.html#cb135-9" tabindex="-1"></a>                  <span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">after_stat</span>(value)) ) <span class="sc">+</span></span>
+<span id="cb135-10"><a href="landscape-metrics.html#cb135-10" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span> </span>
+<span id="cb135-11"><a href="landscape-metrics.html#cb135-11" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">3857</span>, </span>
+<span id="cb135-12"><a href="landscape-metrics.html#cb135-12" tabindex="-1"></a>           <span class="co"># </span><span class="al">NOTE</span><span class="co">: Values in coord_sf are unique to the example! See above.</span></span>
+<span id="cb135-13"><a href="landscape-metrics.html#cb135-13" tabindex="-1"></a>           <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">7826022</span>, <span class="sc">-</span><span class="dv">7816011</span>), </span>
+<span id="cb135-14"><a href="landscape-metrics.html#cb135-14" tabindex="-1"></a>           <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">5445845</span>, <span class="dv">5455861</span>)) <span class="sc">+</span></span>
+<span id="cb135-15"><a href="landscape-metrics.html#cb135-15" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>lyr) <span class="sc">+</span> </span>
+<span id="cb135-16"><a href="landscape-metrics.html#cb135-16" tabindex="-1"></a>  <span class="fu">scale_fill_continuous</span>(<span class="at">n.breaks =</span> <span class="dv">2</span>, </span>
+<span id="cb135-17"><a href="landscape-metrics.html#cb135-17" tabindex="-1"></a>                        <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>), </span>
+<span id="cb135-18"><a href="landscape-metrics.html#cb135-18" tabindex="-1"></a>                        <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Core&quot;</span>, <span class="st">&quot;Edge&quot;</span>), </span>
+<span id="cb135-19"><a href="landscape-metrics.html#cb135-19" tabindex="-1"></a>                        <span class="at">na.value =</span> <span class="st">&#39;transparent&#39;</span>) <span class="sc">+</span></span>
+<span id="cb135-20"><a href="landscape-metrics.html#cb135-20" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>, </span>
+<span id="cb135-21"><a href="landscape-metrics.html#cb135-21" tabindex="-1"></a>        <span class="at">legend.direction =</span> <span class="st">&quot;horizontal&quot;</span>,</span>
+<span id="cb135-22"><a href="landscape-metrics.html#cb135-22" tabindex="-1"></a>        <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span></code></pre></div>
 <p><img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-27-1.png" alt="" width="672" /></p>
-<div class="sourceCode" id="cb147"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb147-1"><a href="landscape-metrics.html#cb147-1" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: Values in coord_sf are unique to the example! See above.</span></span></code></pre></div>
-<p>Getting to see core areas on the map naturally makes one wonder whether they fall into any of the conservation area features analysed previously.
-It is easy to overlay the PADUS vector data</p>
-<div class="sourceCode" id="cb148"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb148-1"><a href="landscape-metrics.html#cb148-1" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>(<span class="dv">18</span>) <span class="sc">+</span> </span>
-<span id="cb148-2"><a href="landscape-metrics.html#cb148-2" tabindex="-1"></a>  <span class="fu">geom_spatraster</span>(<span class="at">data =</span> b_sr,</span>
-<span id="cb148-3"><a href="landscape-metrics.html#cb148-3" tabindex="-1"></a>                  <span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">after_stat</span>(value)) ) <span class="sc">+</span></span>
-<span id="cb148-4"><a href="landscape-metrics.html#cb148-4" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span> </span>
-<span id="cb148-5"><a href="landscape-metrics.html#cb148-5" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> padus_sf <span class="sc">%&gt;%</span> <span class="fu">sf_dissolve</span>(), </span>
-<span id="cb148-6"><a href="landscape-metrics.html#cb148-6" tabindex="-1"></a>          <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">size =</span> <span class="fl">0.6</span>, <span class="at">color =</span> <span class="st">&#39;purple&#39;</span>) <span class="sc">+</span> </span>
-<span id="cb148-7"><a href="landscape-metrics.html#cb148-7" tabindex="-1"></a>    <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">3857</span>, </span>
-<span id="cb148-8"><a href="landscape-metrics.html#cb148-8" tabindex="-1"></a>           <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">7826022</span>, <span class="sc">-</span><span class="dv">7816011</span>), </span>
-<span id="cb148-9"><a href="landscape-metrics.html#cb148-9" tabindex="-1"></a>           <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">5445845</span>, <span class="dv">5455861</span>)) <span class="sc">+</span></span>
-<span id="cb148-10"><a href="landscape-metrics.html#cb148-10" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>lyr) <span class="sc">+</span> </span>
-<span id="cb148-11"><a href="landscape-metrics.html#cb148-11" tabindex="-1"></a>  <span class="fu">scale_fill_continuous</span>(<span class="at">n.breaks =</span> <span class="dv">2</span>, </span>
-<span id="cb148-12"><a href="landscape-metrics.html#cb148-12" tabindex="-1"></a>                        <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>),</span>
-<span id="cb148-13"><a href="landscape-metrics.html#cb148-13" tabindex="-1"></a>                        <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Core&quot;</span>, <span class="st">&quot;Edge&quot;</span>), </span>
-<span id="cb148-14"><a href="landscape-metrics.html#cb148-14" tabindex="-1"></a>                        <span class="at">na.value =</span> <span class="st">&#39;transparent&#39;</span>) <span class="sc">+</span></span>
-<span id="cb148-15"><a href="landscape-metrics.html#cb148-15" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>, </span>
-<span id="cb148-16"><a href="landscape-metrics.html#cb148-16" tabindex="-1"></a>        <span class="at">legend.direction =</span> <span class="st">&quot;horizontal&quot;</span>,</span>
-<span id="cb148-17"><a href="landscape-metrics.html#cb148-17" tabindex="-1"></a>        <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span></code></pre></div>
+<p>Now we can see some of the patterns summarized in Table <a href="landscape-metrics.html#tab:ForCore">6.4</a>—lots of small patches, several large ones.</p>
+<p>Obviously there are many different directions one can go with these data.
+For the purpose of demonstration, let’s determine the largest patches of the two dominant forest types and focus the last bit of our analysis on them.</p>
+<div class="sourceCode" id="cb136"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb136-1"><a href="landscape-metrics.html#cb136-1" tabindex="-1"></a><span class="co"># ID largest core patches by two forest types</span></span>
+<span id="cb136-2"><a href="landscape-metrics.html#cb136-2" tabindex="-1"></a>  mef_p_core <span class="sc">%&gt;%</span></span>
+<span id="cb136-3"><a href="landscape-metrics.html#cb136-3" tabindex="-1"></a>    <span class="fu">group_by</span>(Class) <span class="sc">%&gt;%</span></span>
+<span id="cb136-4"><a href="landscape-metrics.html#cb136-4" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(CoreHa)) <span class="sc">%&gt;%</span></span>
+<span id="cb136-5"><a href="landscape-metrics.html#cb136-5" tabindex="-1"></a>    <span class="fu">slice</span>(<span class="dv">1</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb136-6"><a href="landscape-metrics.html#cb136-6" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<table>
+<caption><span id="tab:PatchStats">Table 6.5: </span>Core area, Contiguity Index (CI), and the Shape complexity metric for the largest patch in each of two dominant forest types.</caption>
+<thead>
+<tr class="header">
+<th align="left">Class</th>
+<th align="right">PatchID</th>
+<th align="right">CoreHa</th>
+<th align="right">CI</th>
+<th align="right">Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Evergreen Forest</td>
+<td align="right">1739</td>
+<td align="right">37.8</td>
+<td align="right">0.9</td>
+<td align="right">3.7</td>
+</tr>
+<tr class="even">
+<td align="left">Mixed Forest</td>
+<td align="right">2037</td>
+<td align="right">100.4</td>
+<td align="right">0.8</td>
+<td align="right">9.9</td>
+</tr>
+</tbody>
+</table>
+<p>We can filter the patch raster by <code>patchID</code> to plot only the patches with the largest core area for the two forest types:</p>
+<div class="sourceCode" id="cb137"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb137-1"><a href="landscape-metrics.html#cb137-1" tabindex="-1"></a><span class="co"># Filter out of patch raster above by patch ID</span></span>
+<span id="cb137-2"><a href="landscape-metrics.html#cb137-2" tabindex="-1"></a>  p_sr <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1739</span>, <span class="dv">2037</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb137-3"><a href="landscape-metrics.html#cb137-3" tabindex="-1"></a>  <span class="fu">plot</span>(<span class="at">legend =</span> F)</span></code></pre></div>
 <p><img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-28-1.png" alt="" width="672" /></p>
-<div class="sourceCode" id="cb149"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb149-1"><a href="landscape-metrics.html#cb149-1" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: Values in coord_sf are unique to the example! See above.</span></span></code></pre></div>
-<p>Several landscape metrics allow one to evaluate patch configuration.
-Three properties of patches we’ll focus on here include</p>
-<ul>
-<li>Perimeter:Area Ratio,</li>
-</ul>
-<p>For the Contiguity Index,</p>
-<blockquote>
-<p>values increase, therefore, as patch contiguity, or connectedness, increases.</p>
-</blockquote>
+<p>Raster data can be tricky to manipulate.
+Now that the data aren’t terribly large, it is safe to convert to vector data, which are often a lot easier to plot and wrangle.</p>
+<p>Combine the <code>merge</code> and <code>get_patches</code> functions to extract the patch data for the two forest types, filter on the patches identified above, and wrangle into an <em>sf</em> object :</p>
+<div class="sourceCode" id="cb138"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb138-1"><a href="landscape-metrics.html#cb138-1" tabindex="-1"></a><span class="co"># wrangle raster data into sf object</span></span>
+<span id="cb138-2"><a href="landscape-metrics.html#cb138-2" tabindex="-1"></a>  BigP_sf <span class="ot">&lt;-</span></span>
+<span id="cb138-3"><a href="landscape-metrics.html#cb138-3" tabindex="-1"></a>      <span class="fu">merge</span>(</span>
+<span id="cb138-4"><a href="landscape-metrics.html#cb138-4" tabindex="-1"></a>        <span class="fu">get_patches</span>(lc_sr, <span class="at">class =</span> <span class="dv">42</span>)[[<span class="dv">1</span>]][[<span class="dv">1</span>]], </span>
+<span id="cb138-5"><a href="landscape-metrics.html#cb138-5" tabindex="-1"></a>        <span class="fu">get_patches</span>(lc_sr, <span class="at">class =</span> <span class="dv">43</span>)[[<span class="dv">1</span>]][[<span class="dv">1</span>]] </span>
+<span id="cb138-6"><a href="landscape-metrics.html#cb138-6" tabindex="-1"></a>          ) <span class="sc">%&gt;%</span></span>
+<span id="cb138-7"><a href="landscape-metrics.html#cb138-7" tabindex="-1"></a>        <span class="fu">rename</span>(<span class="st">&quot;Patch&quot;</span> <span class="ot">=</span> <span class="st">&#39;lyr.1&#39;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb138-8"><a href="landscape-metrics.html#cb138-8" tabindex="-1"></a>        <span class="fu">filter</span>(Patch <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1739</span>, <span class="dv">2037</span>) ) <span class="sc">%&gt;%</span></span>
+<span id="cb138-9"><a href="landscape-metrics.html#cb138-9" tabindex="-1"></a>        <span class="fu">as.polygons</span>(<span class="at">dissolve =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="co"># terra function for spatVector</span></span>
+<span id="cb138-10"><a href="landscape-metrics.html#cb138-10" tabindex="-1"></a>        <span class="fu">mutate</span>(<span class="at">Patch =</span> <span class="fu">as.character</span>(Patch), </span>
+<span id="cb138-11"><a href="landscape-metrics.html#cb138-11" tabindex="-1"></a>               <span class="at">Forest =</span> <span class="fu">recode</span>(Patch, </span>
+<span id="cb138-12"><a href="landscape-metrics.html#cb138-12" tabindex="-1"></a>                              <span class="st">&#39;2037&#39;</span> <span class="ot">=</span> <span class="st">&#39;Mixed Forest&#39;</span>, </span>
+<span id="cb138-13"><a href="landscape-metrics.html#cb138-13" tabindex="-1"></a>                              <span class="st">&#39;1739&#39;</span> <span class="ot">=</span> <span class="st">&#39;Evergreen Forest&#39;</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb138-14"><a href="landscape-metrics.html#cb138-14" tabindex="-1"></a>        <span class="fu">st_as_sf</span>() <span class="sc">%&gt;%</span> <span class="co"># convert spatVector to sf</span></span>
+<span id="cb138-15"><a href="landscape-metrics.html#cb138-15" tabindex="-1"></a>        <span class="fu">st_transform</span>(<span class="dv">3857</span>)</span>
+<span id="cb138-16"><a href="landscape-metrics.html#cb138-16" tabindex="-1"></a><span class="co"># Plot sf object</span></span>
+<span id="cb138-17"><a href="landscape-metrics.html#cb138-17" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>(<span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb138-18"><a href="landscape-metrics.html#cb138-18" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> BigP_sf, </span>
+<span id="cb138-19"><a href="landscape-metrics.html#cb138-19" tabindex="-1"></a>            <span class="fu">aes</span>(<span class="at">fill =</span>  Forest)) </span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-29"></span>
+<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-29-1.png" alt="The patches with the largest core area in each of two dominant forest types in the landscape around Unity Environmental University." width="672" />
+<p class="caption">
+Figure 6.3: The patches with the largest core area in each of two dominant forest types in the landscape around Unity Environmental University.
+</p>
+</div>
+<p>This gives us a great look at the patches with the largest amount of core area for the two forest types.
+Consistent with Table <a href="landscape-metrics.html#tab:PatchStats">6.5</a>, the patch of Evergreen Forest is smaller—one-third less core area—than the largest Mixed Forest patch.
+The Evergreen Forest patch is more contiguous, and the Mixed Forest patch is much more complex in terms of perimter-area ratio.</p>
+<p>Getting to see core areas on the map naturally makes one wonder whether they fall into any of the conservation area features analysed previously.
+It is easy to overlay the PADUS vector data for the AOI:</p>
+<div class="sourceCode" id="cb139"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb139-1"><a href="landscape-metrics.html#cb139-1" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>(<span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb139-2"><a href="landscape-metrics.html#cb139-2" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> BigP_sf, </span>
+<span id="cb139-3"><a href="landscape-metrics.html#cb139-3" tabindex="-1"></a>          <span class="fu">aes</span>(<span class="at">fill =</span>  Forest)) <span class="sc">+</span></span>
+<span id="cb139-4"><a href="landscape-metrics.html#cb139-4" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> padus_sf, </span>
+<span id="cb139-5"><a href="landscape-metrics.html#cb139-5" tabindex="-1"></a>            <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">size =</span> <span class="fl">0.6</span>, <span class="at">color =</span> <span class="st">&#39;purple&#39;</span>)</span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-30"></span>
+<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-30-1.png" alt="All PAD-US tracts and the largest patches of two dominant forest types in the AOI." width="672" />
+<p class="caption">
+Figure 6.4: All PAD-US tracts and the largest patches of two dominant forest types in the AOI.
+</p>
+</div>
+<p>It is interesting to note that the largest patch of Mixed Forest in the landscape falls into multiple protected areas and a considerable amount of land outside of formal protection.
+One can use GIS functions to zoom in and learn more by combining with the PAD-US data:</p>
+<div class="sourceCode" id="cb140"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb140-1"><a href="landscape-metrics.html#cb140-1" tabindex="-1"></a><span class="co"># Combine vector datasets</span></span>
+<span id="cb140-2"><a href="landscape-metrics.html#cb140-2" tabindex="-1"></a>  mf_sf <span class="ot">&lt;-</span></span>
+<span id="cb140-3"><a href="landscape-metrics.html#cb140-3" tabindex="-1"></a>    BigP_sf <span class="sc">%&gt;%</span></span>
+<span id="cb140-4"><a href="landscape-metrics.html#cb140-4" tabindex="-1"></a>      <span class="fu">st_intersection</span>(padus_sf) <span class="sc">%&gt;%</span></span>
+<span id="cb140-5"><a href="landscape-metrics.html#cb140-5" tabindex="-1"></a>      <span class="fu">filter</span>(Forest <span class="sc">==</span> <span class="st">&#39;Mixed Forest&#39;</span>, </span>
+<span id="cb140-6"><a href="landscape-metrics.html#cb140-6" tabindex="-1"></a>             OwnerType <span class="sc">!=</span> <span class="st">&#39;UNK&#39;</span>) </span>
+<span id="cb140-7"><a href="landscape-metrics.html#cb140-7" tabindex="-1"></a><span class="co"># View zoomed-in map</span></span>
+<span id="cb140-8"><a href="landscape-metrics.html#cb140-8" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>(<span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb140-9"><a href="landscape-metrics.html#cb140-9" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> BigP_sf <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Forest <span class="sc">==</span> <span class="st">&#39;Mixed Forest&#39;</span>), </span>
+<span id="cb140-10"><a href="landscape-metrics.html#cb140-10" tabindex="-1"></a>            <span class="at">fill =</span> <span class="st">&#39;grey50&#39;</span>, <span class="at">color =</span> <span class="st">&#39;black&#39;</span>)  <span class="sc">+</span></span>
+<span id="cb140-11"><a href="landscape-metrics.html#cb140-11" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> mf_sf, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">color =</span> <span class="st">&#39;darkgreen&#39;</span>, <span class="at">lwd =</span> <span class="dv">2</span>) </span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-31"></span>
+<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-31-1.png" alt="Tracts identified in the PAD-US dataset that overlay the largest patch of Mixed Forest in the landscape around Unity Environmental University." width="672" />
+<p class="caption">
+Figure 6.5: Tracts identified in the PAD-US dataset that overlay the largest patch of Mixed Forest in the landscape around Unity Environmental University.
+</p>
+</div>
+<div class="sourceCode" id="cb141"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb141-1"><a href="landscape-metrics.html#cb141-1" tabindex="-1"></a>mf_sf <span class="sc">%&gt;%</span></span>
+<span id="cb141-2"><a href="landscape-metrics.html#cb141-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb141-3"><a href="landscape-metrics.html#cb141-3" tabindex="-1"></a>  <span class="fu">select</span>(Owner, Name, Ha) <span class="sc">%&gt;%</span></span>
+<span id="cb141-4"><a href="landscape-metrics.html#cb141-4" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<table>
+<caption><span id="tab:unnamed-chunk-32">Table 6.6: </span>Protected areas in the Mixed Forest patch with the largest amount of core area.</caption>
+<colgroup>
+<col width="35%" />
+<col width="57%" />
+<col width="6%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Owner</th>
+<th align="left">Name</th>
+<th align="right">Ha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Bradley - Pineland Corridor</td>
+<td align="right">84.6</td>
+</tr>
+<tr class="even">
+<td align="left">Maine Minor Civil Division</td>
+<td align="left">Pownal Municipal Woodlot-Allen Road</td>
+<td align="right">72.9</td>
+</tr>
+<tr class="odd">
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Bradbury-Pineland Corridor</td>
+<td align="right">42.9</td>
+</tr>
+<tr class="even">
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Pisgah Hill Preserve-Pisgah Hill Preserve - Snow</td>
+<td align="right">1.5</td>
+</tr>
+<tr class="odd">
+<td align="left">Maine Minor Civil Division</td>
+<td align="left">Pownal Municipal Woodlot</td>
+<td align="right">142.6</td>
+</tr>
+<tr class="even">
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Pisgah Hill Preserve</td>
+<td align="right">35.8</td>
+</tr>
+<tr class="odd">
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Pisgah Hill Preserve</td>
+<td align="right">83.8</td>
+</tr>
+<tr class="even">
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Pisgah Hill Preserve</td>
+<td align="right">8.5</td>
+</tr>
+<tr class="odd">
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Pisgah Hill Preserve</td>
+<td align="right">14.0</td>
+</tr>
+<tr class="even">
+<td align="left">PVT</td>
+<td align="left">Pisgah Hill Project</td>
+<td align="right">8.0</td>
+</tr>
+<tr class="odd">
+<td align="left">PVT</td>
+<td align="left">Crain-Lawrence Easement</td>
+<td align="right">36.9</td>
+</tr>
+<tr class="even">
+<td align="left">Private</td>
+<td align="left">Waterhouse Farm</td>
+<td align="right">37.0</td>
+</tr>
+<tr class="odd">
+<td align="left">Private</td>
+<td align="left">Crain-Lawrence Easement</td>
+<td align="right">36.9</td>
+</tr>
+<tr class="even">
+<td align="left">Private</td>
+<td align="left">Pisgah Hill Preserve-Pisgah Hill Preserve - Chhem</td>
+<td align="right">0.0</td>
+</tr>
+</tbody>
+</table>
+<p>From the PAD-US data, we see that the Royal River Trust owns a considerable amount of this mixed-forest patch, but the town of Pownal owns some of it, too.
+These are the Interested and Affected Parties—along with the owners of the unprotected lands between the conservation tracts—that a Landscape Action Plan might target for Mixed Forest conservation in this landscape.</p>
 
 </div>
 </div>
 </div>
-<h3>References</h3>
+<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-freeman1953" class="csl-entry">
 Freeman, GH. 1953. <span>“Spread of Diseases in a Rectangular Plantation with Vacancies.”</span> <em>Biometrika</em> 40 (3/4): 287–96.
@@ -1285,6 +1617,15 @@ He, Hong S, Barry E DeZonia, and David J Mladenoff. 2000. <span>“An Aggregatio
 </div>
 <div id="ref-hesselbarth2019" class="csl-entry">
 Hesselbarth, Maximilian H. K., Marco Sciaini, Kimberly A. With, Kerstin Wiegand, and Jakub Nowosad. 2019. <span>“<span class="nocase">landscapemetrics</span>: An Open-Source <span>R</span> Tool to Calculate Landscape Metrics.”</span> <em>Ecography</em> 42: 1648–57.
+</div>
+<div id="ref-lagro1991" class="csl-entry">
+<span class="nocase">LaGro, James et al.</span> 1991. <span>“Assessing Patch Shape in Landscape Mosaics.”</span> <em>Photogrammetric Engineering and Remote Sensing</em> 57 (3): 285–93.
+</div>
+<div id="ref-patton1975" class="csl-entry">
+Patton, David R. 1975. <span>“A Diversity Index for Quantifying Habitat "Edge".”</span> <em>Wildlife Society Bulletin</em> 3 (4): 171–73.
+</div>
+<div id="ref-robinson2013" class="csl-entry">
+Robinson, Natasha M, Steve WJ Leonard, Euan G Ritchie, et al. 2013. <span>“Refuges for Fauna in Fire-Prone Landscapes: Their Ecological Function and Importance.”</span> <em>Journal of Applied Ecology</em> 50 (6): 1321–29.
 </div>
 </div>
             </section>

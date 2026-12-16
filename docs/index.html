@@ -229,7 +229,7 @@ div.csl-indent {
 <li class="chapter" data-level="6.3" data-path="landscape-metrics.html"><a href="landscape-metrics.html#class-level-metrics"><i class="fa fa-check"></i><b>6.3</b> Class-level metrics</a>
 <ul>
 <li class="chapter" data-level="6.3.1" data-path="landscape-metrics.html"><a href="landscape-metrics.html#summary-statistics"><i class="fa fa-check"></i><b>6.3.1</b> Summary statistics</a></li>
-<li class="chapter" data-level="6.3.2" data-path="landscape-metrics.html"><a href="landscape-metrics.html#aggregation-index"><i class="fa fa-check"></i><b>6.3.2</b> Aggregation Index</a></li>
+<li class="chapter" data-level="6.3.2" data-path="landscape-metrics.html"><a href="landscape-metrics.html#shape-metrics"><i class="fa fa-check"></i><b>6.3.2</b> Shape metrics</a></li>
 </ul></li>
 <li class="chapter" data-level="6.4" data-path="landscape-metrics.html"><a href="landscape-metrics.html#patch-level-metrics"><i class="fa fa-check"></i><b>6.4</b> Patch-level metrics</a>
 <ul>
@@ -239,6 +239,7 @@ div.csl-indent {
 </ul></li>
 <li class="chapter" data-level="7" data-path="submit-landscape-action-plan.html"><a href="submit-landscape-action-plan.html"><i class="fa fa-check"></i><b>7</b> Submit Landscape Action Plan</a></li>
 <li class="chapter" data-level="8" data-path="landscape-action-plan-presentation.html"><a href="landscape-action-plan-presentation.html"><i class="fa fa-check"></i><b>8</b> Landscape Action Plan presentation</a></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
 <li class="divider"></li>
 <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
 
@@ -262,7 +263,7 @@ div.csl-indent {
 <div id="header">
 <h1 class="title">Landscape Ecology Course Project Handbook</h1>
 <h2 class="subtitle"><em>Script and worked examples of weekly assignments for the SNRM 610 course project</em></h2>
-<p class="date"><em>Last compiled: 2026-12-11</em></p>
+<p class="date"><em>Last compiled: 2026-12-15</em></p>
 </div>
 <div id="intro" class="section level1 unnumbered hasAnchor">
 <h1>Introduction to the Course Project<a href="index.html#intro" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -321,17 +322,17 @@ Before you begin, ensure <em>pacman</em> is installed by running this line:</p>
 <span id="cb2-3"><a href="index.html#cb2-3" tabindex="-1"></a>                <span class="st">&#39;sf&#39;</span>,<span class="st">&#39;terra&#39;</span>,<span class="st">&#39;tidyterra&#39;</span>,<span class="st">&#39;spatialEco&#39;</span>, <span class="co"># GIS packages</span></span>
 <span id="cb2-4"><a href="index.html#cb2-4" tabindex="-1"></a>                <span class="st">&#39;osmdata&#39;</span>,<span class="st">&#39;OpenStreetMap&#39;</span>,             <span class="co"># OpenStreetMap data</span></span>
 <span id="cb2-5"><a href="index.html#cb2-5" tabindex="-1"></a>                <span class="st">&#39;tigris&#39;</span>, <span class="st">&#39;FedData&#39;</span>, <span class="st">&#39;rsi&#39;</span>)            <span class="co"># Data connectors</span></span>
-<span id="cb2-6"><a href="index.html#cb2-6" tabindex="-1"></a><span class="co"># empty tibble object to store results</span></span>
+<span id="cb2-6"><a href="index.html#cb2-6" tabindex="-1"></a><span class="co"># create empty data.frame to store results</span></span>
 <span id="cb2-7"><a href="index.html#cb2-7" tabindex="-1"></a>  pack_status <span class="ot">=</span> <span class="fu">data.frame</span>(<span class="at">Package =</span> <span class="fu">as.character</span>(), </span>
-<span id="cb2-8"><a href="index.html#cb2-8" tabindex="-1"></a>                       <span class="at">Installed =</span> <span class="fu">as.logical</span>() ) </span>
-<span id="cb2-9"><a href="index.html#cb2-9" tabindex="-1"></a><span class="co"># Loop through required packages and populate status tibble  </span></span>
+<span id="cb2-8"><a href="index.html#cb2-8" tabindex="-1"></a>                           <span class="at">Installed =</span> <span class="fu">as.logical</span>() ) </span>
+<span id="cb2-9"><a href="index.html#cb2-9" tabindex="-1"></a><span class="co"># Loop through required packages and populate status table  </span></span>
 <span id="cb2-10"><a href="index.html#cb2-10" tabindex="-1"></a>  <span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(req_packs)) {</span>
 <span id="cb2-11"><a href="index.html#cb2-11" tabindex="-1"></a>        <span class="fu">data.frame</span>(</span>
 <span id="cb2-12"><a href="index.html#cb2-12" tabindex="-1"></a>                <span class="at">Package =</span> req_packs[i], </span>
 <span id="cb2-13"><a href="index.html#cb2-13" tabindex="-1"></a>                <span class="at">Installed =</span> pacman<span class="sc">::</span><span class="fu">p_isinstalled</span>(req_packs[i]) </span>
 <span id="cb2-14"><a href="index.html#cb2-14" tabindex="-1"></a>                ) <span class="sc">|&gt;</span></span>
 <span id="cb2-15"><a href="index.html#cb2-15" tabindex="-1"></a>          <span class="fu">rbind</span>(pack_status) <span class="ot">-&gt;</span> pack_status }</span>
-<span id="cb2-16"><a href="index.html#cb2-16" tabindex="-1"></a><span class="co"># Print a table of required packages and their current status </span></span>
+<span id="cb2-16"><a href="index.html#cb2-16" tabindex="-1"></a><span class="co"># Print table of required packages and their current status </span></span>
 <span id="cb2-17"><a href="index.html#cb2-17" tabindex="-1"></a>  pack_status </span></code></pre></div>
 <p>To install missing packages (<code>Installed = FALSE</code>), run this script:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="index.html#cb3-1" tabindex="-1"></a><span class="co"># create missing packages object</span></span>

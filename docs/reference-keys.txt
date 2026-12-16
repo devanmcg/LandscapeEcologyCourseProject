@@ -34,6 +34,12 @@ tab:AumCTab
 tab:unnamed-chunk-19
 fig:ViewPatches
 tab:unnamed-chunk-26
+tab:ForCore
+tab:PatchStats
+fig:unnamed-chunk-29
+fig:unnamed-chunk-30
+fig:unnamed-chunk-31
+tab:unnamed-chunk-32
 the-landscape-action-plan
 scenario
 key-components
@@ -77,7 +83,7 @@ getting-started
 landscape-level-metrics
 class-level-metrics
 summary-statistics
-aggregation-index
+shape-metrics
 patch-level-metrics
 summarize-patch-number-area
 evaluating-patch-configuration

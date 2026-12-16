@@ -5,6 +5,8 @@ This example uses the `landscapemetrics` package created by @hesselbarth2019 for
 
 The [`landscapemetrics` package help file](https://r-spatialecology.github.io/landscapemetrics/#using-landscapemetrics) explains the structure of the included functions: All start with `lsm`; the second character specifies the level of analysis (`p` = patch, `c` = class, `l` = landscape); and the third part abbreviates the metric. 
 
+In addition to demonstrating various calculations, the example script emphasises wrangling to produce tables and graphs, because if one cannot summarize and visualize landscape metrics, knowing how to calculate them serves little purpose.
+
 ## Getting started
 
 ```{r eval = TRUE}
@@ -73,13 +75,17 @@ aoi_ha
 Other functions calculate the mean patch area, and the standard deviation of patch area, as a measure of variability around the mean: 
 
 ```{r}
-lsm_l_area_mn(lc_sr, 4) 
-lsm_l_area_mn(lc_sr, 8)
+bind_rows(
+  lsm_l_area_mn(lc_sr, 4),
+  lsm_l_area_mn(lc_sr, 8) 
+) %>% mutate(value = round(value, 2))
 ```
 
 ```{r}
-lsm_l_area_sd(lc_sr, 4)
-lsm_l_area_sd(lc_sr, 8)
+bind_rows(
+  lsm_l_area_sd(lc_sr, 4),
+  lsm_l_area_sd(lc_sr, 8)
+)  %>% mutate(value = round(value, 1))
 ```
 
 Summary statistics for the typical patch area in the AOI under two neighborliness conditions: 
@@ -144,54 +150,54 @@ lsm_c_ca(lc_sr) %>%
 With a few more steps one can begin to build a table of class-level landscape metrics: 
 
 ```{r}
-# Total area, by land cover classification, in patches                
+# Total area of patches in each land cover classification                
   class_stats <- 
     lsm_c_ca(lc_sr) %>%
       select(class, value) %>%
-      rename(ID = class, 
-             TotalHa = value) %>%
-      left_join(nlcd_codes, by = 'ID') %>%
+      rename(TotalHa = value) %>%
+      left_join(nlcd_codes,  
+                by = c('class' = 'ID') ) %>%
       arrange(desc(TotalHa)) %>%
-    select(ID, Class, TotalHa)
+    select(Class, TotalHa) %>%
+  mutate(TotalHa = round(TotalHa, 0))
   class_stats %>% knitr::kable()
 ```
 
 There are also functions that calculate summary statistics for the patches in each class: 
 
-```{r}
-# Mean patch area (ha) by class
-  lsm_c_area_mn(lc_sr)
-```
-
-```{r}
-# Standard deviation of patch area by class
-  lsm_c_area_sd(lc_sr)
-```
-
-Add these to the table:
-
 ```{r AumCTab, tab.cap="Class-level summary statistics."}
-# Mean patch sizes, by land cover classification
-  class_stats <-
-    lsm_c_area_mn(lc_sr) %>%
-      select(class, value) %>%
-      rename(ID = class, 
-             HaMean = value) %>%
-      full_join(class_stats, ., by = 'ID') 
-# Variability (SD) in patch sizes, by land cover classification
-  class_stats <-
-    lsm_c_area_sd(lc_sr) %>%
-      select(class, value) %>%
-      rename(ID = class, 
-             HaSD = value) %>%
-      full_join(class_stats, ., by = 'ID') 
-class_stats %>%
+class_sums <-
+  bind_rows(
+    lsm_c_area_mn(lc_sr), # mean patch size (area) by class
+    lsm_c_area_sd(lc_sr)  # sd of patch size by class
+         ) %>%
+     pivot_wider(names_from = metric, 
+                values_from = value) %>%
+    left_join(nlcd_codes, 
+              by = c('class' = 'ID') ) %>%
+    select(Class, area_mn, area_sd) %>%
   # handy line of script rounds all long decimals; keep in your back pocket
-    mutate(across(where(is.numeric), ~ round(.x, 1))) %>% 
-    knitr::kable() 
+  mutate(across(where(is.numeric), ~ round(.x, 1))) %>% 
+  arrange(desc(area_mn)) 
+class_sums %>%
+  knitr::kable() 
 ```
 
-### Aggregation Index
+Before we move on, let's add these summary statistics to the class-level table:
+
+```{r}
+class_stats <-
+  full_join(class_stats,
+            class_sums, 
+            by = 'Class')
+```
+
+### Shape metrics
+
+Dozens of shape metrics have been defined and `landscapemetrics` will calculate many of them. 
+This example focuses on two that are supported with peer-reviewed literature, in case you wish to read more about them. 
+
+**Aggregation Index** 
 
 While `landscapemetrics` provides functions to calculate several measures of *aggregation*---basically, how clumpy are landscape properties?---we focus here on the Aggregation Index, specifically: 
 
@@ -199,45 +205,65 @@ While `landscapemetrics` provides functions to calculate several measures of *ag
 >
 > `r tufte::quote_footer('--- @he2000')`
 
-Note that `lsm_c_ai` scales from 0 to 100:
+Note that `lsm_c_ai` scales from 0 to 100 instead of 0-1:
 
 ```{r}
 lsm_c_ai(lc_sr)
 ```
 
-Wrangle a bit to get a better look: 
+**Contiguity Index**
+
+A second shape metric to calculate is the Contiguity Index: 
+
+> values increase, therefore, as patch contiguity, or connectedness, increases.
+>
+> `r tufte::quote_footer('--- @lagro1991')`
+
+This index is calculated at the patch level, so the `_mn` portion of this function indicates that it is returning the mean CI for each class:
 
 ```{r}
- # Aggregation index
-  ai_c <- 
-  lsm_c_ai(lc_sr) %>%
-    select(class, value) %>%
-    rename(ID = class, 
-           Agg = value) %>%
-    left_join(nlcd_codes, by = 'ID') %>%
-    arrange(desc(Agg))
-ai_c
+lsm_c_contig_mn(lc_sr)
+```
+
+Wrangle the output a bit to get a better look. 
+Remember `landscapemetrics` output is designed to combine output with `bind_rows`:
+
+```{r}
+class_indices <-
+  bind_rows(
+    lsm_c_ai(lc_sr),        # aggregation index
+    lsm_c_contig_mn(lc_sr)  # mean of contiguity index
+         ) %>%
+     pivot_wider(names_from = metric, 
+                values_from = value) %>%
+    left_join(nlcd_codes, 
+              by = c('class' = 'ID') ) %>%
+    select(Class, ai, contig_mn) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 1))) %>% 
+  arrange(desc(ai)) 
+class_indices %>%
+  knitr::kable() 
 ```
 
 These data indicate that of our vegetation types, Mixed Forest are the most aggregated---pixels classified as Mixed Forest tend to share a lot of edges with each other (AI = 76.1). 
 One could interpret this as Mixed Forest being the "clumpiest" type of vegetation in the landscape around Unity Environmental University. 
 (While Barren Land has a higher AI, recall from Table \@ref(tab:AumCTab) it is relatively rare in the landscape)
 At the other end of the scale, most of the developed pixels are less aggregated (AI = 33-36), meaning they tend to share more edges with different classifications. 
+Meanwhile, patches of Evergreen Forest, on average, tend to be more contiguous than the average patch of Mixed Forest.
 
-Finally, add the Aggregation Index to the table of class-level statistics, and clean it up:
+Finally, add the indices to the table of class-level statistics, and clean it up:
 
 ```{r tab.cap="Class-level landscape metrics for area around Unity Environmental University."}
 class_stats <-
   full_join(class_stats, 
-            ai_c, 
-            by = c('ID', 'Class') ) 
+            class_indices, 
+            by = c('Class') ) 
   
 class_stats %>%
-  mutate(across(where(is.numeric), ~ round(.x, 1))) %>%
-  unite(`Mean patch size (ha, ± sd)`, c(HaMean, HaSD), sep = ' ± ') %>%
+  unite(`Mean patch size (ha, ± sd)`, c(area_mn, area_sd), sep = ' ± ') %>%
   rename(`Total area in patches (ha)` = TotalHa, 
-         `Aggregation Index` = Agg) %>%
-  select(-ID) %>%
+         `Aggregation Index` = ai, 
+         `Contiguity Index` = contig_mn) %>%
   knitr::kable() 
 ```
 
@@ -315,7 +341,7 @@ Indeed, both forest types have many small patches.
 Neither have many patches larger than about 50 ha, and all Evergreen Forest patches are less than 100 ha while Mixed Forest has a few patches larger than 100 ha. 
 
 `landscapemetrics` provides functions to visualize several of the calculated results. 
-For example, when a specific class is given to the `get patches` function via the `class` argument, the result is a spatRaster that can be built to show the identified patches by land cover class:
+For example, when a specific class is given to the `get_patches` function via the `class` argument, the result is a spatRaster that can be built to show the identified patches by land cover class:
 
 ```{r ViewPatches, fig.cap="Patches of two forest types identified by the `lsm_p_area` function." }
 p_sr <- get_patches(lc_sr, class = 43)[[1]][[1]]
@@ -323,6 +349,11 @@ names(p_sr) <- 'Mixed Forest'
 p_sr$`Evergreen Forest` <- get_patches(lc_sr, class = 42)[[1]][[1]]
 # NOTE: `Mixed Forest` and `Evergreen Forest` are unique to the example. 
 # It is very likely you will want to investigate different land cover classes
+
+# NOTE: Values in coord_sf are unique to the example! 
+# You cannot copy-paste this chunk without editing to complete your assignment.
+# Your landscape will require different coordinates to set a map extent. 
+# Run st_bbox(aoi_sf) to find them, using st_transform(3857) if necessary
 
 ggplot() + theme_void(18) + 
   geom_spatraster(data = p_sr,
@@ -335,19 +366,21 @@ ggplot() + theme_void(18) +
        ylim = c(5445845, 5455861)) +
   facet_wrap(~lyr) + 
   scale_fill_continuous( na.value = 'transparent')
-# NOTE: Values in coord_sf are unique to the example! 
-# You cannot copy-paste this chunk without editing to complete your assignment.
-# Your landscape will require different coordinates to set a map extent. 
-# Run st_bbox(aoi_sf) to find them, using st_transform(3857) if necessary
+
 ```
 
 ### Evaluating patch configuration 
 
 The large number of small patches raises the question about the potential quality of these patches---how to identify patches that are actually meaningful chunks of contiguous land cover?
 
+Recall from last week's reading: 
+
+> The size of a refuge patch influences its detectability and availability to different organisms and the number of individuals it can support, whilst patch shape determines the availability of core habitat uncompromised by edge effects. 
+>`r tufte::quote_footer('--- @robinson2013, p. 1325')`
+
 The function `lsm_p_core` calculates *core areas*---the area of a patch that isn't on "the edge".
 What's more, one can define how wide "the edge" is, in terms of number of pixels. 
-Setting the edge count higher means area within the patch will only count as *core* if it is sufficently far away from the edge. 
+Setting the edge count higher means area within the patch will only count as *core* if it is sufficiently far from the edge. 
 This parameter can be very important when studying organisms that are more or less sensitive to edge effects in their habitat.
 
 Let's quickly compare the effect of increasing the edge margin from 30 m (1 pixel) to 90 m (3 pixels):
@@ -369,32 +402,62 @@ Let's quickly compare the effect of increasing the edge margin from 30 m (1 pixe
 When the edge margin is set to 30 m, only 125 of those 271 Mixed Forest patches contain any core area. 
 Increasing the edge margin to 90 m---effectively saying that a core area needs to be at least 3x farther away from the patch edge---reduces the number of Mixed Forest patches with core area to just 36. 
 
-Before moving on, create a table summarizing core area properties for these two forest types in this landscape. 
-We'll set the edge depth to 2 pixels, or 60 m:
+Recall that by swapping out the `c` for a `p` one can calculate patch-level  metrics. 
+Here, we calculate the Contiguity Index that was summarized to the class level above, and we add the Shape metric, which calculates patch complexity as a perimeter-area ratio (@patton1975). 
+Since we are building a table, let's run the core area calculation, as well, this time with an edge depth set to 2 pixels, or 60 m:
 
-```{r tab.cap="Summary statistics for core area (at least 60 m from patch edge) by forest type."}
+```{r tab.cap="First ten rows of patch-level metrics identified by unique patch ID and land cover class."}
+patch_indices <-
+  bind_rows(
+    lsm_p_contig(lc_sr),               # contiguity index
+    lsm_p_shape(lc_sr),                # Shape, a perimter-area ratio
+    lsm_p_core(lc_sr, edge_depth = 2)  # core area per patch
+         ) %>%
+     pivot_wider(names_from = metric, 
+                values_from = value) %>%
+    left_join(nlcd_codes, 
+              by = c('class' = 'ID') ) %>%
+    select(Class, id, core, contig, shape) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 1))) %>% 
+  arrange(desc(core)) %>%
+  rename("PatchID" = 'id', "CI" = 'contig', 
+         'Shape' = 'shape', 'CoreHa' = 'core')
+patch_indices %>%
+  slice(1:10) %>%
+  knitr::kable() 
+```
+
+Note the PatchID column, which gives each patch a unique identifier.
+You'll use this below.
+
+Before moving on, let's summarize patches with core area for the two dominant forest types, Mixed Forest and Evergreen Forest:
+
+```{r ForCore, tab.cap="Summary statistics for core area (at least 60 m from patch edge) by forest type."}
+# NOTE: `Mixed Forest` and `Evergreen Forest` are unique to the example. 
+# It is very likely you will want to investigate different land cover classes
 mef_p_core <-
-  lsm_p_core(lc_sr, edge_depth = 2) %>%
-    rename(ID = class,    
-           patchID = id, 
-           CoreHa = value) %>%
-    left_join(nlcd_codes, by = 'ID' ) %>%
+  patch_indices %>%
     filter(Class %in% c("Mixed Forest", "Evergreen Forest"), 
-           CoreHa > 0 ) %>%
-    select(ID, Class, patchID, CoreHa)
+           CoreHa > 0 ) 
 mef_p_core %>%
  group_by(Class) %>%
   summarize(`N w/ core` = n(), 
             `Largest (ha)` = max(CoreHa) %>% round(0), 
-            `Smallest (ha)` = min(CoreHa)%>% round(2),
+            `Smallest (ha)` = min(CoreHa)%>% round(2), 
+            `Median area (ha)` = median(CoreHa) %>% round(1),
             `Mean area (±SE)` = paste0(round(mean(CoreHa),1), ' ± ', 
-                                       round(sd(CoreHa/sqrt(n()), 2))) ) %>%
+                                       round(sd(CoreHa/sqrt(n()), 2))), 
+           `Mean CI (±SE)` = paste0(round(mean(CI),2), ' ± ', 
+                                    round(sd(CI/sqrt(n()), 3))), 
+           `Mean Shape (±SE)` = paste0(round(mean(Shape),2), ' ± ', 
+                                       round(sd(Shape/sqrt(n()), 3)))) %>%
   knitr::kable()
-# NOTE: `Mixed Forest` and `Evergreen Forest` are unique to the example. 
-# It is very likely you will want to investigate different land cover classes
 ```
 
 The smallest core areas are still a single pixel (0.09 ha), but as configured here, they are in the center of patches that include the core pixel + two pixels in each direction.
+Note also the median area is nearly the same between the two, even though the mean is nearly 2x larger for the Mixed Forest. 
+The median reflects the disproportionate number of small patches in the landscape, and unlike the mean, is not skewed by the fact the largest Mixed Forest patches are much larger than the Evergreen Forest.
+While the two forest types are similar in contiguity, Mixed Forest patches are generally more complex---the minimum value of Shape = 1 and it increases with complexity.
 
 These patch configurations can be visualized as well. 
 The `get_boundaries` function returns not just the boundaries of patches, but distinguishes edges from core areas using the same `edge_depth` argument as above, using values of 1 and 0, respectively. 
@@ -411,6 +474,7 @@ ggplot() + theme_void(18) +
                   aes(fill = after_stat(value)) ) +
   geom_sf(data = aoi_sf, fill = NA, size = 2) + 
   coord_sf(crs = 3857, 
+           # NOTE: Values in coord_sf are unique to the example! See above.
            xlim = c(-7826022, -7816011), 
            ylim = c(5445845, 5455861)) +
   facet_wrap(~lyr) + 
@@ -421,40 +485,97 @@ ggplot() + theme_void(18) +
   theme(legend.position = "bottom", 
         legend.direction = "horizontal",
         legend.title = element_blank())
-# NOTE: Values in coord_sf are unique to the example! See above.
 ```
 
-Getting to see core areas on the map naturally makes one wonder whether they fall into any of the conservation area features analysed previously. 
-It is easy to overlay the PADUS vector data
+Now we can see some of the patterns summarized in Table \@ref(tab:ForCore)---lots of small patches, several large ones. 
+
+Obviously there are many different directions one can go with these data. 
+For the purpose of demonstration, let's determine the largest patches of the two dominant forest types and focus the last bit of our analysis on them. 
+
+```{r PatchStats, tab.cap="Core area, Contiguity Index (CI), and the Shape complexity metric for the largest patch in each of two dominant forest types."}
+# ID largest core patches by two forest types
+  mef_p_core %>%
+    group_by(Class) %>%
+    arrange(desc(CoreHa)) %>%
+    slice(1) %>%
+  knitr::kable()
+```
+
+We can filter the patch raster by `patchID` to plot only the patches with the largest core area for the two forest types:
 
 ```{r}
-ggplot() + theme_void(18) + 
-  geom_spatraster(data = b_sr,
-                  aes(fill = after_stat(value)) ) +
-  geom_sf(data = aoi_sf, fill = NA, size = 2) + 
-  geom_sf(data = padus_sf %>% sf_dissolve(), 
-          fill = NA, size = 0.6, color = 'purple') + 
-    coord_sf(crs = 3857, 
-           xlim = c(-7826022, -7816011), 
-           ylim = c(5445845, 5455861)) +
-  facet_wrap(~lyr) + 
-  scale_fill_continuous(n.breaks = 2, 
-                        breaks = c(0,1),
-                        labels = c("Core", "Edge"), 
-                        na.value = 'transparent') +
-  theme(legend.position = "bottom", 
-        legend.direction = "horizontal",
-        legend.title = element_blank())
-# NOTE: Values in coord_sf are unique to the example! See above.
+# Filter out of patch raster above by patch ID
+  p_sr %in% c(1739, 2037) %>%
+  plot(legend = F)
 ```
 
+Raster data can be tricky to manipulate. 
+Now that the data aren't terribly large, it is safe to convert to vector data, which are often a lot easier to plot and wrangle. 
 
-Several landscape metrics allow one to evaluate patch configuration. 
-Three properties of patches we'll focus on here include
+Combine the `merge` and `get_patches` functions to extract the patch data for the two forest types, filter on the patches identified above, and wrangle into an *sf* object : 
+
+```{r fig.cap="The patches with the largest core area in each of two dominant forest types in the landscape around Unity Environmental University."}
+# wrangle raster data into sf object
+  BigP_sf <-
+      merge(
+        get_patches(lc_sr, class = 42)[[1]][[1]], 
+        get_patches(lc_sr, class = 43)[[1]][[1]] 
+          ) %>%
+        rename("Patch" = 'lyr.1') %>%
+        filter(Patch %in% c(1739, 2037) ) %>%
+        as.polygons(dissolve = TRUE) %>% # terra function for spatVector
+        mutate(Patch = as.character(Patch), 
+               Forest = recode(Patch, 
+                              '2037' = 'Mixed Forest', 
+                              '1739' = 'Evergreen Forest')) %>% 
+        st_as_sf() %>% # convert spatVector to sf
+        st_transform(3857)
+# Plot sf object
+  ggplot() + theme_void(14) +
+    geom_sf(data = BigP_sf, 
+            aes(fill =  Forest)) 
+```
+
+This gives us a great look at the patches with the largest amount of core area for the two forest types. 
+Consistent with Table \@ref(tab:PatchStats), the patch of Evergreen Forest is smaller---one-third less core area---than the largest Mixed Forest patch. 
+The Evergreen Forest patch is more contiguous, and the Mixed Forest patch is much more complex in terms of perimter-area ratio.
 
 
-* Perimeter:Area Ratio, 
+Getting to see core areas on the map naturally makes one wonder whether they fall into any of the conservation area features analysed previously. 
+It is easy to overlay the PADUS vector data for the AOI:
 
-For the Contiguity Index, 
+```{r fig.cap="All PAD-US tracts and the largest patches of two dominant forest types in the AOI."}
+ggplot() + theme_void(14) +
+  geom_sf(data = BigP_sf, 
+          aes(fill =  Forest)) +
+    geom_sf(data = padus_sf, 
+            fill = NA, size = 0.6, color = 'purple')
+```
 
-> values increase, therefore, as patch contiguity, or connectedness, increases.
+It is interesting to note that the largest patch of Mixed Forest in the landscape falls into multiple protected areas and a considerable amount of land outside of formal protection. 
+One can use GIS functions to zoom in and learn more by combining with the PAD-US data: 
+
+```{r warning = FALSE, fig.cap="Tracts identified in the PAD-US dataset that overlay the largest patch of Mixed Forest in the landscape around Unity Environmental University."}
+# Combine vector datasets
+  mf_sf <-
+    BigP_sf %>%
+      st_intersection(padus_sf) %>%
+      filter(Forest == 'Mixed Forest', 
+             OwnerType != 'UNK') 
+# View zoomed-in map
+  ggplot() + theme_void(14) +
+    geom_sf(data = BigP_sf %>% filter(Forest == 'Mixed Forest'), 
+            fill = 'grey50', color = 'black')  +
+    geom_sf(data = mf_sf, fill = NA, color = 'darkgreen', lwd = 2) 
+```
+
+```{r tab.cap="Protected areas in the Mixed Forest patch with the largest amount of core area."}
+mf_sf %>%
+  tibble() %>%
+  select(Owner, Name, Ha) %>%
+  knitr::kable()
+```
+
+From the PAD-US data, we see that the Royal River Trust owns a considerable amount of this mixed-forest patch, but the town of Pownal owns some of it, too.
+These are the Interested and Affected Parties---along with the owners of the unprotected lands between the conservation tracts---that a Landscape Action Plan might target for Mixed Forest conservation in this landscape.
+

@@ -229,7 +229,7 @@ div.csl-indent {
 <li class="chapter" data-level="6.3" data-path="landscape-metrics.html"><a href="landscape-metrics.html#class-level-metrics"><i class="fa fa-check"></i><b>6.3</b> Class-level metrics</a>
 <ul>
 <li class="chapter" data-level="6.3.1" data-path="landscape-metrics.html"><a href="landscape-metrics.html#summary-statistics"><i class="fa fa-check"></i><b>6.3.1</b> Summary statistics</a></li>
-<li class="chapter" data-level="6.3.2" data-path="landscape-metrics.html"><a href="landscape-metrics.html#aggregation-index"><i class="fa fa-check"></i><b>6.3.2</b> Aggregation Index</a></li>
+<li class="chapter" data-level="6.3.2" data-path="landscape-metrics.html"><a href="landscape-metrics.html#shape-metrics"><i class="fa fa-check"></i><b>6.3.2</b> Shape metrics</a></li>
 </ul></li>
 <li class="chapter" data-level="6.4" data-path="landscape-metrics.html"><a href="landscape-metrics.html#patch-level-metrics"><i class="fa fa-check"></i><b>6.4</b> Patch-level metrics</a>
 <ul>
@@ -239,6 +239,7 @@ div.csl-indent {
 </ul></li>
 <li class="chapter" data-level="7" data-path="submit-landscape-action-plan.html"><a href="submit-landscape-action-plan.html"><i class="fa fa-check"></i><b>7</b> Submit Landscape Action Plan</a></li>
 <li class="chapter" data-level="8" data-path="landscape-action-plan-presentation.html"><a href="landscape-action-plan-presentation.html"><i class="fa fa-check"></i><b>8</b> Landscape Action Plan presentation</a></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
 <li class="divider"></li>
 <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
 
@@ -273,63 +274,33 @@ Lots more information about PAD-US, including links to the definitions of variou
 <span id="cb28-2"><a href="VecDat.html#cb28-2" tabindex="-1"></a>  pacman<span class="sc">::</span><span class="fu">p_load</span>(tidyverse, sf)</span>
 <span id="cb28-3"><a href="VecDat.html#cb28-3" tabindex="-1"></a><span class="co"># Re-load AOI </span></span>
 <span id="cb28-4"><a href="VecDat.html#cb28-4" tabindex="-1"></a>  aoi_sf <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">&#39;./CourseProject.gpkg&#39;</span>, <span class="st">&#39;AOI&#39;</span>)</span></code></pre></div>
-<pre><code>## Reading layer `ua5k&#39; from data source 
-##   `C:\Users\devan\GitHubLocal\SNRM610CourseProject\data\CourseProject.gpkg&#39; 
-##   using driver `GPKG&#39;
-## Simple feature collection with 0 features and 12 fields
-## Bounding box:  xmin: NA ymin: NA xmax: NA ymax: NA
-## Geodetic CRS:  NAD83</code></pre>
-<pre><code>## Reading layer `ua10k&#39; from data source 
-##   `C:\Users\devan\GitHubLocal\SNRM610CourseProject\data\CourseProject.gpkg&#39; 
-##   using driver `GPKG&#39;
-## Simple feature collection with 2 features and 12 fields
-## Geometry type: MULTIPOLYGON
-## Dimension:     XY
-## Bounding box:  xmin: -70.54022 ymin: 43.41557 xmax: -70.04373 ymax: 44.15171
-## Geodetic CRS:  NAD83</code></pre>
-<pre><code>## Reading layer `places&#39; from data source 
-##   `C:\Users\devan\GitHubLocal\SNRM610CourseProject\data\CourseProject.gpkg&#39; 
-##   using driver `GPKG&#39;
-## Simple feature collection with 1 feature and 16 fields
-## Geometry type: POLYGON
-## Dimension:     XY
-## Bounding box:  xmin: -70.32882 ymin: 43.86607 xmax: -70.3003 ymax: 43.90848
-## Geodetic CRS:  NAD83</code></pre>
-<pre><code>## Reading layer `schools&#39; from data source 
-##   `C:\Users\devan\GitHubLocal\SNRM610CourseProject\data\CourseProject.gpkg&#39; 
-##   using driver `GPKG&#39;
-## Simple feature collection with 3 features and 14 fields
-## Geometry type: MULTIPOLYGON
-## Dimension:     XY
-## Bounding box:  xmin: -70.30236 ymin: 43.87323 xmax: -70.21242 ymax: 43.93805
-## Geodetic CRS:  NAD83</code></pre>
-<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="VecDat.html#cb33-1" tabindex="-1"></a><span class="co"># FedData::get_padus returns PADUS data as a list to accommodate request for &gt;1 layer</span></span>
-<span id="cb33-2"><a href="VecDat.html#cb33-2" tabindex="-1"></a>  padus_list <span class="ot">&lt;-</span> FedData<span class="sc">::</span><span class="fu">get_padus</span>(</span>
-<span id="cb33-3"><a href="VecDat.html#cb33-3" tabindex="-1"></a>                  <span class="at">template =</span> aoi_sf,</span>
-<span id="cb33-4"><a href="VecDat.html#cb33-4" tabindex="-1"></a>                  <span class="at">label =</span> <span class="st">&quot;Unity&quot;</span>,         <span class="co"># unique to example. A value is required.</span></span>
-<span id="cb33-5"><a href="VecDat.html#cb33-5" tabindex="-1"></a>                  <span class="at">layer =</span> <span class="st">&quot;Manager_Name&quot;</span>)  <span class="co"># most relevant layer, also the default</span></span>
-<span id="cb33-6"><a href="VecDat.html#cb33-6" tabindex="-1"></a><span class="co"># Convert list format to sf object</span></span>
-<span id="cb33-7"><a href="VecDat.html#cb33-7" tabindex="-1"></a>  padus_mn <span class="ot">&lt;-</span> padus_list<span class="sc">$</span>Manager_Name </span>
-<span id="cb33-8"><a href="VecDat.html#cb33-8" tabindex="-1"></a><span class="co"># Wrangle PADUS data    </span></span>
-<span id="cb33-9"><a href="VecDat.html#cb33-9" tabindex="-1"></a>  padus_sf <span class="ot">&lt;-</span> </span>
-<span id="cb33-10"><a href="VecDat.html#cb33-10" tabindex="-1"></a>    padus_mn <span class="sc">%&gt;%</span></span>
-<span id="cb33-11"><a href="VecDat.html#cb33-11" tabindex="-1"></a>      <span class="fu">st_transform</span>(<span class="dv">3857</span>) <span class="sc">%&gt;%</span> <span class="co"># Meters-based CRS for math operations</span></span>
-<span id="cb33-12"><a href="VecDat.html#cb33-12" tabindex="-1"></a>      <span class="fu">mutate</span>( <span class="co"># these are the steps to calculate area by feature:</span></span>
-<span id="cb33-13"><a href="VecDat.html#cb33-13" tabindex="-1"></a>              <span class="at">SqM =</span> <span class="fu">st_area</span>(.),        <span class="co"># st_area returns square meters</span></span>
-<span id="cb33-14"><a href="VecDat.html#cb33-14" tabindex="-1"></a>              <span class="at">SqM =</span> <span class="fu">as.numeric</span>(SqM),   <span class="co"># convert area class to numeric</span></span>
-<span id="cb33-15"><a href="VecDat.html#cb33-15" tabindex="-1"></a>              <span class="at">Ha =</span> SqM <span class="sc">*</span> <span class="fl">0.0001</span>,       <span class="co"># convert sq m to hectares</span></span>
-<span id="cb33-16"><a href="VecDat.html#cb33-16" tabindex="-1"></a>              <span class="at">Ha =</span> <span class="fu">round</span>(Ha, <span class="dv">1</span>) <span class="co"># rounding looks better in tables</span></span>
-<span id="cb33-17"><a href="VecDat.html#cb33-17" tabindex="-1"></a>             ) <span class="sc">%&gt;%</span></span>
-<span id="cb33-18"><a href="VecDat.html#cb33-18" tabindex="-1"></a>      <span class="fu">select</span>(Own_Type, Loc_Own, Unit_Nm, Ha) <span class="sc">%&gt;%</span> <span class="co"># 4 relevant columns</span></span>
-<span id="cb33-19"><a href="VecDat.html#cb33-19" tabindex="-1"></a>      <span class="fu">rename</span>(<span class="at">OwnerType =</span> Own_Type, <span class="co"># Class of owner (NGO, GOV, etc.)</span></span>
-<span id="cb33-20"><a href="VecDat.html#cb33-20" tabindex="-1"></a>             <span class="at">Owner =</span> Loc_Own,      <span class="co"># Owner identity</span></span>
-<span id="cb33-21"><a href="VecDat.html#cb33-21" tabindex="-1"></a>             <span class="at">Name =</span> Unit_Nm)       <span class="co"># Name of the tract</span></span></code></pre></div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="VecDat.html#cb29-1" tabindex="-1"></a><span class="co"># FedData::get_padus returns PADUS data as a list to accommodate request for &gt;1 layer</span></span>
+<span id="cb29-2"><a href="VecDat.html#cb29-2" tabindex="-1"></a>  padus_list <span class="ot">&lt;-</span> FedData<span class="sc">::</span><span class="fu">get_padus</span>(</span>
+<span id="cb29-3"><a href="VecDat.html#cb29-3" tabindex="-1"></a>                  <span class="at">template =</span> aoi_sf,</span>
+<span id="cb29-4"><a href="VecDat.html#cb29-4" tabindex="-1"></a>                  <span class="at">label =</span> <span class="st">&quot;Unity&quot;</span>,         <span class="co"># unique to example. A value is required.</span></span>
+<span id="cb29-5"><a href="VecDat.html#cb29-5" tabindex="-1"></a>                  <span class="at">layer =</span> <span class="st">&quot;Manager_Name&quot;</span>)  <span class="co"># most relevant layer, also the default</span></span>
+<span id="cb29-6"><a href="VecDat.html#cb29-6" tabindex="-1"></a><span class="co"># Convert list format to sf object</span></span>
+<span id="cb29-7"><a href="VecDat.html#cb29-7" tabindex="-1"></a>  padus_mn <span class="ot">&lt;-</span> padus_list<span class="sc">$</span>Manager_Name </span>
+<span id="cb29-8"><a href="VecDat.html#cb29-8" tabindex="-1"></a><span class="co"># Wrangle PADUS data    </span></span>
+<span id="cb29-9"><a href="VecDat.html#cb29-9" tabindex="-1"></a>  padus_sf <span class="ot">&lt;-</span> </span>
+<span id="cb29-10"><a href="VecDat.html#cb29-10" tabindex="-1"></a>    padus_mn <span class="sc">%&gt;%</span></span>
+<span id="cb29-11"><a href="VecDat.html#cb29-11" tabindex="-1"></a>      <span class="fu">st_transform</span>(<span class="dv">3857</span>) <span class="sc">%&gt;%</span> <span class="co"># Meters-based CRS for math operations</span></span>
+<span id="cb29-12"><a href="VecDat.html#cb29-12" tabindex="-1"></a>      <span class="fu">mutate</span>( <span class="co"># these are the steps to calculate area by feature:</span></span>
+<span id="cb29-13"><a href="VecDat.html#cb29-13" tabindex="-1"></a>              <span class="at">SqM =</span> <span class="fu">st_area</span>(.),        <span class="co"># st_area returns square meters</span></span>
+<span id="cb29-14"><a href="VecDat.html#cb29-14" tabindex="-1"></a>              <span class="at">SqM =</span> <span class="fu">as.numeric</span>(SqM),   <span class="co"># convert area class to numeric</span></span>
+<span id="cb29-15"><a href="VecDat.html#cb29-15" tabindex="-1"></a>              <span class="at">Ha =</span> SqM <span class="sc">*</span> <span class="fl">0.0001</span>,       <span class="co"># convert sq m to hectares</span></span>
+<span id="cb29-16"><a href="VecDat.html#cb29-16" tabindex="-1"></a>              <span class="at">Ha =</span> <span class="fu">round</span>(Ha, <span class="dv">1</span>) <span class="co"># rounding looks better in tables</span></span>
+<span id="cb29-17"><a href="VecDat.html#cb29-17" tabindex="-1"></a>             ) <span class="sc">%&gt;%</span></span>
+<span id="cb29-18"><a href="VecDat.html#cb29-18" tabindex="-1"></a>      <span class="fu">select</span>(Own_Type, Loc_Own, Unit_Nm, Ha) <span class="sc">%&gt;%</span> <span class="co"># 4 relevant columns</span></span>
+<span id="cb29-19"><a href="VecDat.html#cb29-19" tabindex="-1"></a>      <span class="fu">rename</span>(<span class="at">OwnerType =</span> Own_Type, <span class="co"># Class of owner (NGO, GOV, etc.)</span></span>
+<span id="cb29-20"><a href="VecDat.html#cb29-20" tabindex="-1"></a>             <span class="at">Owner =</span> Loc_Own,      <span class="co"># Owner identity</span></span>
+<span id="cb29-21"><a href="VecDat.html#cb29-21" tabindex="-1"></a>             <span class="at">Name =</span> Unit_Nm)       <span class="co"># Name of the tract</span></span></code></pre></div>
 <p>Sneak a peak at what the PAD-US data look like:</p>
-<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="VecDat.html#cb34-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
-<span id="cb34-2"><a href="VecDat.html#cb34-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb34-3"><a href="VecDat.html#cb34-3" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>geom) <span class="sc">%&gt;%</span></span>
-<span id="cb34-4"><a href="VecDat.html#cb34-4" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb34-5"><a href="VecDat.html#cb34-5" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="VecDat.html#cb30-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb30-2"><a href="VecDat.html#cb30-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb30-3"><a href="VecDat.html#cb30-3" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>geom) <span class="sc">%&gt;%</span></span>
+<span id="cb30-4"><a href="VecDat.html#cb30-4" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-5"><a href="VecDat.html#cb30-5" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
 <table>
 <caption><span id="tab:unnamed-chunk-2">Table 2.1: </span>First 10 rows of the PADUS data for landscape around Unity.</caption>
 <colgroup>
@@ -410,18 +381,18 @@ Lots more information about PAD-US, including links to the definitions of variou
 </tbody>
 </table>
 <p>To save the PAD-US data for your landscape, write it as a layer to <code>CourseProject.gpkg</code>:</p>
-<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="VecDat.html#cb35-1" tabindex="-1"></a>  <span class="fu">st_write</span>(padus_sf, <span class="st">&#39;./CourseProject.gpkg&#39;</span>, <span class="st">&#39;padus&#39;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="VecDat.html#cb31-1" tabindex="-1"></a>  <span class="fu">st_write</span>(padus_sf, <span class="st">&#39;./CourseProject.gpkg&#39;</span>, <span class="st">&#39;padus&#39;</span>)</span></code></pre></div>
 <p>Basic look at the tracts from PAD-US that fall into the AOI:</p>
-<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="VecDat.html#cb36-1" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb36-2"><a href="VecDat.html#cb36-2" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf) <span class="sc">+</span></span>
-<span id="cb36-3"><a href="VecDat.html#cb36-3" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> padus_sf, </span>
-<span id="cb36-4"><a href="VecDat.html#cb36-4" tabindex="-1"></a>          <span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) </span></code></pre></div>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="VecDat.html#cb32-1" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb32-2"><a href="VecDat.html#cb32-2" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf) <span class="sc">+</span></span>
+<span id="cb32-3"><a href="VecDat.html#cb32-3" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> padus_sf, </span>
+<span id="cb32-4"><a href="VecDat.html#cb32-4" tabindex="-1"></a>          <span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) </span></code></pre></div>
 <p><img src="02-VectorData_files/figure-html/unnamed-chunk-4-1.png" alt="" width="672" /></p>
 <p>You can also plot the tracts over the map you made in Week 1.
 Seeing linear features like roads and waterways helps explain why a number of different tracts have the same name:</p>
-<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="VecDat.html#cb37-1" tabindex="-1"></a><span class="fu">plot</span>(osm)</span>
-<span id="cb37-2"><a href="VecDat.html#cb37-2" tabindex="-1"></a><span class="fu">plot</span>(padus_sf, <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">&#39;lightgreen&#39;</span>)</span>
-<span id="cb37-3"><a href="VecDat.html#cb37-3" tabindex="-1"></a><span class="fu">plot</span>(aoi_sf, <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="VecDat.html#cb33-1" tabindex="-1"></a><span class="fu">plot</span>(osm)</span>
+<span id="cb33-2"><a href="VecDat.html#cb33-2" tabindex="-1"></a><span class="fu">plot</span>(padus_sf, <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">&#39;lightgreen&#39;</span>)</span>
+<span id="cb33-3"><a href="VecDat.html#cb33-3" tabindex="-1"></a><span class="fu">plot</span>(aoi_sf, <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:UnityPADUS"></span>
 <img src="figures/UnityPADUS.png" alt="PAD-US tracts in the landscape around Unity Environmental University. " width="75%" />
 <p class="caption">
@@ -434,10 +405,10 @@ Figure 2.1: PAD-US tracts in the landscape around Unity Environmental University
 <div id="view-and-clean-data" class="section level3 hasAnchor" number="2.2.1">
 <h3><span class="header-section-number">2.2.1</span> View and clean data<a href="VecDat.html#view-and-clean-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Take a look at who owns land in your landscape:</p>
-<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="VecDat.html#cb38-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
-<span id="cb38-2"><a href="VecDat.html#cb38-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span>  <span class="co"># convert from geospatial object to data object</span></span>
-<span id="cb38-3"><a href="VecDat.html#cb38-3" tabindex="-1"></a>  <span class="fu">select</span>(OwnerType, Owner) <span class="sc">%&gt;%</span> <span class="co"># focus on these columns</span></span>
-<span id="cb38-4"><a href="VecDat.html#cb38-4" tabindex="-1"></a>  <span class="fu">lapply</span>(unique) <span class="co"># lapply: applies function across all columns</span></span></code></pre></div>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="VecDat.html#cb34-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb34-2"><a href="VecDat.html#cb34-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span>  <span class="co"># convert from geospatial object to data object</span></span>
+<span id="cb34-3"><a href="VecDat.html#cb34-3" tabindex="-1"></a>  <span class="fu">select</span>(OwnerType, Owner) <span class="sc">%&gt;%</span> <span class="co"># focus on these columns</span></span>
+<span id="cb34-4"><a href="VecDat.html#cb34-4" tabindex="-1"></a>  <span class="fu">lapply</span>(unique) <span class="co"># lapply: applies function across all columns</span></span></code></pre></div>
 <pre><code>## $OwnerType
 ## [1] &quot;NGO&quot;  &quot;DIST&quot; &quot;STAT&quot; &quot;PVT&quot;  &quot;UNK&quot; 
 ## 
@@ -456,12 +427,12 @@ It is highly unlikely that your landscape has NGOs called the Royal River Trust 
 </blockquote>
 <p>One can also see that there are four main owners in this landscape.
 While one can probably guess from this list which owners fall under each ownership type, one can find out for sure:</p>
-<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="VecDat.html#cb40-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
-<span id="cb40-2"><a href="VecDat.html#cb40-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb40-3"><a href="VecDat.html#cb40-3" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Ha, <span class="sc">-</span>geom, <span class="sc">-</span>Name) <span class="sc">%&gt;%</span></span>
-<span id="cb40-4"><a href="VecDat.html#cb40-4" tabindex="-1"></a>  <span class="fu">group_by</span>(OwnerType) <span class="sc">%&gt;%</span></span>
-<span id="cb40-5"><a href="VecDat.html#cb40-5" tabindex="-1"></a>  <span class="fu">unique</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb40-6"><a href="VecDat.html#cb40-6" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>( ) </span></code></pre></div>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="VecDat.html#cb36-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb36-2"><a href="VecDat.html#cb36-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb36-3"><a href="VecDat.html#cb36-3" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Ha, <span class="sc">-</span>geom, <span class="sc">-</span>Name) <span class="sc">%&gt;%</span></span>
+<span id="cb36-4"><a href="VecDat.html#cb36-4" tabindex="-1"></a>  <span class="fu">group_by</span>(OwnerType) <span class="sc">%&gt;%</span></span>
+<span id="cb36-5"><a href="VecDat.html#cb36-5" tabindex="-1"></a>  <span class="fu">unique</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb36-6"><a href="VecDat.html#cb36-6" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>( ) </span></code></pre></div>
 <table>
 <caption><span id="tab:unnamed-chunk-7">Table 2.2: </span>Landowners around Unity Environmental University identified in the PAD-US dataset by ownership type.</caption>
 <thead>
@@ -505,12 +476,12 @@ While one can probably guess from this list which owners fall under each ownersh
 <p>The local government entity, Maine Minor Civil Division, sounds vague.
 It turns out <em>minor civil divisions</em> are designations from the <a href="https://www.census.gov/programs-surveys/popest/guidance-geographies/terms-and-definitions.html">US Census Bureau</a>.
 Let’s query the data and see what this refers to, specifically, in the landscape around Unity:</p>
-<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="VecDat.html#cb41-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
-<span id="cb41-2"><a href="VecDat.html#cb41-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb41-3"><a href="VecDat.html#cb41-3" tabindex="-1"></a>  <span class="fu">filter</span>(OwnerType <span class="sc">==</span> <span class="st">&#39;DIST&#39;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb41-4"><a href="VecDat.html#cb41-4" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>geom, <span class="sc">-</span>OwnerType)  <span class="sc">%&gt;%</span></span>
-<span id="cb41-5"><a href="VecDat.html#cb41-5" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(Ha)) <span class="sc">%&gt;%</span></span>
-<span id="cb41-6"><a href="VecDat.html#cb41-6" tabindex="-1"></a>   knitr<span class="sc">::</span><span class="fu">kable</span>( )</span></code></pre></div>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="VecDat.html#cb37-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb37-2"><a href="VecDat.html#cb37-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb37-3"><a href="VecDat.html#cb37-3" tabindex="-1"></a>  <span class="fu">filter</span>(OwnerType <span class="sc">==</span> <span class="st">&#39;DIST&#39;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb37-4"><a href="VecDat.html#cb37-4" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>geom, <span class="sc">-</span>OwnerType)  <span class="sc">%&gt;%</span></span>
+<span id="cb37-5"><a href="VecDat.html#cb37-5" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(Ha)) <span class="sc">%&gt;%</span></span>
+<span id="cb37-6"><a href="VecDat.html#cb37-6" tabindex="-1"></a>   knitr<span class="sc">::</span><span class="fu">kable</span>( )</span></code></pre></div>
 <table style="width:100%;">
 <caption><span id="tab:LocalTracts">Table 2.3: </span>Local government-owned tracts ranked by area.</caption>
 <colgroup>
@@ -566,34 +537,34 @@ Let’s query the data and see what this refers to, specifically, in the landsca
 <p>There are seven tracts in the landscape.
 Three of them are owned by the town of Pownal and appear similarly named, although not named identically.
 Let’s see how these tracts are related spatially:</p>
-<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="VecDat.html#cb42-1" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: Filtering by a place name is unique to the dataset</span></span>
-<span id="cb42-2"><a href="VecDat.html#cb42-2" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
-<span id="cb42-3"><a href="VecDat.html#cb42-3" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(Name, <span class="st">&#39;Pownal&#39;</span>)) <span class="sc">%&gt;%</span> <span class="co"># filter any name with Pownal</span></span>
-<span id="cb42-4"><a href="VecDat.html#cb42-4" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb42-5"><a href="VecDat.html#cb42-5" tabindex="-1"></a>   <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) <span class="sc">+</span></span>
-<span id="cb42-6"><a href="VecDat.html#cb42-6" tabindex="-1"></a>   <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf, <span class="at">fill =</span> <span class="cn">NA</span>) </span></code></pre></div>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="VecDat.html#cb38-1" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: Filtering by a place name is unique to the dataset</span></span>
+<span id="cb38-2"><a href="VecDat.html#cb38-2" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb38-3"><a href="VecDat.html#cb38-3" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(Name, <span class="st">&#39;Pownal&#39;</span>)) <span class="sc">%&gt;%</span> <span class="co"># filter any name with Pownal</span></span>
+<span id="cb38-4"><a href="VecDat.html#cb38-4" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb38-5"><a href="VecDat.html#cb38-5" tabindex="-1"></a>   <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) <span class="sc">+</span></span>
+<span id="cb38-6"><a href="VecDat.html#cb38-6" tabindex="-1"></a>   <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf, <span class="at">fill =</span> <span class="cn">NA</span>) </span></code></pre></div>
 <p><img src="02-VectorData_files/figure-html/PownalTractsMap-1.png" alt="" width="672" /></p>
 <p>The map shows two tracts on the east side of the landscape.
 But the dataset lists three tracts.
 Force a plot by the names given in the data:</p>
-<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="VecDat.html#cb43-1" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: AGAIN--Filtering by a place name is unique to the dataset</span></span>
-<span id="cb43-2"><a href="VecDat.html#cb43-2" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
-<span id="cb43-3"><a href="VecDat.html#cb43-3" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(Name, <span class="st">&#39;Pownal&#39;</span>)) <span class="sc">%&gt;%</span> <span class="co"># filter any name with Pownal</span></span>
-<span id="cb43-4"><a href="VecDat.html#cb43-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Name =</span> <span class="fu">str_remove</span>(Name, <span class="st">&#39;Pownal Municipal&#39;</span>)) <span class="sc">%&gt;%</span> <span class="co"># shorten label for clarity</span></span>
-<span id="cb43-5"><a href="VecDat.html#cb43-5" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb43-6"><a href="VecDat.html#cb43-6" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) <span class="sc">+</span></span>
-<span id="cb43-7"><a href="VecDat.html#cb43-7" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Name) <span class="co"># split map by tract names</span></span></code></pre></div>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="VecDat.html#cb39-1" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: AGAIN--Filtering by a place name is unique to the dataset</span></span>
+<span id="cb39-2"><a href="VecDat.html#cb39-2" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb39-3"><a href="VecDat.html#cb39-3" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(Name, <span class="st">&#39;Pownal&#39;</span>)) <span class="sc">%&gt;%</span> <span class="co"># filter any name with Pownal</span></span>
+<span id="cb39-4"><a href="VecDat.html#cb39-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Name =</span> <span class="fu">str_remove</span>(Name, <span class="st">&#39;Pownal Municipal&#39;</span>)) <span class="sc">%&gt;%</span> <span class="co"># shorten label for clarity</span></span>
+<span id="cb39-5"><a href="VecDat.html#cb39-5" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb39-6"><a href="VecDat.html#cb39-6" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) <span class="sc">+</span></span>
+<span id="cb39-7"><a href="VecDat.html#cb39-7" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Name) <span class="co"># split map by tract names</span></span></code></pre></div>
 <p><img src="02-VectorData_files/figure-html/unnamed-chunk-8-1.png" alt="" width="672" /></p>
 <p>The “Allen Road” designation appears to be redundant—the “Pownal Municipal Woodlot” consists of two tracts, not three.
 So as to not overestimate the area in the landscape owned by municipalities, it is best to filter the redundant tract out.
 (There are several GIS tools to combine or join features that have overlapping geometries, but reviewing them all here is beyond the scope of this exercise.)</p>
-<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="VecDat.html#cb44-1" tabindex="-1"></a><span class="co"># No longer pointing out that filtering by a place name is unique to the dataset</span></span>
-<span id="cb44-2"><a href="VecDat.html#cb44-2" tabindex="-1"></a>padus_sf <span class="ot">&lt;-</span> <span class="fu">filter</span>(padus_sf, <span class="sc">!</span><span class="fu">str_detect</span>(Name, <span class="st">&#39;Allen Road&#39;</span>))</span>
-<span id="cb44-3"><a href="VecDat.html#cb44-3" tabindex="-1"></a><span class="co"># Confirm the removal of the Allen Road feature</span></span>
-<span id="cb44-4"><a href="VecDat.html#cb44-4" tabindex="-1"></a>  padus_sf <span class="sc">%&gt;%</span></span>
-<span id="cb44-5"><a href="VecDat.html#cb44-5" tabindex="-1"></a>    <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb44-6"><a href="VecDat.html#cb44-6" tabindex="-1"></a>    <span class="fu">select</span>(Name, Ha) <span class="sc">%&gt;%</span></span>
-<span id="cb44-7"><a href="VecDat.html#cb44-7" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">str_detect</span>(Name, <span class="st">&#39;Pownal&#39;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="VecDat.html#cb40-1" tabindex="-1"></a><span class="co"># No longer pointing out that filtering by a place name is unique to the dataset</span></span>
+<span id="cb40-2"><a href="VecDat.html#cb40-2" tabindex="-1"></a>padus_sf <span class="ot">&lt;-</span> <span class="fu">filter</span>(padus_sf, <span class="sc">!</span><span class="fu">str_detect</span>(Name, <span class="st">&#39;Allen Road&#39;</span>))</span>
+<span id="cb40-3"><a href="VecDat.html#cb40-3" tabindex="-1"></a><span class="co"># Confirm the removal of the Allen Road feature</span></span>
+<span id="cb40-4"><a href="VecDat.html#cb40-4" tabindex="-1"></a>  padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb40-5"><a href="VecDat.html#cb40-5" tabindex="-1"></a>    <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb40-6"><a href="VecDat.html#cb40-6" tabindex="-1"></a>    <span class="fu">select</span>(Name, Ha) <span class="sc">%&gt;%</span></span>
+<span id="cb40-7"><a href="VecDat.html#cb40-7" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">str_detect</span>(Name, <span class="st">&#39;Pownal&#39;</span>))</span></code></pre></div>
 <pre><code>## # A tibble: 2 × 2
 ##   Name                        Ha
 ##   &lt;chr&gt;                    &lt;dbl&gt;
@@ -603,14 +574,14 @@ So as to not overestimate the area in the landscape owned by municipalities, it 
 <p>Recall from above many individual tracts are listed in the data.
 The above steps ought to be repeated for each to ensure there are no other redundant entries.</p>
 <p>Something is particularly suspicious about several tracts owned by the NGO, the Royal River Conservation Trust (Fig. <a href="VecDat.html#fig:RRCT">2.2</a>):</p>
-<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="VecDat.html#cb46-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
-<span id="cb46-2"><a href="VecDat.html#cb46-2" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>OwnerType) <span class="sc">%&gt;%</span></span>
-<span id="cb46-3"><a href="VecDat.html#cb46-3" tabindex="-1"></a>  <span class="fu">filter</span>(Name <span class="sc">==</span> <span class="st">&#39;Bradley - Pineland Corridor&#39;</span> <span class="sc">|</span></span>
-<span id="cb46-4"><a href="VecDat.html#cb46-4" tabindex="-1"></a>         <span class="fu">str_detect</span>(Name, <span class="st">&#39;Pisgah Hill&#39;</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb46-5"><a href="VecDat.html#cb46-5" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb46-6"><a href="VecDat.html#cb46-6" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) <span class="sc">+</span></span>
-<span id="cb46-7"><a href="VecDat.html#cb46-7" tabindex="-1"></a>  <span class="fu">geom_sf_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> Ha)) <span class="sc">+</span> </span>
-<span id="cb46-8"><a href="VecDat.html#cb46-8" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Name)</span></code></pre></div>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="VecDat.html#cb42-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb42-2"><a href="VecDat.html#cb42-2" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>OwnerType) <span class="sc">%&gt;%</span></span>
+<span id="cb42-3"><a href="VecDat.html#cb42-3" tabindex="-1"></a>  <span class="fu">filter</span>(Name <span class="sc">==</span> <span class="st">&#39;Bradley - Pineland Corridor&#39;</span> <span class="sc">|</span></span>
+<span id="cb42-4"><a href="VecDat.html#cb42-4" tabindex="-1"></a>         <span class="fu">str_detect</span>(Name, <span class="st">&#39;Pisgah Hill&#39;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb42-5"><a href="VecDat.html#cb42-5" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb42-6"><a href="VecDat.html#cb42-6" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) <span class="sc">+</span></span>
+<span id="cb42-7"><a href="VecDat.html#cb42-7" tabindex="-1"></a>  <span class="fu">geom_sf_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> Ha)) <span class="sc">+</span> </span>
+<span id="cb42-8"><a href="VecDat.html#cb42-8" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Name)</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:RRCT"></span>
 <img src="02-VectorData_files/figure-html/RRCT-1.png" alt="Potentially redundant tracts in the PAD-US database." width="672" />
 <p class="caption">
@@ -640,13 +611,13 @@ It artificially inflates the amount of land that appears to be owned by the Roya
 </tbody>
 </table>
 <p>So let’s remove that repeated feature, as we did above:</p>
-<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="VecDat.html#cb47-1" tabindex="-1"></a>  padus_sf <span class="ot">&lt;-</span> <span class="fu">filter</span>(padus_sf, Name <span class="sc">!=</span> <span class="st">&#39;Bradley - Pineland Corridor&#39;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="VecDat.html#cb43-1" tabindex="-1"></a>  padus_sf <span class="ot">&lt;-</span> <span class="fu">filter</span>(padus_sf, Name <span class="sc">!=</span> <span class="st">&#39;Bradley - Pineland Corridor&#39;</span>)</span></code></pre></div>
 <p>Meanwhile, tracts with “Pisgah Hill” in the name also seem to be kind of a mess (Table <a href="VecDat.html#tab:PGH">2.5</a>):</p>
-<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="VecDat.html#cb48-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
-<span id="cb48-2"><a href="VecDat.html#cb48-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb48-3"><a href="VecDat.html#cb48-3" tabindex="-1"></a>    <span class="fu">select</span>(Owner, Name, Ha) <span class="sc">%&gt;%</span></span>
-<span id="cb48-4"><a href="VecDat.html#cb48-4" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">str_detect</span>(Name, <span class="st">&#39;Pisgah Hill&#39;</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb48-5"><a href="VecDat.html#cb48-5" tabindex="-1"></a>      knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="VecDat.html#cb44-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb44-2"><a href="VecDat.html#cb44-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb44-3"><a href="VecDat.html#cb44-3" tabindex="-1"></a>    <span class="fu">select</span>(Owner, Name, Ha) <span class="sc">%&gt;%</span></span>
+<span id="cb44-4"><a href="VecDat.html#cb44-4" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">str_detect</span>(Name, <span class="st">&#39;Pisgah Hill&#39;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb44-5"><a href="VecDat.html#cb44-5" tabindex="-1"></a>      knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
 <table>
 <caption><span id="tab:PGH">Table 2.5: </span>Different ownership information related to Pisgah Hill.</caption>
 <colgroup>
@@ -701,13 +672,13 @@ It artificially inflates the amount of land that appears to be owned by the Roya
 </table>
 <p>For those identified as being owned by the Royal River Conservation Trust, a reasonable explanation is that the Trust acquired land for the Pisgah Hill Preserve at different times and/or from different owners.
 While this is not required for our purposes here, let’s take a quick look at how to simplify features with a step called a <em>dissolve</em>:</p>
-<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="VecDat.html#cb49-1" tabindex="-1"></a><span class="co"># group_by + summarize performs the dissolve</span></span>
-<span id="cb49-2"><a href="VecDat.html#cb49-2" tabindex="-1"></a>  padus_sf <span class="sc">%&gt;%</span></span>
-<span id="cb49-3"><a href="VecDat.html#cb49-3" tabindex="-1"></a>    <span class="fu">filter</span>(Owner <span class="sc">==</span> <span class="st">&#39;Royal River Conservation Trust&#39;</span>,</span>
-<span id="cb49-4"><a href="VecDat.html#cb49-4" tabindex="-1"></a>          <span class="fu">str_detect</span>(Name, <span class="st">&#39;Pisgah Hill Preserve&#39;</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb49-5"><a href="VecDat.html#cb49-5" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Name =</span> <span class="fu">str_extract</span>(Name, <span class="st">&quot;Pisgah Hill Preserve&quot;</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb49-6"><a href="VecDat.html#cb49-6" tabindex="-1"></a>    <span class="fu">group_by</span>(Name) <span class="sc">%&gt;%</span></span>
-<span id="cb49-7"><a href="VecDat.html#cb49-7" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">Ha =</span> <span class="fu">sum</span>(Ha))</span></code></pre></div>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="VecDat.html#cb45-1" tabindex="-1"></a><span class="co"># group_by + summarize performs the dissolve</span></span>
+<span id="cb45-2"><a href="VecDat.html#cb45-2" tabindex="-1"></a>  padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb45-3"><a href="VecDat.html#cb45-3" tabindex="-1"></a>    <span class="fu">filter</span>(Owner <span class="sc">==</span> <span class="st">&#39;Royal River Conservation Trust&#39;</span>,</span>
+<span id="cb45-4"><a href="VecDat.html#cb45-4" tabindex="-1"></a>          <span class="fu">str_detect</span>(Name, <span class="st">&#39;Pisgah Hill Preserve&#39;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb45-5"><a href="VecDat.html#cb45-5" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Name =</span> <span class="fu">str_extract</span>(Name, <span class="st">&quot;Pisgah Hill Preserve&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb45-6"><a href="VecDat.html#cb45-6" tabindex="-1"></a>    <span class="fu">group_by</span>(Name) <span class="sc">%&gt;%</span></span>
+<span id="cb45-7"><a href="VecDat.html#cb45-7" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">Ha =</span> <span class="fu">sum</span>(Ha))</span></code></pre></div>
 <pre><code>## Simple feature collection with 1 feature and 2 fields
 ## Geometry type: MULTIPOLYGON
 ## Dimension:     XY
@@ -718,16 +689,16 @@ While this is not required for our purposes here, let’s take a quick look at h
 ##   &lt;chr&gt;                &lt;dbl&gt;                                  &lt;MULTIPOLYGON [m]&gt;
 ## 1 Pisgah Hill Preserve  144. (((-7818563 5452319, -7818683 5452140, -7818850 54…</code></pre>
 <p>Now there is a single entry for all tracts in the 143.6-ha Pisgah Hill Preserve (Fig. <a href="VecDat.html#fig:dissolvedPGH">2.3</a>):</p>
-<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="VecDat.html#cb51-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
-<span id="cb51-2"><a href="VecDat.html#cb51-2" tabindex="-1"></a>      <span class="fu">filter</span>(Owner <span class="sc">==</span> <span class="st">&#39;Royal River Conservation Trust&#39;</span>,</span>
-<span id="cb51-3"><a href="VecDat.html#cb51-3" tabindex="-1"></a>             <span class="fu">str_detect</span>(Name, <span class="st">&#39;Pisgah Hill Preserve&#39;</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb51-4"><a href="VecDat.html#cb51-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Name =</span> <span class="fu">str_extract</span>(Name, <span class="st">&quot;Pisgah Hill Preserve&quot;</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb51-5"><a href="VecDat.html#cb51-5" tabindex="-1"></a>  <span class="fu">group_by</span>(Name) <span class="sc">%&gt;%</span></span>
-<span id="cb51-6"><a href="VecDat.html#cb51-6" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">Ha =</span> <span class="fu">sum</span>(Ha)) <span class="sc">%&gt;%</span>  </span>
-<span id="cb51-7"><a href="VecDat.html#cb51-7" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb51-8"><a href="VecDat.html#cb51-8" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) <span class="sc">+</span></span>
-<span id="cb51-9"><a href="VecDat.html#cb51-9" tabindex="-1"></a>    <span class="fu">geom_sf_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> Ha)) <span class="sc">+</span> </span>
-<span id="cb51-10"><a href="VecDat.html#cb51-10" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>Name)</span></code></pre></div>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="VecDat.html#cb47-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb47-2"><a href="VecDat.html#cb47-2" tabindex="-1"></a>      <span class="fu">filter</span>(Owner <span class="sc">==</span> <span class="st">&#39;Royal River Conservation Trust&#39;</span>,</span>
+<span id="cb47-3"><a href="VecDat.html#cb47-3" tabindex="-1"></a>             <span class="fu">str_detect</span>(Name, <span class="st">&#39;Pisgah Hill Preserve&#39;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb47-4"><a href="VecDat.html#cb47-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Name =</span> <span class="fu">str_extract</span>(Name, <span class="st">&quot;Pisgah Hill Preserve&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb47-5"><a href="VecDat.html#cb47-5" tabindex="-1"></a>  <span class="fu">group_by</span>(Name) <span class="sc">%&gt;%</span></span>
+<span id="cb47-6"><a href="VecDat.html#cb47-6" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">Ha =</span> <span class="fu">sum</span>(Ha)) <span class="sc">%&gt;%</span>  </span>
+<span id="cb47-7"><a href="VecDat.html#cb47-7" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb47-8"><a href="VecDat.html#cb47-8" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) <span class="sc">+</span></span>
+<span id="cb47-9"><a href="VecDat.html#cb47-9" tabindex="-1"></a>    <span class="fu">geom_sf_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> Ha)) <span class="sc">+</span> </span>
+<span id="cb47-10"><a href="VecDat.html#cb47-10" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>Name)</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:dissolvedPGH"></span>
 <img src="02-VectorData_files/figure-html/dissolvedPGH-1.png" alt="The Pisgah Hill Preserve as a single multipolygon feature following data clean-up and dissolve." width="672" />
 <p class="caption">
@@ -744,24 +715,24 @@ It is your responsibility to make an honest effort to identify and resolve suspi
 <h3><span class="header-section-number">2.2.2</span> Summarize land ownership<a href="VecDat.html#summarize-land-ownership" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Once the local PAD-US data have been cleaned up as well as possible, one can generate summary tables on land ownership.
 While the specific summaries to be generated depend on one’s interest, here are a few basic ones that can be generated for any PAD-US data.</p>
-<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="VecDat.html#cb52-1" tabindex="-1"></a><span class="co"># Update ownership types for clarity in the report</span></span>
-<span id="cb52-2"><a href="VecDat.html#cb52-2" tabindex="-1"></a>  padus_sf <span class="ot">&lt;-</span> <span class="fu">mutate</span>(padus_sf, </span>
-<span id="cb52-3"><a href="VecDat.html#cb52-3" tabindex="-1"></a>                       <span class="at">OwnerType =</span> <span class="fu">case_when</span>(</span>
-<span id="cb52-4"><a href="VecDat.html#cb52-4" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;DIST&#39;</span> <span class="sc">~</span> <span class="st">&#39;Local government&#39;</span>, </span>
-<span id="cb52-5"><a href="VecDat.html#cb52-5" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;STAT&#39;</span> <span class="sc">~</span> <span class="st">&#39;State government&#39;</span>, </span>
-<span id="cb52-6"><a href="VecDat.html#cb52-6" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;PVT&#39;</span> <span class="sc">~</span> <span class="st">&#39;Private ownership&#39;</span>, </span>
-<span id="cb52-7"><a href="VecDat.html#cb52-7" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;UNK&#39;</span> <span class="sc">~</span> <span class="st">&#39;Unreported in PAD-US&#39;</span>, </span>
-<span id="cb52-8"><a href="VecDat.html#cb52-8" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;NGO&#39;</span> <span class="sc">~</span> <span class="st">&#39;Non-governmental organizations&#39;</span> )) </span>
-<span id="cb52-9"><a href="VecDat.html#cb52-9" tabindex="-1"></a><span class="co"># Total area of the whole landscape to calculate proportions</span></span>
-<span id="cb52-10"><a href="VecDat.html#cb52-10" tabindex="-1"></a>  aoi_ha <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">st_area</span>(aoi_sf) <span class="sc">*</span> <span class="fl">0.0001</span>)</span>
-<span id="cb52-11"><a href="VecDat.html#cb52-11" tabindex="-1"></a><span class="co"># Summarize as total area by ownership type</span></span>
-<span id="cb52-12"><a href="VecDat.html#cb52-12" tabindex="-1"></a>  padus_sf <span class="sc">%&gt;%</span></span>
-<span id="cb52-13"><a href="VecDat.html#cb52-13" tabindex="-1"></a>    <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb52-14"><a href="VecDat.html#cb52-14" tabindex="-1"></a>    <span class="fu">group_by</span>(OwnerType) <span class="sc">%&gt;%</span></span>
-<span id="cb52-15"><a href="VecDat.html#cb52-15" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sum</span>(Ha) ) <span class="sc">%&gt;%</span></span>
-<span id="cb52-16"><a href="VecDat.html#cb52-16" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">% of landscape</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>((<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span> <span class="sc">/</span> aoi_ha)<span class="sc">*</span><span class="dv">100</span>, <span class="dv">0</span>) ) <span class="sc">%&gt;%</span></span>
-<span id="cb52-17"><a href="VecDat.html#cb52-17" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb52-18"><a href="VecDat.html#cb52-18" tabindex="-1"></a>      knitr<span class="sc">::</span><span class="fu">kable</span>( )</span></code></pre></div>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="VecDat.html#cb48-1" tabindex="-1"></a><span class="co"># Update ownership types for clarity in the report</span></span>
+<span id="cb48-2"><a href="VecDat.html#cb48-2" tabindex="-1"></a>  padus_sf <span class="ot">&lt;-</span> <span class="fu">mutate</span>(padus_sf, </span>
+<span id="cb48-3"><a href="VecDat.html#cb48-3" tabindex="-1"></a>                       <span class="at">OwnerType =</span> <span class="fu">case_when</span>(</span>
+<span id="cb48-4"><a href="VecDat.html#cb48-4" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;DIST&#39;</span> <span class="sc">~</span> <span class="st">&#39;Local government&#39;</span>, </span>
+<span id="cb48-5"><a href="VecDat.html#cb48-5" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;STAT&#39;</span> <span class="sc">~</span> <span class="st">&#39;State government&#39;</span>, </span>
+<span id="cb48-6"><a href="VecDat.html#cb48-6" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;PVT&#39;</span> <span class="sc">~</span> <span class="st">&#39;Private ownership&#39;</span>, </span>
+<span id="cb48-7"><a href="VecDat.html#cb48-7" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;UNK&#39;</span> <span class="sc">~</span> <span class="st">&#39;Unreported in PAD-US&#39;</span>, </span>
+<span id="cb48-8"><a href="VecDat.html#cb48-8" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;NGO&#39;</span> <span class="sc">~</span> <span class="st">&#39;Non-governmental organizations&#39;</span> )) </span>
+<span id="cb48-9"><a href="VecDat.html#cb48-9" tabindex="-1"></a><span class="co"># Total area of the whole landscape to calculate proportions</span></span>
+<span id="cb48-10"><a href="VecDat.html#cb48-10" tabindex="-1"></a>  aoi_ha <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">st_area</span>(aoi_sf) <span class="sc">*</span> <span class="fl">0.0001</span>)</span>
+<span id="cb48-11"><a href="VecDat.html#cb48-11" tabindex="-1"></a><span class="co"># Summarize as total area by ownership type</span></span>
+<span id="cb48-12"><a href="VecDat.html#cb48-12" tabindex="-1"></a>  padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb48-13"><a href="VecDat.html#cb48-13" tabindex="-1"></a>    <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb48-14"><a href="VecDat.html#cb48-14" tabindex="-1"></a>    <span class="fu">group_by</span>(OwnerType) <span class="sc">%&gt;%</span></span>
+<span id="cb48-15"><a href="VecDat.html#cb48-15" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sum</span>(Ha) ) <span class="sc">%&gt;%</span></span>
+<span id="cb48-16"><a href="VecDat.html#cb48-16" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">% of landscape</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>((<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span> <span class="sc">/</span> aoi_ha)<span class="sc">*</span><span class="dv">100</span>, <span class="dv">0</span>) ) <span class="sc">%&gt;%</span></span>
+<span id="cb48-17"><a href="VecDat.html#cb48-17" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb48-18"><a href="VecDat.html#cb48-18" tabindex="-1"></a>      knitr<span class="sc">::</span><span class="fu">kable</span>( )</span></code></pre></div>
 <table>
 <caption><span id="tab:type">Table 2.6: </span>Total land area owned by four classes of ownership around Unity Environmental University. Source: PAD-US</caption>
 <thead>
@@ -801,14 +772,14 @@ While the specific summaries to be generated depend on one’s interest, here ar
 </table>
 <p>From this one can see that the state government of Maine is the largest landowner of protected areas in this landscape, with 9% of the landscape.
 A similar proportion of the landscape are protected areas identified as private ownership.</p>
-<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="VecDat.html#cb53-1" tabindex="-1"></a><span class="co"># Summarize as total area by specific owner</span></span>
-<span id="cb53-2"><a href="VecDat.html#cb53-2" tabindex="-1"></a>  padus_sf <span class="sc">%&gt;%</span></span>
-<span id="cb53-3"><a href="VecDat.html#cb53-3" tabindex="-1"></a>    <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb53-4"><a href="VecDat.html#cb53-4" tabindex="-1"></a>    <span class="fu">group_by</span>(Owner, OwnerType) <span class="sc">%&gt;%</span></span>
-<span id="cb53-5"><a href="VecDat.html#cb53-5" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sum</span>(Ha)) <span class="sc">%&gt;%</span></span>
-<span id="cb53-6"><a href="VecDat.html#cb53-6" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">% of landscape</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>((<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span> <span class="sc">/</span> aoi_ha)<span class="sc">*</span><span class="dv">100</span>, <span class="dv">0</span>) ) <span class="sc">%&gt;%</span></span>
-<span id="cb53-7"><a href="VecDat.html#cb53-7" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb53-8"><a href="VecDat.html#cb53-8" tabindex="-1"></a>      knitr<span class="sc">::</span><span class="fu">kable</span>( )</span></code></pre></div>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="VecDat.html#cb49-1" tabindex="-1"></a><span class="co"># Summarize as total area by specific owner</span></span>
+<span id="cb49-2"><a href="VecDat.html#cb49-2" tabindex="-1"></a>  padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb49-3"><a href="VecDat.html#cb49-3" tabindex="-1"></a>    <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb49-4"><a href="VecDat.html#cb49-4" tabindex="-1"></a>    <span class="fu">group_by</span>(Owner, OwnerType) <span class="sc">%&gt;%</span></span>
+<span id="cb49-5"><a href="VecDat.html#cb49-5" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sum</span>(Ha)) <span class="sc">%&gt;%</span></span>
+<span id="cb49-6"><a href="VecDat.html#cb49-6" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">% of landscape</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>((<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span> <span class="sc">/</span> aoi_ha)<span class="sc">*</span><span class="dv">100</span>, <span class="dv">0</span>) ) <span class="sc">%&gt;%</span></span>
+<span id="cb49-7"><a href="VecDat.html#cb49-7" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb49-8"><a href="VecDat.html#cb49-8" tabindex="-1"></a>      knitr<span class="sc">::</span><span class="fu">kable</span>( )</span></code></pre></div>
 <table>
 <caption><span id="tab:owners">Table 2.7: </span>Total land area owned by the four entities identified in PAD-US around Unity Environmental University.</caption>
 <colgroup>
@@ -874,10 +845,10 @@ A similar proportion of the landscape are protected areas identified as private 
 Because there is just one “owner” in the other classes, Table <a href="VecDat.html#tab:owners">2.7</a> doesn’t look too different from Table <a href="VecDat.html#tab:type">2.6</a>, although we know from Table <a href="VecDat.html#tab:LocalTracts">2.3</a> that the Name attribute adds information to the specifics of the land designated as Maine Minor Civil Divisions.</p>
 <p>Let’s look more specifically at the state lands.
 One might first be curious what the tract owned by the University of Maine System is:</p>
-<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="VecDat.html#cb54-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
-<span id="cb54-2"><a href="VecDat.html#cb54-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb54-3"><a href="VecDat.html#cb54-3" tabindex="-1"></a>  <span class="fu">filter</span>(Owner <span class="sc">==</span> <span class="st">&#39;University of Maine System&#39;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb54-4"><a href="VecDat.html#cb54-4" tabindex="-1"></a>  <span class="fu">select</span>(Name, Ha)</span></code></pre></div>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="VecDat.html#cb50-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb50-2"><a href="VecDat.html#cb50-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb50-3"><a href="VecDat.html#cb50-3" tabindex="-1"></a>  <span class="fu">filter</span>(Owner <span class="sc">==</span> <span class="st">&#39;University of Maine System&#39;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb50-4"><a href="VecDat.html#cb50-4" tabindex="-1"></a>  <span class="fu">select</span>(Name, Ha)</span></code></pre></div>
 <pre><code>## # A tibble: 1 × 2
 ##   Name                              Ha
 ##   &lt;chr&gt;                          &lt;dbl&gt;
@@ -887,7 +858,7 @@ One can use QGIS to investigate further—is this property identified in OpenStr
 Is there anything obvious on the land there?
 Yet again, we are limited in our ability to understand this component of the landscape remotely through the data available to us here; the 2.5 ha of land owned by the University of Maine Foundation in this AOI is a corner of a larger property to the south that appears to simply be forest (Fig. <a href="VecDat.html#fig:UMaineProperty">2.4</a>).</p>
 <p>Before moving on, don’t forget to save the changes you made to your local PAD-US data:</p>
-<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="VecDat.html#cb56-1" tabindex="-1"></a><span class="fu">st_write</span>(padus_sf, <span class="st">&#39;./CourseProject.gpkg&#39;</span>, <span class="st">&#39;padus&#39;</span>, <span class="at">append =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="VecDat.html#cb52-1" tabindex="-1"></a><span class="fu">st_write</span>(padus_sf, <span class="st">&#39;./CourseProject.gpkg&#39;</span>, <span class="st">&#39;padus&#39;</span>, <span class="at">append =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:UMaineProperty"></span>
 <img src="figures/UMaineProperty.png" alt="According to PAD-US, a 2.5 ha corner (yellow triangle) on the edge of the AOI (horizontal purple line) is part of a larger forested tract owned by the University of Maine Foundation." width="68%" />
 <p class="caption">
@@ -903,23 +874,23 @@ While it is possible your landscape does not have any urban areas to consider, i
 This script demonstrates how to query US Census Bureau data for your AOI.</p>
 <p>The <em>tigris</em> package provides easy functions to import a variety of US Census Bureau geographical datasets—essentially the boundaries of administrative divisions relevant to the US Census—into your <strong>R</strong> environment.
 We’ll focus on three here:</p>
-<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="VecDat.html#cb57-1" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(tigris)</span>
-<span id="cb57-2"><a href="VecDat.html#cb57-2" tabindex="-1"></a></span>
-<span id="cb57-3"><a href="VecDat.html#cb57-3" tabindex="-1"></a>  <span class="fu">urban_areas</span>()</span>
-<span id="cb57-4"><a href="VecDat.html#cb57-4" tabindex="-1"></a>  <span class="fu">places</span>()</span>
-<span id="cb57-5"><a href="VecDat.html#cb57-5" tabindex="-1"></a>  <span class="fu">school_districts</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="VecDat.html#cb53-1" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(tigris)</span>
+<span id="cb53-2"><a href="VecDat.html#cb53-2" tabindex="-1"></a></span>
+<span id="cb53-3"><a href="VecDat.html#cb53-3" tabindex="-1"></a>  <span class="fu">urban_areas</span>()</span>
+<span id="cb53-4"><a href="VecDat.html#cb53-4" tabindex="-1"></a>  <span class="fu">places</span>()</span>
+<span id="cb53-5"><a href="VecDat.html#cb53-5" tabindex="-1"></a>  <span class="fu">school_districts</span>()</span></code></pre></div>
 <p>Two ways <em>tigris</em> functions can work include:</p>
 <ul>
 <li>Retrieve specific information for the AOI defined in a function</li>
 <li>Retrieve information for a specified state or county that can be cropped to an AOI</li>
 </ul>
 <p>The <code>urban_areas</code> function takes the AOI, which must have the same CRS as <em>tigris</em>:</p>
-<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="VecDat.html#cb58-1" tabindex="-1"></a>aoi_sf2 <span class="ot">&lt;-</span></span>
-<span id="cb58-2"><a href="VecDat.html#cb58-2" tabindex="-1"></a>  aoi_sf <span class="sc">%&gt;%</span></span>
-<span id="cb58-3"><a href="VecDat.html#cb58-3" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">4269</span>)</span>
-<span id="cb58-4"><a href="VecDat.html#cb58-4" tabindex="-1"></a></span>
-<span id="cb58-5"><a href="VecDat.html#cb58-5" tabindex="-1"></a>ua_sf2 <span class="ot">&lt;-</span> <span class="fu">urban_areas</span>(<span class="at">filter_by =</span> aoi_sf2)</span>
-<span id="cb58-6"><a href="VecDat.html#cb58-6" tabindex="-1"></a>ua_sf2</span></code></pre></div>
+<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="VecDat.html#cb54-1" tabindex="-1"></a>aoi_sf2 <span class="ot">&lt;-</span></span>
+<span id="cb54-2"><a href="VecDat.html#cb54-2" tabindex="-1"></a>  aoi_sf <span class="sc">%&gt;%</span></span>
+<span id="cb54-3"><a href="VecDat.html#cb54-3" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">4269</span>)</span>
+<span id="cb54-4"><a href="VecDat.html#cb54-4" tabindex="-1"></a></span>
+<span id="cb54-5"><a href="VecDat.html#cb54-5" tabindex="-1"></a>ua_sf2 <span class="ot">&lt;-</span> <span class="fu">urban_areas</span>(<span class="at">filter_by =</span> aoi_sf2)</span>
+<span id="cb54-6"><a href="VecDat.html#cb54-6" tabindex="-1"></a>ua_sf2</span></code></pre></div>
 <pre><code>## Simple feature collection with 0 features and 12 fields
 ## Bounding box:  xmin: NA ymin: NA xmax: NA ymax: NA
 ## Geodetic CRS:  NAD83
@@ -931,14 +902,14 @@ We’ll focus on three here:</p>
 (You might recall from above a town called Pownal listed as owning some land in the PAD-US dataset; it does not appear here because it has a population under 2,500 and like other such small places, is (grouped into a broader Statistical Area)[<a href="https://en.wikipedia.org/wiki/Pownal%2C_Maine" class="uri">https://en.wikipedia.org/wiki/Pownal%2C_Maine</a>] for the purposes of the US Census).
 You might also find this to be the case, and that is fine; you can simply report that no urban areas were identified.</p>
 <p>To press on with the demonstration, however, one can increase the extent of the AOI to try and capture peripheral urban areas:</p>
-<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="VecDat.html#cb60-1" tabindex="-1"></a>aoi10k_sf2 <span class="ot">&lt;-</span></span>
-<span id="cb60-2"><a href="VecDat.html#cb60-2" tabindex="-1"></a>  aoi_sf <span class="sc">%&gt;%</span></span>
-<span id="cb60-3"><a href="VecDat.html#cb60-3" tabindex="-1"></a>  <span class="fu">st_buffer</span>(<span class="dv">10000</span>) <span class="sc">%&gt;%</span> <span class="co"># Add 10k (6 miles) to the existing AOI </span></span>
-<span id="cb60-4"><a href="VecDat.html#cb60-4" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">4269</span>) <span class="co"># convert to CRS of tigris data</span></span>
-<span id="cb60-5"><a href="VecDat.html#cb60-5" tabindex="-1"></a></span>
-<span id="cb60-6"><a href="VecDat.html#cb60-6" tabindex="-1"></a>ua10k_sf2 <span class="ot">&lt;-</span> <span class="fu">urban_areas</span>(<span class="at">filter_by =</span> aoi10k_sf2)</span>
-<span id="cb60-7"><a href="VecDat.html#cb60-7" tabindex="-1"></a>ua10k_sf2 <span class="sc">%&gt;%</span></span>
-<span id="cb60-8"><a href="VecDat.html#cb60-8" tabindex="-1"></a>  <span class="fu">select</span>(NAME10)</span></code></pre></div>
+<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="VecDat.html#cb56-1" tabindex="-1"></a>aoi10k_sf2 <span class="ot">&lt;-</span></span>
+<span id="cb56-2"><a href="VecDat.html#cb56-2" tabindex="-1"></a>  aoi_sf <span class="sc">%&gt;%</span></span>
+<span id="cb56-3"><a href="VecDat.html#cb56-3" tabindex="-1"></a>  <span class="fu">st_buffer</span>(<span class="dv">10000</span>) <span class="sc">%&gt;%</span> <span class="co"># Add 10k (6 miles) to the existing AOI </span></span>
+<span id="cb56-4"><a href="VecDat.html#cb56-4" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">4269</span>) <span class="co"># convert to CRS of tigris data</span></span>
+<span id="cb56-5"><a href="VecDat.html#cb56-5" tabindex="-1"></a></span>
+<span id="cb56-6"><a href="VecDat.html#cb56-6" tabindex="-1"></a>ua10k_sf2 <span class="ot">&lt;-</span> <span class="fu">urban_areas</span>(<span class="at">filter_by =</span> aoi10k_sf2)</span>
+<span id="cb56-7"><a href="VecDat.html#cb56-7" tabindex="-1"></a>ua10k_sf2 <span class="sc">%&gt;%</span></span>
+<span id="cb56-8"><a href="VecDat.html#cb56-8" tabindex="-1"></a>  <span class="fu">select</span>(NAME10)</span></code></pre></div>
 <pre><code>## Simple feature collection with 2 features and 1 field
 ## Geometry type: MULTIPOLYGON
 ## Dimension:     XY
@@ -948,11 +919,11 @@ You might also find this to be the case, and that is fine; you can simply report
 ## 1 Portland, ME MULTIPOLYGON (((-70.23499 4...
 ## 2 Lewiston, ME MULTIPOLYGON (((-70.16255 4...</code></pre>
 <p>The buffer reached out far enough to snag a bit of both Lewiston and Portland, Maine:</p>
-<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="VecDat.html#cb62-1" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>(<span class="dv">14</span>) <span class="sc">+</span></span>
-<span id="cb62-2"><a href="VecDat.html#cb62-2" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> ua10k_sf2, <span class="at">fill =</span> <span class="st">&#39;lightblue&#39;</span>, <span class="at">color =</span> <span class="st">&#39;darkblue&#39;</span>) <span class="sc">+</span> </span>
-<span id="cb62-3"><a href="VecDat.html#cb62-3" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf2, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">color =</span> <span class="st">&#39;darkred&#39;</span>) <span class="sc">+</span></span>
-<span id="cb62-4"><a href="VecDat.html#cb62-4" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi10k_sf2, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">color =</span> <span class="st">&#39;darkgreen&#39;</span>) <span class="sc">+</span></span>
-<span id="cb62-5"><a href="VecDat.html#cb62-5" tabindex="-1"></a>  <span class="fu">geom_sf_text</span>(<span class="at">data =</span> ua10k_sf2, <span class="fu">aes</span>(<span class="at">label =</span> NAME10))</span></code></pre></div>
+<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="VecDat.html#cb58-1" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>(<span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb58-2"><a href="VecDat.html#cb58-2" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> ua10k_sf2, <span class="at">fill =</span> <span class="st">&#39;lightblue&#39;</span>, <span class="at">color =</span> <span class="st">&#39;darkblue&#39;</span>) <span class="sc">+</span> </span>
+<span id="cb58-3"><a href="VecDat.html#cb58-3" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf2, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">color =</span> <span class="st">&#39;darkred&#39;</span>) <span class="sc">+</span></span>
+<span id="cb58-4"><a href="VecDat.html#cb58-4" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi10k_sf2, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">color =</span> <span class="st">&#39;darkgreen&#39;</span>) <span class="sc">+</span></span>
+<span id="cb58-5"><a href="VecDat.html#cb58-5" tabindex="-1"></a>  <span class="fu">geom_sf_text</span>(<span class="at">data =</span> ua10k_sf2, <span class="fu">aes</span>(<span class="at">label =</span> NAME10))</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:unnamed-chunk-21"></span>
 <img src="02-VectorData_files/figure-html/unnamed-chunk-21-1.png" alt="Original AOI in darkred, 10k buffered AOI in green, with two urban areas." width="672" />
 <p class="caption">
@@ -965,12 +936,12 @@ But we should make every effort we can to identify potential IAPs.
 Let’s try one more <em>tigris</em> function, <code>places</code>, that isn’t bound to the strict US Census Bureau definition of “urban areas”.</p>
 <p><code>places</code> follows the second protocol described above: It downloads a dataset for a given administrative unit—a state, or a county within a state, etc—and must be cropped to focus on the AOI.
 For the purposes of the example, we pull down the dataset for Maine:</p>
-<div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="VecDat.html#cb63-1" tabindex="-1"></a>me_pl <span class="ot">&lt;-</span> <span class="fu">places</span>(<span class="at">state =</span> <span class="st">&#39;ME&#39;</span>) <span class="co"># ME for example only</span></span>
-<span id="cb63-2"><a href="VecDat.html#cb63-2" tabindex="-1"></a>places_sf2 <span class="ot">&lt;-</span> </span>
-<span id="cb63-3"><a href="VecDat.html#cb63-3" tabindex="-1"></a>  me_pl <span class="sc">%&gt;%</span></span>
-<span id="cb63-4"><a href="VecDat.html#cb63-4" tabindex="-1"></a>      <span class="fu">st_crop</span>(aoi_sf2)</span>
-<span id="cb63-5"><a href="VecDat.html#cb63-5" tabindex="-1"></a>places_sf2 <span class="sc">%&gt;%</span></span>
-<span id="cb63-6"><a href="VecDat.html#cb63-6" tabindex="-1"></a>  <span class="fu">select</span>(NAME)</span></code></pre></div>
+<div class="sourceCode" id="cb59"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb59-1"><a href="VecDat.html#cb59-1" tabindex="-1"></a>me_pl <span class="ot">&lt;-</span> <span class="fu">places</span>(<span class="at">state =</span> <span class="st">&#39;ME&#39;</span>) <span class="co"># ME for example only</span></span>
+<span id="cb59-2"><a href="VecDat.html#cb59-2" tabindex="-1"></a>places_sf2 <span class="ot">&lt;-</span> </span>
+<span id="cb59-3"><a href="VecDat.html#cb59-3" tabindex="-1"></a>  me_pl <span class="sc">%&gt;%</span></span>
+<span id="cb59-4"><a href="VecDat.html#cb59-4" tabindex="-1"></a>      <span class="fu">st_crop</span>(aoi_sf2)</span>
+<span id="cb59-5"><a href="VecDat.html#cb59-5" tabindex="-1"></a>places_sf2 <span class="sc">%&gt;%</span></span>
+<span id="cb59-6"><a href="VecDat.html#cb59-6" tabindex="-1"></a>  <span class="fu">select</span>(NAME)</span></code></pre></div>
 <pre><code>## Simple feature collection with 1 feature and 1 field
 ## Geometry type: POLYGON
 ## Dimension:     XY
@@ -979,11 +950,11 @@ For the purposes of the example, we pull down the dataset for Maine:</p>
 ##   NAME                           geom
 ## 1 Gray POLYGON ((-70.32882 43.8714...</code></pre>
 <p>The <code>places</code> function managed to snag a tiny corner of a nearby town called Gray; which apparently has too small of a human population to qualify as proper urban area:</p>
-<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="VecDat.html#cb65-1" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>(<span class="dv">14</span>) <span class="sc">+</span></span>
-<span id="cb65-2"><a href="VecDat.html#cb65-2" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> places_sf2, <span class="at">fill =</span> <span class="st">&#39;lightblue&#39;</span>, <span class="at">color =</span> <span class="st">&#39;darkblue&#39;</span>) <span class="sc">+</span> </span>
-<span id="cb65-3"><a href="VecDat.html#cb65-3" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf2, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">color =</span> <span class="st">&#39;darkred&#39;</span>, <span class="at">lwd =</span><span class="dv">1</span>)<span class="sc">+</span></span>
-<span id="cb65-4"><a href="VecDat.html#cb65-4" tabindex="-1"></a>  <span class="fu">geom_sf_text</span>(<span class="at">data =</span> places_sf2, <span class="fu">aes</span>(<span class="at">label =</span> NAME)) <span class="sc">+</span></span>
-<span id="cb65-5"><a href="VecDat.html#cb65-5" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">3857</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="VecDat.html#cb61-1" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>(<span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb61-2"><a href="VecDat.html#cb61-2" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> places_sf2, <span class="at">fill =</span> <span class="st">&#39;lightblue&#39;</span>, <span class="at">color =</span> <span class="st">&#39;darkblue&#39;</span>) <span class="sc">+</span> </span>
+<span id="cb61-3"><a href="VecDat.html#cb61-3" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf2, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">color =</span> <span class="st">&#39;darkred&#39;</span>, <span class="at">lwd =</span><span class="dv">1</span>)<span class="sc">+</span></span>
+<span id="cb61-4"><a href="VecDat.html#cb61-4" tabindex="-1"></a>  <span class="fu">geom_sf_text</span>(<span class="at">data =</span> places_sf2, <span class="fu">aes</span>(<span class="at">label =</span> NAME)) <span class="sc">+</span></span>
+<span id="cb61-5"><a href="VecDat.html#cb61-5" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">3857</span>)</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:unnamed-chunk-24"></span>
 <img src="02-VectorData_files/figure-html/unnamed-chunk-24-1.png" alt="A tiny sliver of Gray, ME falls within the original AOI (red square), and could be a potential entity identified as an Interested or Affected Party in the landscape." width="672" />
 <p class="caption">
@@ -992,11 +963,11 @@ Figure 2.6: A tiny sliver of Gray, ME falls within the original AOI (red square)
 </div>
 <p>The last attempt at identifying IAP through US Census data is to query <em>tigris</em> for school districts.
 Almost every square bit of the US is assigned to a school district, and the rural landscape around Unity Environmental University is no exception:</p>
-<div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="VecDat.html#cb66-1" tabindex="-1"></a>me_sc <span class="ot">&lt;-</span> <span class="fu">school_districts</span>(<span class="at">state =</span> <span class="st">&#39;ME&#39;</span>) </span>
-<span id="cb66-2"><a href="VecDat.html#cb66-2" tabindex="-1"></a>schools_sf2 <span class="ot">&lt;-</span> </span>
-<span id="cb66-3"><a href="VecDat.html#cb66-3" tabindex="-1"></a>  me_sc <span class="sc">%&gt;%</span></span>
-<span id="cb66-4"><a href="VecDat.html#cb66-4" tabindex="-1"></a>      <span class="fu">st_crop</span>(aoi_sf2)</span>
-<span id="cb66-5"><a href="VecDat.html#cb66-5" tabindex="-1"></a>schools_sf2</span></code></pre></div>
+<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="VecDat.html#cb62-1" tabindex="-1"></a>me_sc <span class="ot">&lt;-</span> <span class="fu">school_districts</span>(<span class="at">state =</span> <span class="st">&#39;ME&#39;</span>) </span>
+<span id="cb62-2"><a href="VecDat.html#cb62-2" tabindex="-1"></a>schools_sf2 <span class="ot">&lt;-</span> </span>
+<span id="cb62-3"><a href="VecDat.html#cb62-3" tabindex="-1"></a>  me_sc <span class="sc">%&gt;%</span></span>
+<span id="cb62-4"><a href="VecDat.html#cb62-4" tabindex="-1"></a>      <span class="fu">st_crop</span>(aoi_sf2)</span>
+<span id="cb62-5"><a href="VecDat.html#cb62-5" tabindex="-1"></a>schools_sf2</span></code></pre></div>
 <pre><code>## Simple feature collection with 3 features and 1 field
 ## Geometry type: MULTIPOLYGON
 ## Dimension:     XY
@@ -1007,14 +978,14 @@ Almost every square bit of the US is assigned to a school district, and the rura
 ## 2 School Administrative District 51 MULTIPOLYGON (((-70.21242 4...
 ## 3           Regional School Unit 05 MULTIPOLYGON (((-70.21242 4...</code></pre>
 <p>Three different school districts—note, not necessary the actual school facilities—are found in the landscape around Unity Environmental University:</p>
-<div class="sourceCode" id="cb68"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb68-1"><a href="VecDat.html#cb68-1" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>(<span class="dv">14</span>) <span class="sc">+</span></span>
-<span id="cb68-2"><a href="VecDat.html#cb68-2" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> schools_sf2, <span class="at">fill =</span> <span class="st">&#39;lightblue&#39;</span>, <span class="at">color =</span> <span class="st">&#39;darkblue&#39;</span>) <span class="sc">+</span> </span>
-<span id="cb68-3"><a href="VecDat.html#cb68-3" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf2, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">color =</span> <span class="st">&#39;darkred&#39;</span>, <span class="at">lwd =</span><span class="dv">1</span>)<span class="sc">+</span></span>
-<span id="cb68-4"><a href="VecDat.html#cb68-4" tabindex="-1"></a>  <span class="fu">geom_sf_text</span>(<span class="at">data =</span> schools_sf2 <span class="sc">%&gt;%</span></span>
-<span id="cb68-5"><a href="VecDat.html#cb68-5" tabindex="-1"></a>               <span class="co"># this little trick throws a line break into spaces</span></span>
-<span id="cb68-6"><a href="VecDat.html#cb68-6" tabindex="-1"></a>                 <span class="fu">mutate</span>(<span class="at">NAME =</span> <span class="fu">str_replace_all</span>(NAME, <span class="st">&#39; &#39;</span>, <span class="st">&#39;</span><span class="sc">\n</span><span class="st">&#39;</span>)), </span>
-<span id="cb68-7"><a href="VecDat.html#cb68-7" tabindex="-1"></a>               <span class="fu">aes</span>(<span class="at">label =</span> NAME)) <span class="sc">+</span></span>
-<span id="cb68-8"><a href="VecDat.html#cb68-8" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">3857</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="VecDat.html#cb64-1" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>(<span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb64-2"><a href="VecDat.html#cb64-2" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> schools_sf2, <span class="at">fill =</span> <span class="st">&#39;lightblue&#39;</span>, <span class="at">color =</span> <span class="st">&#39;darkblue&#39;</span>) <span class="sc">+</span> </span>
+<span id="cb64-3"><a href="VecDat.html#cb64-3" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf2, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">color =</span> <span class="st">&#39;darkred&#39;</span>, <span class="at">lwd =</span><span class="dv">1</span>)<span class="sc">+</span></span>
+<span id="cb64-4"><a href="VecDat.html#cb64-4" tabindex="-1"></a>  <span class="fu">geom_sf_text</span>(<span class="at">data =</span> schools_sf2 <span class="sc">%&gt;%</span></span>
+<span id="cb64-5"><a href="VecDat.html#cb64-5" tabindex="-1"></a>               <span class="co"># this little trick throws a line break into spaces</span></span>
+<span id="cb64-6"><a href="VecDat.html#cb64-6" tabindex="-1"></a>                 <span class="fu">mutate</span>(<span class="at">NAME =</span> <span class="fu">str_replace_all</span>(NAME, <span class="st">&#39; &#39;</span>, <span class="st">&#39;</span><span class="sc">\n</span><span class="st">&#39;</span>)), </span>
+<span id="cb64-7"><a href="VecDat.html#cb64-7" tabindex="-1"></a>               <span class="fu">aes</span>(<span class="at">label =</span> NAME)) <span class="sc">+</span></span>
+<span id="cb64-8"><a href="VecDat.html#cb64-8" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">3857</span>)</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:unnamed-chunk-27"></span>
 <img src="02-VectorData_files/figure-html/unnamed-chunk-27-1.png" alt="Three school districts within the original AOI (red square)." width="672" />
 <p class="caption">

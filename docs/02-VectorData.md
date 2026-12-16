@@ -18,47 +18,6 @@ Lots more information about PAD-US, including links to the  definitions of vario
 ```
 
 
-```
-## Reading layer `ua5k' from data source 
-##   `C:\Users\devan\GitHubLocal\SNRM610CourseProject\data\CourseProject.gpkg' 
-##   using driver `GPKG'
-## Simple feature collection with 0 features and 12 fields
-## Bounding box:  xmin: NA ymin: NA xmax: NA ymax: NA
-## Geodetic CRS:  NAD83
-```
-
-```
-## Reading layer `ua10k' from data source 
-##   `C:\Users\devan\GitHubLocal\SNRM610CourseProject\data\CourseProject.gpkg' 
-##   using driver `GPKG'
-## Simple feature collection with 2 features and 12 fields
-## Geometry type: MULTIPOLYGON
-## Dimension:     XY
-## Bounding box:  xmin: -70.54022 ymin: 43.41557 xmax: -70.04373 ymax: 44.15171
-## Geodetic CRS:  NAD83
-```
-
-```
-## Reading layer `places' from data source 
-##   `C:\Users\devan\GitHubLocal\SNRM610CourseProject\data\CourseProject.gpkg' 
-##   using driver `GPKG'
-## Simple feature collection with 1 feature and 16 fields
-## Geometry type: POLYGON
-## Dimension:     XY
-## Bounding box:  xmin: -70.32882 ymin: 43.86607 xmax: -70.3003 ymax: 43.90848
-## Geodetic CRS:  NAD83
-```
-
-```
-## Reading layer `schools' from data source 
-##   `C:\Users\devan\GitHubLocal\SNRM610CourseProject\data\CourseProject.gpkg' 
-##   using driver `GPKG'
-## Simple feature collection with 3 features and 14 fields
-## Geometry type: MULTIPOLYGON
-## Dimension:     XY
-## Bounding box:  xmin: -70.30236 ymin: 43.87323 xmax: -70.21242 ymax: 43.93805
-## Geodetic CRS:  NAD83
-```
 
 
 ``` r
