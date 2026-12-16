@@ -46,7 +46,7 @@ knitr::include_graphics('./figures/ThreeLandscapes.png')
 To create an AOI from a single point, one can either begin with known coordinates or use the *osmdata* package [@padgham2017].
 The example course project focuses on Unity Environmental University, and starts with coordinates found on Google Maps (Fig. \@ref(fig:UnityGoogleMaps)). 
 
-```{r UnityGoogleMaps, echo=FALSE, out.width="75%", fig.cap="After right-clicking on the pin--or in this case, very near it--Google Maps gives the coordinates in WGS 84 format (EPSG:4326)."}
+```{r UnityGoogleMaps, echo=FALSE, out.width="75%", fig.cap="After right-clicking on the pin--or in this case, very near it--Google Maps gives the coordinates in WGS 84 format (EPSG:4326). Note that Google Maps reports latitude, longitude and the script below requires longitude, latitude."}
 knitr::include_graphics('./figures/UnityGoogleMaps.png')
 ```
 
