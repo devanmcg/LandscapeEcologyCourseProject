@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.30)  16 DEC 2026 10:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.30)  16 DEC 2026 11:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -698,7 +698,7 @@ Chapter 1.
 [11
 
 ]
-<./figures/ThreeLandscapes.png, id=175, 702.625pt x 1468.48625pt>
+<./figures/ThreeLandscapes.png, id=176, 702.625pt x 1468.48625pt>
 File: ./figures/ThreeLandscapes.png Graphic file (type png)
 <use ./figures/ThreeLandscapes.png>
 Package pdftex.def Info: ./figures/ThreeLandscapes.png  used on input line 410.
@@ -710,7 +710,7 @@ LaTeX Warning: Float too large for page by 38.2896pt on input line 415.
 [12
 
 ] [13 <./figures/ThreeLandscapes.png>]
-<./figures/UnityGoogleMaps.png, id=190, 787.22679pt x 566.115pt>
+<./figures/UnityGoogleMaps.png, id=191, 787.22679pt x 566.115pt>
 File: ./figures/UnityGoogleMaps.png Graphic file (type png)
 <use ./figures/UnityGoogleMaps.png>
 Package pdftex.def Info: ./figures/UnityGoogleMaps.png  used on input line 424.
@@ -722,7 +722,7 @@ Underfull \vbox (badness 4981) has occurred while \output is active []
 [14
 
  <./figures/UnityGoogleMaps.png>] [15] [16] [17]
-<01-AdoptALandscape_files/figure-latex/unnamed-chunk-11-1.pdf, id=282, 469.755p
+<01-AdoptALandscape_files/figure-latex/unnamed-chunk-11-1.pdf, id=283, 469.755p
 t x 325.215pt>
 File: 01-AdoptALandscape_files/figure-latex/unnamed-chunk-11-1.pdf Graphic file
  (type pdf)
@@ -733,12 +733,12 @@ Package pdftex.def Info: 01-AdoptALandscape_files/figure-latex/unnamed-chunk-11
 [18
 
  <./01-AdoptALandscape_files/figure-latex/unnamed-chunk-11-1.pdf>]
-<./figures/UnityOSM.png, id=312, 229.28517pt x 325.215pt>
+<./figures/UnityOSM.png, id=313, 229.28517pt x 325.215pt>
 File: ./figures/UnityOSM.png Graphic file (type png)
 <use ./figures/UnityOSM.png>
 Package pdftex.def Info: ./figures/UnityOSM.png  used on input line 770.
 (pdftex.def)             Requested size: 399.21791pt x 566.25163pt.
-<./figures/UnityAOI.png, id=314, 234.8775pt x 255.52608pt>
+<./figures/UnityAOI.png, id=315, 234.8775pt x 255.52608pt>
 File: ./figures/UnityAOI.png Graphic file (type png)
 <use ./figures/UnityAOI.png>
 Package pdftex.def Info: ./figures/UnityAOI.png  used on input line 788.
@@ -758,7 +758,7 @@ Overfull \hbox (48.45457pt too wide) in paragraph at lines 876--901
  [][] 
  []
 
-<02-VectorData_files/figure-latex/unnamed-chunk-4-1.pdf, id=359, 469.755pt x 32
+<02-VectorData_files/figure-latex/unnamed-chunk-4-1.pdf, id=360, 469.755pt x 32
 5.215pt>
 File: 02-VectorData_files/figure-latex/unnamed-chunk-4-1.pdf Graphic file (type
  pdf)
@@ -772,7 +772,7 @@ Underfull \vbox (badness 3219) has occurred while \output is active []
 [24
 
 ]
-<./figures/UnityPADUS.png, id=399, 389.74179pt x 380.70804pt>
+<./figures/UnityPADUS.png, id=400, 389.74179pt x 380.70804pt>
 File: ./figures/UnityPADUS.png Graphic file (type png)
 <use ./figures/UnityPADUS.png>
 Package pdftex.def Info: ./figures/UnityPADUS.png  used on input line 936.
@@ -781,7 +781,7 @@ Package pdftex.def Info: ./figures/UnityPADUS.png  used on input line 936.
 UnityPADUS.png>] [27
 
 ]
-<02-VectorData_files/figure-latex/PownalTractsMap-1.pdf, id=442, 469.755pt x 32
+<02-VectorData_files/figure-latex/PownalTractsMap-1.pdf, id=443, 469.755pt x 32
 5.215pt>
 File: 02-VectorData_files/figure-latex/PownalTractsMap-1.pdf Graphic file (type
  pdf)
@@ -800,7 +800,7 @@ cipal\TS1/lmtt/m/n/10 '[]\T1/lmtt/m/n/10 )) []\T1/lmtt/b/n/10 %>%[] []\T1/lmtt/
 m/it/10 # shorten label for clarity[] 
  []
 
-<02-VectorData_files/figure-latex/unnamed-chunk-8-1.pdf, id=457, 469.755pt x 32
+<02-VectorData_files/figure-latex/unnamed-chunk-8-1.pdf, id=458, 469.755pt x 32
 5.215pt>
 File: 02-VectorData_files/figure-latex/unnamed-chunk-8-1.pdf Graphic file (type
  pdf)
@@ -813,14 +813,14 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 [29 <./02-VectorData_files/figure-latex/PownalTractsMap-1.pdf>] [30 <./02-Vecto
 rData_files/figure-latex/unnamed-chunk-8-1.pdf>]
-<02-VectorData_files/figure-latex/RRCT-1.pdf, id=494, 469.755pt x 325.215pt>
+<02-VectorData_files/figure-latex/RRCT-1.pdf, id=495, 469.755pt x 325.215pt>
 File: 02-VectorData_files/figure-latex/RRCT-1.pdf Graphic file (type pdf)
 <use 02-VectorData_files/figure-latex/RRCT-1.pdf>
 Package pdftex.def Info: 02-VectorData_files/figure-latex/RRCT-1.pdf  used on i
 nput line 1137.
 (pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
 [31 <./02-VectorData_files/figure-latex/RRCT-1.pdf>] [32]
-<02-VectorData_files/figure-latex/dissolvedPGH-1.pdf, id=545, 469.755pt x 325.2
+<02-VectorData_files/figure-latex/dissolvedPGH-1.pdf, id=546, 469.755pt x 325.2
 15pt>
 File: 02-VectorData_files/figure-latex/dissolvedPGH-1.pdf Graphic file (type pd
 f)
@@ -834,7 +834,7 @@ Overfull \hbox (30.84326pt too wide) in paragraph at lines 1326--1345
  []
 
 [34]
-<./figures/UMaineProperty.png, id=596, 353.32pt x 698.61pt>
+<./figures/UMaineProperty.png, id=597, 353.32pt x 698.61pt>
 File: ./figures/UMaineProperty.png Graphic file (type png)
 <use ./figures/UMaineProperty.png>
 Package pdftex.def Info: ./figures/UMaineProperty.png  used on input line 1383.
@@ -846,7 +846,7 @@ LaTeX Warning: Float too large for page by 8.6582pt on input line 1384.
 [35] [36 <./figures/UMaineProperty.png>] [37
 
 ]
-<02-VectorData_files/figure-latex/unnamed-chunk-21-1.pdf, id=633, 469.755pt x 3
+<02-VectorData_files/figure-latex/unnamed-chunk-21-1.pdf, id=632, 469.755pt x 3
 25.215pt>
 File: 02-VectorData_files/figure-latex/unnamed-chunk-21-1.pdf Graphic file (typ
 e pdf)
@@ -858,7 +858,7 @@ f  used on input line 1482.
 Underfull \vbox (badness 1360) has occurred while \output is active []
 
 [38 <./02-VectorData_files/figure-latex/unnamed-chunk-21-1.pdf>]
-<02-VectorData_files/figure-latex/unnamed-chunk-24-1.pdf, id=655, 469.755pt x 3
+<02-VectorData_files/figure-latex/unnamed-chunk-24-1.pdf, id=654, 469.755pt x 3
 25.215pt>
 File: 02-VectorData_files/figure-latex/unnamed-chunk-24-1.pdf Graphic file (typ
 e pdf)
@@ -867,7 +867,7 @@ Package pdftex.def Info: 02-VectorData_files/figure-latex/unnamed-chunk-24-1.pd
 f  used on input line 1529.
 (pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
 [39] [40 <./02-VectorData_files/figure-latex/unnamed-chunk-24-1.pdf>]
-<02-VectorData_files/figure-latex/unnamed-chunk-27-1.pdf, id=686, 469.755pt x 3
+<02-VectorData_files/figure-latex/unnamed-chunk-27-1.pdf, id=685, 469.755pt x 3
 25.215pt>
 File: 02-VectorData_files/figure-latex/unnamed-chunk-27-1.pdf Graphic file (typ
 e pdf)
@@ -880,21 +880,21 @@ f  used on input line 1575.
 ]
 Chapter 3.
 [43]
-<03-RasterData_files/figure-latex/lcaoiplot-1.pdf, id=722, 469.755pt x 325.215p
+<03-RasterData_files/figure-latex/lcaoiplot-1.pdf, id=720, 469.755pt x 325.215p
 t>
 File: 03-RasterData_files/figure-latex/lcaoiplot-1.pdf Graphic file (type pdf)
 <use 03-RasterData_files/figure-latex/lcaoiplot-1.pdf>
 Package pdftex.def Info: 03-RasterData_files/figure-latex/lcaoiplot-1.pdf  used
  on input line 1631.
 (pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
-<03-RasterData_files/figure-latex/lcaoigg-1.pdf, id=724, 469.755pt x 325.215pt>
+<03-RasterData_files/figure-latex/lcaoigg-1.pdf, id=722, 469.755pt x 325.215pt>
 
 File: 03-RasterData_files/figure-latex/lcaoigg-1.pdf Graphic file (type pdf)
 <use 03-RasterData_files/figure-latex/lcaoigg-1.pdf>
 Package pdftex.def Info: 03-RasterData_files/figure-latex/lcaoigg-1.pdf  used o
 n input line 1649.
 (pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
-<03-RasterData_files/figure-latex/lcaoivec-1.pdf, id=726, 469.755pt x 325.215pt
+<03-RasterData_files/figure-latex/lcaoivec-1.pdf, id=724, 469.755pt x 325.215pt
 >
 File: 03-RasterData_files/figure-latex/lcaoivec-1.pdf Graphic file (type pdf)
 <use 03-RasterData_files/figure-latex/lcaoivec-1.pdf>
@@ -909,7 +909,7 @@ aoivec-1.pdf>]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 [48]
-<03-RasterData_files/figure-latex/PinelandLC-1.pdf, id=816, 469.755pt x 325.215
+<03-RasterData_files/figure-latex/PinelandLC-1.pdf, id=813, 469.755pt x 325.215
 pt>
 File: 03-RasterData_files/figure-latex/PinelandLC-1.pdf Graphic file (type pdf)
 
@@ -922,7 +922,7 @@ Underfull \vbox (badness 1845) detected at line 1875
  []
 
 [50]
-<03-RasterData_files/figure-latex/unnamed-chunk-5-1.pdf, id=882, 469.755pt x 32
+<03-RasterData_files/figure-latex/unnamed-chunk-5-1.pdf, id=879, 469.755pt x 32
 5.215pt>
 File: 03-RasterData_files/figure-latex/unnamed-chunk-5-1.pdf Graphic file (type
  pdf)
@@ -931,7 +931,7 @@ Package pdftex.def Info: 03-RasterData_files/figure-latex/unnamed-chunk-5-1.pdf
   used on input line 1879.
 (pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
 [51 <./03-RasterData_files/figure-latex/unnamed-chunk-5-1.pdf>]
-<03-RasterData_files/figure-latex/PropBarGraph-1.pdf, id=918, 433.62pt x 289.08
+<03-RasterData_files/figure-latex/PropBarGraph-1.pdf, id=915, 433.62pt x 289.08
 pt>
 File: 03-RasterData_files/figure-latex/PropBarGraph-1.pdf Graphic file (type pd
 f)
@@ -942,7 +942,7 @@ sed on input line 1942.
 [52] [53 <./03-RasterData_files/figure-latex/PropBarGraph-1.pdf>] [54
 
 ] [55]
-<03-RasterData_files/figure-latex/unnamed-chunk-12-1.pdf, id=1020, 469.755pt x 
+<03-RasterData_files/figure-latex/unnamed-chunk-12-1.pdf, id=1017, 469.755pt x 
 325.215pt>
 File: 03-RasterData_files/figure-latex/unnamed-chunk-12-1.pdf Graphic file (typ
 e pdf)
@@ -954,7 +954,7 @@ f  used on input line 2094.
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 [56] [57 <./03-RasterData_files/figure-latex/unnamed-chunk-12-1.pdf>]
-<03-RasterData_files/figure-latex/CatLandClassesGG-1.pdf, id=1088, 433.62pt x 2
+<03-RasterData_files/figure-latex/CatLandClassesGG-1.pdf, id=1085, 433.62pt x 2
 52.945pt>
 File: 03-RasterData_files/figure-latex/CatLandClassesGG-1.pdf Graphic file (typ
 e pdf)
@@ -968,7 +968,7 @@ Overfull \hbox (107.25821pt too wide) in paragraph at lines 2165--2182
  []
 
 [58 <./03-RasterData_files/figure-latex/CatLandClassesGG-1.pdf>]
-<03-RasterData_files/figure-latex/NDVItypes-1.pdf, id=1118, 578.16pt x 216.81pt
+<03-RasterData_files/figure-latex/NDVItypes-1.pdf, id=1115, 578.16pt x 216.81pt
 >
 File: 03-RasterData_files/figure-latex/NDVItypes-1.pdf Graphic file (type pdf)
 <use 03-RasterData_files/figure-latex/NDVItypes-1.pdf>
@@ -990,7 +990,7 @@ Chapter 6.
 [65] [66
 
 ]
-<./figures/neighborness.png, id=1200, 611.28375pt x 388.45125pt>
+<./figures/neighborness.png, id=1197, 611.28375pt x 388.45125pt>
 File: ./figures/neighborness.png Graphic file (type png)
 <use ./figures/neighborness.png>
 Package pdftex.def Info: ./figures/neighborness.png  used on input line 2334.
@@ -1014,7 +1014,7 @@ Overfull \hbox (146.49469pt too wide) in paragraph at lines 2894--2927
 [75] [76] [77
 
 ]
-<06-LandscapeMetrics_files/figure-latex/unnamed-chunk-23-1.pdf, id=1357, 469.75
+<06-LandscapeMetrics_files/figure-latex/unnamed-chunk-23-1.pdf, id=1354, 469.75
 5pt x 252.945pt>
 File: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-23-1.pdf Graphic fil
 e (type pdf)
@@ -1026,7 +1026,7 @@ Package pdftex.def Info: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-2
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 [78]
-<06-LandscapeMetrics_files/figure-latex/ViewPatches-1.pdf, id=1380, 469.755pt x
+<06-LandscapeMetrics_files/figure-latex/ViewPatches-1.pdf, id=1377, 469.755pt x
  325.215pt>
 File: 06-LandscapeMetrics_files/figure-latex/ViewPatches-1.pdf Graphic file (ty
 pe pdf)
@@ -1048,7 +1048,7 @@ Underfull \vbox (badness 1107) detected at line 3300
  []
 
 [83]
-<06-LandscapeMetrics_files/figure-latex/unnamed-chunk-27-1.pdf, id=1510, 469.75
+<06-LandscapeMetrics_files/figure-latex/unnamed-chunk-27-1.pdf, id=1507, 469.75
 5pt x 325.215pt>
 File: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-27-1.pdf Graphic fil
 e (type pdf)
@@ -1056,7 +1056,7 @@ e (type pdf)
 Package pdftex.def Info: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-2
 7-1.pdf  used on input line 3302.
 (pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
-<06-LandscapeMetrics_files/figure-latex/unnamed-chunk-28-1.pdf, id=1512, 469.75
+<06-LandscapeMetrics_files/figure-latex/unnamed-chunk-28-1.pdf, id=1509, 469.75
 5pt x 325.215pt>
 File: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-28-1.pdf Graphic fil
 e (type pdf)
@@ -1069,7 +1069,7 @@ Underfull \vbox (badness 1127) has occurred while \output is active []
 
 [84 <./06-LandscapeMetrics_files/figure-latex/unnamed-chunk-27-1.pdf>] [85 <./0
 6-LandscapeMetrics_files/figure-latex/unnamed-chunk-28-1.pdf>]
-<06-LandscapeMetrics_files/figure-latex/unnamed-chunk-29-1.pdf, id=1572, 469.75
+<06-LandscapeMetrics_files/figure-latex/unnamed-chunk-29-1.pdf, id=1569, 469.75
 5pt x 325.215pt>
 File: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-29-1.pdf Graphic fil
 e (type pdf)
@@ -1077,7 +1077,7 @@ e (type pdf)
 Package pdftex.def Info: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-2
 9-1.pdf  used on input line 3378.
 (pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
-<06-LandscapeMetrics_files/figure-latex/unnamed-chunk-30-1.pdf, id=1574, 469.75
+<06-LandscapeMetrics_files/figure-latex/unnamed-chunk-30-1.pdf, id=1571, 469.75
 5pt x 325.215pt>
 File: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-30-1.pdf Graphic fil
 e (type pdf)
@@ -1087,7 +1087,7 @@ Package pdftex.def Info: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-3
 (pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
 [86 <./06-LandscapeMetrics_files/figure-latex/unnamed-chunk-29-1.pdf>] [87 <./0
 6-LandscapeMetrics_files/figure-latex/unnamed-chunk-30-1.pdf>]
-<06-LandscapeMetrics_files/figure-latex/unnamed-chunk-31-1.pdf, id=1612, 469.75
+<06-LandscapeMetrics_files/figure-latex/unnamed-chunk-31-1.pdf, id=1609, 469.75
 5pt x 325.215pt>
 File: 06-LandscapeMetrics_files/figure-latex/unnamed-chunk-31-1.pdf Graphic fil
 e (type pdf)
@@ -1103,7 +1103,7 @@ Chapter 7.
 
 ]
 Chapter 8.
-[93] [94] (CourseProjectHandbook.aux)
+[93] (CourseProjectHandbook.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -1116,10 +1116,10 @@ LaTeX Warning: There were multiply-defined labels.
 
  ) 
 Here is how much of TeX's memory you used:
- 16421 strings out of 467871
- 270540 string characters out of 5418375
- 712545 words of memory out of 5000000
- 43865 multiletter control sequences out of 15000+600000
+ 16414 strings out of 467871
+ 270438 string characters out of 5418375
+ 712442 words of memory out of 5000000
+ 43862 multiletter control sequences out of 15000+600000
  719852 words of font info for 184 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  69i,8n,79p,1212b,706s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1140,9 +1140,9 @@ rs/devan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Use
 rs/devan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Use
 rs/devan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb><C:/User
 s/devan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtti10.pfb>
-Output written on CourseProjectHandbook.pdf (94 pages, 3897007 bytes).
+Output written on CourseProjectHandbook.pdf (93 pages, 3895038 bytes).
 PDF statistics:
- 2033 PDF objects out of 2073 (max. 8388607)
- 1014 named destinations out of 1200 (max. 500000)
+ 2022 PDF objects out of 2073 (max. 8388607)
+ 1010 named destinations out of 1200 (max. 500000)
  51553 words of extra memory for PDF output out of 51595 (max. 10000000)
 

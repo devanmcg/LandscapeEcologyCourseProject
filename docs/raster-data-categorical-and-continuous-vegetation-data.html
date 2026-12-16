@@ -275,7 +275,7 @@ While continuous data can be categorized—<em>e.g.</em> Low, Medium, High—con
 <h2><span class="header-section-number">3.1</span> Categorical land cover data<a href="raster-data-categorical-and-continuous-vegetation-data.html#categorical-land-cover-data" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>A common type of categorical raster data in landscape ecology is land cover classification.
 While there are numerous criteria and sources for land cover classifications, this example uses the <a href="https://www.usgs.gov/centers/eros/science/annual-national-land-cover-database">USGS National Land Cover Database</a> for the conterminous US.</p>
-<p>Land cover classifications from the National Land Cover Database can be retrieved with the <code>get_nlcd</code> function from the <em>FedData</em> package (<span class="citation">Bocinsky (<a href="#ref-bocinsky2025">2025</a>)</span>), which takes the AOI and returns a cropped <code>SpatRaster</code> object.
+<p>Land cover classifications from the National Land Cover Database can be retrieved with the <code>get_nlcd</code> function from the <em>FedData</em> package @[bocinsky2025], which takes the AOI and returns a cropped <code>SpatRaster</code> object.
 <code>SpatRaster</code> is the native format of the <em>terra</em> package, which is a good option for working with rasterized data in <strong>R</strong>.</p>
 <div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb66-1" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(FedData, terra)   </span>
 <span id="cb66-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb66-2" tabindex="-1"></a><span class="co"># fetch cropped raster</span></span>
@@ -660,7 +660,7 @@ For analysis, these raw data are often used to calculate an index that represent
 There is a <a href="https://awesome-spectral-indices.github.io/awesome-spectral-indices/indices/">vast array of spectral indices</a> out there; purely for an example, this script uses the popular Normalized Differenced Vegetation Index (NDVI), which was mentioned in the readings.</p>
 <p>Recall also from the course readings that there are several options for remotely-sensed imagery available; again, purely for example purposes (and to be consistent with the resolution of data used above), this script uses data from <a href="https://science.nasa.gov/mission/landsat/">NASA’s Landsat program</a>.</p>
 <p>And finally, there are many ways to access remotely-sensed imagery, each with advantages and disadvantages that tend to become more or less important depending on the quirks of a specific project.
-The script here uses the <em>rsi</em> package (<span class="citation">Mahoney</span>), which allows one to both (1) pull raw imagery from freely-available <a href="https://stacspec.org/en">SpatioTemporal Asset Catalogs</a> and (2) calculate common spectral indices.</p>
+The script here uses the <em>rsi</em> package @[rsi], which allows one to both (1) pull raw imagery from freely-available <a href="https://stacspec.org/en">SpatioTemporal Asset Catalogs</a> and (2) calculate common spectral indices.</p>
 <div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-1" tabindex="-1"></a><span class="co"># Load Remote Sensing Imagery package</span></span>
 <span id="cb81-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-2" tabindex="-1"></a>  pacman<span class="sc">::</span><span class="fu">p_load</span>(rsi)</span></code></pre></div>
 <div id="fetch-landsat-multispectral-data" class="section level3 hasAnchor" number="3.2.1">
@@ -944,12 +944,6 @@ We can also conclude there doesn’t seem to be very much difference between the
 With just a few lines of <strong>R</strong> script, one can take 6963 composited pixel-level data points from the remotely-sensed data to create simple graphs.</p>
 
 </div>
-</div>
-</div>
-<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div id="refs" class="references csl-bib-body hanging-indent">
-<div id="ref-bocinsky2025" class="csl-entry">
-Bocinsky RK (2025) <a href="https://doi.org/10.32614/CRAN.package.FedData"><span>FedData</span>: Download geospatial data available from several federated data sources</a>
 </div>
 </div>
 <div class="footnotes">

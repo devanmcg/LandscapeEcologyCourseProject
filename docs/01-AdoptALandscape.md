@@ -34,7 +34,7 @@ Figure \@ref(fig:ThreeLandscapes) offers some examples of "boring" and "interest
 
 ## Create an AOI from a point 
 
-To create an AOI from a single point, one can either begin with known coordinates or use the *osmdata* package (@padgham2017).
+To create an AOI from a single point, one can either begin with known coordinates or use the *osmdata* package [@padgham2017].
 The example course project focuses on Unity Environmental University, and starts with coordinates found on Google Maps (Fig. \@ref(fig:UnityGoogleMaps)). 
 
 <div class="figure" style="text-align: center">
@@ -269,7 +269,7 @@ ggplot() + theme_bw() +
 For the most part, you will find it much easier to use QGIS to visualize vector data over a base layer---as just one example, there is a QGIS plugin called "BasemapTiles" that offers several options for base layers.
 
 But it is also possible to fetch base layer data to create more information-rich maps in **R**. 
-This section demonstrates how to fetch OpenStreetMap data as a background for the AOI with the `openmap` function from the *OpenStreetMap*^[*OpenStreetMap* requires Java to be installed on your machine. If you don't have Java installed, you'll get an error such as "`error: JAVA_HOME cannot be determined from the Registry`". If you get such an error, go install Jave from [https://java.com/en/download/manual.jsp](https://java.com/en/download/manual.jsp) and come back.] package (@fellows2025). 
+This section demonstrates how to fetch OpenStreetMap data as a background for the AOI with the `openmap` function from the *OpenStreetMap*^[*OpenStreetMap* requires Java to be installed on your machine. If you don't have Java installed, you'll get an error such as "`error: JAVA_HOME cannot be determined from the Registry`". If you get such an error, go install Jave from [https://java.com/en/download/manual.jsp](https://java.com/en/download/manual.jsp) and come back.] package [@fellows2025]. 
 
 ### Tweak coordinates for request
 

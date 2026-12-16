@@ -486,7 +486,7 @@ Even natural areas-heavy landscapes can include urban areas (towns or cities) an
 While it is possible your landscape does not have any urban areas to consider, it is worth taking a look. 
 This script demonstrates how to query US Census Bureau data for your AOI. 
 
-The *tigris* package (@walker2026) provides easy functions to import a variety of US Census Bureau geographical datasets---essentially the boundaries of administrative divisions relevant to the US Census---into your **R** environment.
+The *tigris* package @[walker2026] provides easy functions to import a variety of US Census Bureau geographical datasets---essentially the boundaries of administrative divisions relevant to the US Census---into your **R** environment.
 We'll focus on three here: 
 
 

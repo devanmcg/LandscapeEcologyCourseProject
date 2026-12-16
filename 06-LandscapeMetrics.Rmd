@@ -11,7 +11,7 @@ In addition to demonstrating various calculations, the example script emphasises
 
 ```{r eval = TRUE}
 # load this week's packages
-  pacman::p_load(tidyverse, sf, terra, tidyterra, landscapemetrics, spatialEco)
+  pacman::p_load(tidyverse, sf, terra, tidyterra, landscapemetrics)
 ```
 
 Load land cover data for the example landscape: 
@@ -403,7 +403,7 @@ When the edge margin is set to 30 m, only 125 of those 271 Mixed Forest patches 
 Increasing the edge margin to 90 m---effectively saying that a core area needs to be at least 3x farther away from the patch edge---reduces the number of Mixed Forest patches with core area to just 36. 
 
 Recall that by swapping out the `c` for a `p` one can calculate patch-level  metrics. 
-Here, we calculate the Contiguity Index that was summarized to the class level above, and we add the Shape metric, which calculates patch complexity as a perimeter-area ratio (@patton1975). 
+Here, we calculate the Contiguity Index that was summarized to the class level above, and we add the Shape metric, which calculates patch complexity as a perimeter-area ratio [@patton1975]. 
 Since we are building a table, let's run the core area calculation, as well, this time with an edge depth set to 2 pixels, or 60 m:
 
 ```{r tab.cap="First ten rows of patch-level metrics identified by unique patch ID and land cover class."}
