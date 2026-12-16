@@ -38,8 +38,8 @@ To create an AOI from a single point, one can either begin with known coordinate
 The example course project focuses on Unity Environmental University, and starts with coordinates found on Google Maps (Fig. \@ref(fig:UnityGoogleMaps)). 
 
 <div class="figure" style="text-align: center">
-<img src="./figures/UnityGoogleMaps.png" alt="After right-clicking on the pin--or in this case, very near it--Google Maps gives the coordinates in WGS 84 format (EPSG:4326)." width="75%" />
-<p class="caption">(\#fig:UnityGoogleMaps)After right-clicking on the pin--or in this case, very near it--Google Maps gives the coordinates in WGS 84 format (EPSG:4326).</p>
+<img src="./figures/UnityGoogleMaps.png" alt="After right-clicking on the pin--or in this case, very near it--Google Maps gives the coordinates in WGS 84 format (EPSG:4326). Note that Google Maps reports latitude, longitude and the script below requires longitude, latitude." width="75%" />
+<p class="caption">(\#fig:UnityGoogleMaps)After right-clicking on the pin--or in this case, very near it--Google Maps gives the coordinates in WGS 84 format (EPSG:4326). Note that Google Maps reports latitude, longitude and the script below requires longitude, latitude.</p>
 </div>
 
 As always, the first step in beginning an **R** session is to load the required packages. 

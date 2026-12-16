@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.30)  16 DEC 2026 12:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.30)  16 DEC 2026 13:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -717,7 +717,7 @@ Package pdftex.def Info: ./figures/UnityGoogleMaps.png  used on input line 424.
 
 (pdftex.def)             Requested size: 332.68385pt x 239.23517pt.
 
-Underfull \vbox (badness 4981) has occurred while \output is active []
+Underfull \vbox (badness 2503) has occurred while \output is active []
 
 [14
 
@@ -1118,7 +1118,7 @@ LaTeX Warning: There were multiply-defined labels.
 Here is how much of TeX's memory you used:
  16414 strings out of 467871
  270483 string characters out of 5418375
- 712436 words of memory out of 5000000
+ 712537 words of memory out of 5000000
  43862 multiletter control sequences out of 15000+600000
  719852 words of font info for 184 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -1140,7 +1140,7 @@ rs/devan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Use
 rs/devan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Use
 rs/devan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb><C:/User
 s/devan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtti10.pfb>
-Output written on CourseProjectHandbook.pdf (93 pages, 3895046 bytes).
+Output written on CourseProjectHandbook.pdf (93 pages, 3895118 bytes).
 PDF statistics:
  2022 PDF objects out of 2073 (max. 8388607)
  1010 named destinations out of 1200 (max. 500000)
