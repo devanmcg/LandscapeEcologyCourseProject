@@ -158,7 +158,7 @@ div.csl-indent {
       <nav role="navigation">
 
 <ul class="summary">
-<li><a href="./">SNRM 610 Landscape Ecology</a></li>
+<li><a href="./">Landscape Ecology</a></li>
 
 <li class="divider"></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introduction to the Course Project</a>
@@ -292,7 +292,7 @@ Figure 1.1: Three Midwestern landscapes with variable potential for analysis in 
 </div>
 <div id="create-an-aoi-from-a-point" class="section level2 hasAnchor" number="1.2">
 <h2><span class="header-section-number">1.2</span> Create an AOI from a point<a href="AaL.html#create-an-aoi-from-a-point" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>To create an AOI from a single point, one can either begin with known coordinates or use the <em>osmdata</em> package.
+<p>To create an AOI from a single point, one can either begin with known coordinates or use the <em>osmdata</em> package (<span class="citation">Mark Padgham et al. (<a href="#ref-padgham2017">2017</a>)</span>).
 The example course project focuses on Unity Environmental University, and starts with coordinates found on Google Maps (Fig. <a href="AaL.html#fig:UnityGoogleMaps">1.2</a>).</p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:UnityGoogleMaps"></span>
 <img src="figures/UnityGoogleMaps.png" alt="After right-clicking on the pin--or in this case, very near it--Google Maps gives the coordinates in WGS 84 format (EPSG:4326)." width="75%" />
@@ -486,7 +486,7 @@ Figure 1.3: The square AOI as it appears when plotted.
 </div>
 <p>For the most part, you will find it much easier to use QGIS to visualize vector data over a base layer—as just one example, there is a QGIS plugin called “BasemapTiles” that offers several options for base layers.</p>
 <p>But it is also possible to fetch base layer data to create more information-rich maps in <strong>R</strong>.
-This section demonstrates how to fetch OpenStreetMap data as a background for the AOI using <code>OpenStreetMap::openmap</code><a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a>.</p>
+This section demonstrates how to fetch OpenStreetMap data as a background for the AOI with the <code>openmap</code> function from the <em>OpenStreetMap</em><a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a> package (<span class="citation">Fellows and Stotz (<a href="#ref-fellows2025">2025</a>)</span>).</p>
 <div id="tweak-coordinates-for-request" class="section level3 hasAnchor" number="1.3.1">
 <h3><span class="header-section-number">1.3.1</span> Tweak coordinates for request<a href="AaL.html#tweak-coordinates-for-request" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Purely for aesthetic reasons, let’s first put a buffer around the AOI so we can see better where it sits on the map—and what it excludes from the landscape.
@@ -559,6 +559,15 @@ If this is the case, consider increasing the spatial extent, scooting your AOI a
 </div>
 </div>
 </div>
+<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-fellows2025" class="csl-entry">
+Fellows I, Stotz J-P (2025) <a href="https://doi.org/10.32614/CRAN.package.OpenStreetMap"><span>OpenStreetMap</span>: Access to open street map raster images</a>
+</div>
+<div id="ref-padgham2017" class="csl-entry">
+Mark Padgham, Bob Rudis, Robin Lovelace, Maëlle Salmon (2017) Osmdata. Journal of Open Source Software 2:305. <a href="https://doi.org/10.21105/joss.00305">https://doi.org/10.21105/joss.00305</a>
+</div>
+</div>
 <div class="footnotes">
 <hr />
 <ol start="1">
@@ -613,7 +622,7 @@ gitbook.start({
     "link": null,
     "text": null
   },
-  "download": ["SNRM610CourseProject.pdf", "SNRM610CourseProject.epub"],
+  "download": ["CourseProjectHandbook.pdf", "CourseProjectHandbook.epub"],
   "search": {
     "engine": "fuse",
     "options": null

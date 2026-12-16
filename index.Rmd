@@ -1,17 +1,11 @@
 --- 
 title: "Landscape Ecology Course Project Handbook"
-subtitle: "Script and worked examples of weekly assignments for the SNRM 610 course project"
+subtitle: "Script and worked examples of weekly assignments for the course project"
 date: "Last compiled: `r Sys.Date()`"
 site: bookdown::bookdown_site
-output: 
-  bookdown::gitbook:
-    config:
-      toc:
-        collapse: section
-        scroll_highlight: true
 documentclass: book
+# output: # see _output.yml
 bibliography: [resources.bib, packages.bib]
-biblio-style: apalike
 link-citations: yes
 suppress-bibliography: false
 ---
@@ -127,11 +121,11 @@ You might have issues with specific dependencies or software version mis-matches
 The **R** script for the worked examples is written in `tidy` format, generally following the [tidyverse style guide](https://style.tidyverse.org/). 
 This means a heavy reliance on
 
-* Data wrangling with `dplyr` verbs and those of other standard `tidyverse` packages
+* Data wrangling with `dplyr` verbs and those of other standard `tidyverse` packages (@wickham2019)
 * `ggplot2` for visualization
 * [Pipes](https://style.tidyverse.org/pipes.html)! These continue to use the `%>%` operator and occassionally the `.` convention, which is not supported by the more modern `|>` pipe operator; alter pipe operators at your own risk. $\dagger$
-* The [simple features (`sf`)](https://r-spatial.github.io/sf/) package for geospatial data in vector format
-* Raster data are handled with [`terra`](https://rspatial.github.io/terra/index.html) supported by [`tidyterra`](https://dieghernan.github.io/tidyterra/)
+* The [simple features (`sf`)](https://r-spatial.github.io/sf/) (@pebesma2018) package for geospatial data in vector format
+* Raster data are handled with [`terra`](https://rspatial.github.io/terra/index.html) (@hijmans2026) supported by [`tidyterra`](https://dieghernan.github.io/tidyterra/) (@hernangomez2023)
 
 If you already do a lot of work in **R** and have your own preferences---*e.g.* `stars` vs `terra`---you are certainly not required to write your code as above or use these specific packages.
 But for those less familiar with **R**, the script provided will require only minimal modification for you to complete the tasks required for weekly assignments and the course project.

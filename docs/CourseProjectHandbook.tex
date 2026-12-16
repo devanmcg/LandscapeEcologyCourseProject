@@ -102,11 +102,42 @@
 % Set default figure placement to htbp
 \def\fps@figure{htbp}
 \makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\usepackage[]{natbib}
-\bibliographystyle{apalike}
 \usepackage{booktabs}
 \usepackage{amsthm}
 \makeatletter
@@ -146,9 +177,9 @@
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Script and worked examples of weekly assignments for the SNRM 610 course project}
+\subtitle{Script and worked examples of weekly assignments for the course project}
 \author{}
-\date{\vspace{-2.5em}Last compiled: 2026-12-15}
+\date{\vspace{-2.5em}Last compiled: 2026-12-16}
 
 \begin{document}
 \maketitle
@@ -279,15 +310,15 @@ This means a heavy reliance on
 \begin{itemize}
 \tightlist
 \item
-  Data wrangling with \texttt{dplyr} verbs and those of other standard \texttt{tidyverse} packages
+  Data wrangling with \texttt{dplyr} verbs and those of other standard \texttt{tidyverse} packages (Wickham et al. (\citeproc{ref-wickham2019}{2019}))
 \item
   \texttt{ggplot2} for visualization
 \item
   \href{https://style.tidyverse.org/pipes.html}{Pipes}! These continue to use the \texttt{\%\textgreater{}\%} operator and occassionally the \texttt{.} convention, which is not supported by the more modern \texttt{\textbar{}\textgreater{}} pipe operator; alter pipe operators at your own risk. \(\dagger\)
 \item
-  The \href{https://r-spatial.github.io/sf/}{simple features (\texttt{sf})} package for geospatial data in vector format
+  The \href{https://r-spatial.github.io/sf/}{simple features (\texttt{sf})} (Pebesma (\citeproc{ref-pebesma2018}{2018})) package for geospatial data in vector format
 \item
-  Raster data are handled with \href{https://rspatial.github.io/terra/index.html}{\texttt{terra}} supported by \href{https://dieghernan.github.io/tidyterra/}{\texttt{tidyterra}}
+  Raster data are handled with \href{https://rspatial.github.io/terra/index.html}{\texttt{terra}} (Hijmans et al. (\citeproc{ref-hijmans2026}{2026})) supported by \href{https://dieghernan.github.io/tidyterra/}{\texttt{tidyterra}} (Hernangómez (\citeproc{ref-hernangomez2023}{2023}))
 \end{itemize}
 
 If you already do a lot of work in \textbf{R} and have your own preferences---\emph{e.g.} \texttt{stars} vs \texttt{terra}---you are certainly not required to write your code as above or use these specific packages.
@@ -385,7 +416,7 @@ Figure \ref{fig:ThreeLandscapes} offers some examples of ``boring'' and ``intere
 
 \section{Create an AOI from a point}\label{create-an-aoi-from-a-point}
 
-To create an AOI from a single point, one can either begin with known coordinates or use the \emph{osmdata} package.
+To create an AOI from a single point, one can either begin with known coordinates or use the \emph{osmdata} package (Mark Padgham et al. (\citeproc{ref-padgham2017}{2017})).
 The example course project focuses on Unity Environmental University, and starts with coordinates found on Google Maps (Fig. \ref{fig:UnityGoogleMaps}).
 
 \begin{figure}
@@ -663,7 +694,7 @@ For example, it is difficult to assess an AOI when it just pops up as a square:
 For the most part, you will find it much easier to use QGIS to visualize vector data over a base layer---as just one example, there is a QGIS plugin called ``BasemapTiles'' that offers several options for base layers.
 
 But it is also possible to fetch base layer data to create more information-rich maps in \textbf{R}.
-This section demonstrates how to fetch OpenStreetMap data as a background for the AOI using \texttt{OpenStreetMap::openmap}\footnote{\emph{OpenStreetMap} requires Java to be installed on your machine. If you don't have Java installed, you'll get an error such as ``\texttt{error:\ JAVA\_HOME\ cannot\ be\ determined\ from\ the\ Registry}''. If you get such an error, go install Jave from \url{https://java.com/en/download/manual.jsp} and come back.}.
+This section demonstrates how to fetch OpenStreetMap data as a background for the AOI with the \texttt{openmap} function from the \emph{OpenStreetMap}\footnote{\emph{OpenStreetMap} requires Java to be installed on your machine. If you don't have Java installed, you'll get an error such as ``\texttt{error:\ JAVA\_HOME\ cannot\ be\ determined\ from\ the\ Registry}''. If you get such an error, go install Jave from \url{https://java.com/en/download/manual.jsp} and come back.} package (Fellows and Stotz (\citeproc{ref-fellows2025}{2025})).
 
 \subsection{Tweak coordinates for request}\label{tweak-coordinates-for-request}
 
@@ -1358,7 +1389,7 @@ Even natural areas-heavy landscapes can include urban areas (towns or cities) an
 While it is possible your landscape does not have any urban areas to consider, it is worth taking a look.
 This script demonstrates how to query US Census Bureau data for your AOI.
 
-The \emph{tigris} package provides easy functions to import a variety of US Census Bureau geographical datasets---essentially the boundaries of administrative divisions relevant to the US Census---into your \textbf{R} environment.
+The \emph{tigris} package (Walker (\citeproc{ref-walker2026}{2026})) provides easy functions to import a variety of US Census Bureau geographical datasets---essentially the boundaries of administrative divisions relevant to the US Census---into your \textbf{R} environment.
 We'll focus on three here:
 
 \begin{Shaded}
@@ -1567,7 +1598,7 @@ While continuous data can be categorized---\emph{e.g.} Low, Medium, High---conti
 A common type of categorical raster data in landscape ecology is land cover classification.
 While there are numerous criteria and sources for land cover classifications, this example uses the \href{https://www.usgs.gov/centers/eros/science/annual-national-land-cover-database}{USGS National Land Cover Database} for the conterminous US.
 
-Land cover classifications from the National Land Cover Database can be retrieved with the \texttt{get\_nlcd} function from the \emph{FedData} package, which takes the AOI and returns a cropped \texttt{SpatRaster} object.
+Land cover classifications from the National Land Cover Database can be retrieved with the \texttt{get\_nlcd} function from the \emph{FedData} package (Bocinsky (\citeproc{ref-bocinsky2025}{2025})), which takes the AOI and returns a cropped \texttt{SpatRaster} object.
 \texttt{SpatRaster} is the native format of the \emph{terra} package, which is a good option for working with rasterized data in \textbf{R}.
 
 \begin{Shaded}
@@ -1922,7 +1953,7 @@ There is a \href{https://awesome-spectral-indices.github.io/awesome-spectral-ind
 Recall also from the course readings that there are several options for remotely-sensed imagery available; again, purely for example purposes (and to be consistent with the resolution of data used above), this script uses data from \href{https://science.nasa.gov/mission/landsat/}{NASA's Landsat program}.
 
 And finally, there are many ways to access remotely-sensed imagery, each with advantages and disadvantages that tend to become more or less important depending on the quirks of a specific project.
-The script here uses the \emph{rsi} package, which allows one to both (1) pull raw imagery from freely-available \href{https://stacspec.org/en}{SpatioTemporal Asset Catalogs} and (2) calculate common spectral indices.
+The script here uses the \emph{rsi} package (Mahoney), which allows one to both (1) pull raw imagery from freely-available \href{https://stacspec.org/en}{SpatioTemporal Asset Catalogs} and (2) calculate common spectral indices.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -2240,7 +2271,7 @@ Combine knowledge of relevant ecological processes (disturbances, habitat connec
 
 \chapter{Landscape Metrics}\label{landscape-metrics}
 
-This example uses the \texttt{landscapemetrics} package created by \citet{hesselbarth2019} for \textbf{R} to demonstrate several landscape metrics, through their calculation and visualization.
+This example uses the \texttt{landscapemetrics} package created by Hesselbarth et al. (\citeproc{ref-hesselbarth2019}{2019}) for \textbf{R} to demonstrate several landscape metrics, through their calculation and visualization.
 
 The \href{https://r-spatialecology.github.io/landscapemetrics/\#using-landscapemetrics}{\texttt{landscapemetrics} package help file} explains the structure of the included functions: All start with \texttt{lsm}; the second character specifies the level of analysis (\texttt{p} = patch, \texttt{c} = class, \texttt{l} = landscape); and the third part abbreviates the metric.
 
@@ -2293,7 +2324,7 @@ Decades ago, this difference evoked how rooks and the queen move on a chess boar
 \begin{quote}
 ``\ldots the cases, including diagonals and excluding diagonals, are \ldots{} referred to, by analogy with chess, as \emph{queen} and \emph{rook} cases, respectively.''
 
-\hfill --- \citet{freeman1953}
+\hfill --- Freeman (\citeproc{ref-freeman1953}{1953})
 \end{quote}
 
 The landscape ecology literature follows this convention, referring to 4-neighbor and 8-neighbor criteria for patchiness as rook's case and queen's case, respectively (Fig. \ref{fig:RookQueenExample}).
@@ -2707,7 +2738,7 @@ While \texttt{landscapemetrics} provides functions to calculate several measures
 \begin{quote}
 AI assumes that a class with the highest level of aggregation (AI = 1) is comprised of pixels sharing the most possible edges. A class whose pixels share no edges (completely disaggregated) has the lowest level of aggregation (AI = 0).
 
-\hfill --- \citet{he2000}
+\hfill --- He et al. (\citeproc{ref-he2000}{2000})
 \end{quote}
 
 Note that \texttt{lsm\_c\_ai} scales from 0 to 100 instead of 0-1:
@@ -2745,7 +2776,7 @@ A second shape metric to calculate is the Contiguity Index:
 \begin{quote}
 values increase, therefore, as patch contiguity, or connectedness, increases.
 
-\hfill --- \citet{lagro1991}
+\hfill --- {LaGro et al.} (\citeproc{ref-lagro1991}{1991})
 \end{quote}
 
 This index is calculated at the patch level, so the \texttt{\_mn} portion of this function indicates that it is returning the mean CI for each class:
@@ -3066,7 +3097,7 @@ Recall from last week's reading:
 
 \begin{quote}
 The size of a refuge patch influences its detectability and availability to different organisms and the number of individuals it can support, whilst patch shape determines the availability of core habitat uncompromised by edge effects.
-\hfill --- \citet{robinson2013}, p.~1325
+\hfill --- Robinson et al. (\citeproc{ref-robinson2013}{2013}), p.~1325
 \end{quote}
 
 The function \texttt{lsm\_p\_core} calculates \emph{core areas}---the area of a patch that isn't on ``the edge''.
@@ -3132,7 +3163,7 @@ When the edge margin is set to 30 m, only 125 of those 271 Mixed Forest patches 
 Increasing the edge margin to 90 m---effectively saying that a core area needs to be at least 3x farther away from the patch edge---reduces the number of Mixed Forest patches with core area to just 36.
 
 Recall that by swapping out the \texttt{c} for a \texttt{p} one can calculate patch-level metrics.
-Here, we calculate the Contiguity Index that was summarized to the class level above, and we add the Shape metric, which calculates patch complexity as a perimeter-area ratio (\citet{patton1975}).
+Here, we calculate the Contiguity Index that was summarized to the class level above, and we add the Shape metric, which calculates patch complexity as a perimeter-area ratio (Patton (\citeproc{ref-patton1975}{1975})).
 Since we are building a table, let's run the core area calculation, as well, this time with an edge depth set to 2 pixels, or 60 m:
 
 \begin{Shaded}
@@ -3455,6 +3486,53 @@ Compile weekly assignments into final written Landscape Action Plan (minimum 10-
 
 See Assignment in Canvas for specific intructions.
 
-\bibliography{resources.bib,packages.bib}
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-bocinsky2025}
+Bocinsky RK (2025) \href{https://doi.org/10.32614/CRAN.package.FedData}{{FedData}: Download geospatial data available from several federated data sources}
+
+\bibitem[\citeproctext]{ref-fellows2025}
+Fellows I, Stotz J-P (2025) \href{https://doi.org/10.32614/CRAN.package.OpenStreetMap}{{OpenStreetMap}: Access to open street map raster images}
+
+\bibitem[\citeproctext]{ref-freeman1953}
+Freeman G (1953) Spread of diseases in a rectangular plantation with vacancies. Biometrika 40:287--296
+
+\bibitem[\citeproctext]{ref-he2000}
+He HS, DeZonia BE, Mladenoff DJ (2000) An aggregation index {(AI)} to quantify spatial patterns of landscapes. Landscape Ecology 15:591--601
+
+\bibitem[\citeproctext]{ref-hernangomez2023}
+Hernangómez D (2023) Using the {tidyverse} with {terra} objects: The {tidyterra} package. Journal of Open Source Software 8:5751. \url{https://doi.org/10.21105/joss.05751}
+
+\bibitem[\citeproctext]{ref-hesselbarth2019}
+Hesselbarth MHK, Sciaini M, With KA, et al (2019) {landscapemetrics}: An open-source {R} tool to calculate landscape metrics. Ecography 42:1648--1657
+
+\bibitem[\citeproctext]{ref-hijmans2026}
+Hijmans RJ, Brown A, Barbosa AM, et al (2026) \href{https://doi.org/10.32614/CRAN.package.terra}{{terra}: Spatial data analysis}
+
+\bibitem[\citeproctext]{ref-lagro1991}
+{LaGro J et al} (1991) Assessing patch shape in landscape mosaics. Photogrammetric Engineering and Remote Sensing 57:285--293
+
+\bibitem[\citeproctext]{ref-rsi}
+Mahoney M \href{https://doi.org/10.5281/zenodo.10926857}{{rsi}: Efficiently retrieve and process satellite imagery}
+
+\bibitem[\citeproctext]{ref-padgham2017}
+Mark Padgham, Bob Rudis, Robin Lovelace, Maëlle Salmon (2017) Osmdata. Journal of Open Source Software 2:305. \url{https://doi.org/10.21105/joss.00305}
+
+\bibitem[\citeproctext]{ref-patton1975}
+Patton DR (1975) A diversity index for quantifying habitat "edge". Wildlife Society Bulletin 3:171--173
+
+\bibitem[\citeproctext]{ref-pebesma2018}
+Pebesma E (2018) {Simple Features for {R}: Standardized Support for Spatial Vector Data}. {The R Journal} 10:439--446. \url{https://doi.org/10.32614/RJ-2018-009}
+
+\bibitem[\citeproctext]{ref-robinson2013}
+Robinson NM, Leonard SW, Ritchie EG, et al (2013) Refuges for fauna in fire-prone landscapes: Their ecological function and importance. Journal of Applied Ecology 50:1321--1329
+
+\bibitem[\citeproctext]{ref-walker2026}
+Walker K (2026) \href{https://doi.org/10.32614/CRAN.package.tigris}{{tigris}: Load census {TIGER}/line shapefiles}
+
+\bibitem[\citeproctext]{ref-wickham2019}
+Wickham H, Averick M, Bryan J, et al (2019) Welcome to the {tidyverse}. Journal of Open Source Software 4:1686. \url{https://doi.org/10.21105/joss.01686}
+
+\end{CSLReferences}
 
 \end{document}

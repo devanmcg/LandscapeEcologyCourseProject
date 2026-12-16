@@ -1,53 +1,8 @@
---- 
-title: "Course Project Handbook"
-subtitle: "Script and worked examples of weekly assignments for the SNRM 610 course project"
-date: "Last compiled: `r Sys.Date()`"
-site: bookdown::bookdown_site
-output: 
-  bookdown::gitbook:
-    config:
-      toc:
-        collapse: section
-        scroll_highlight: true
-documentclass: book
-bibliography: [resources.bib, packages.bib]
-biblio-style: apalike
-link-citations: yes
-#github-repo: rstudio/bookdown-demo
-#description: "This is a minimal example of using the bookdown package to write a book. The output format for this example is bookdown::gitbook."
----
-
-# Introduction to the Course Project {- #intro}
-
-Placeholder
-
-
-## The Landscape Action Plan
-### Scenario
-### Key components
-### Final Deliverables
-## Getting started with **R**
-### Install required packages {#PackCheckChunk}
-### Syntax
-### R Markdown
-
-<!--chapter:end:index.Rmd-->
-
 # Adopt-a-Landscape {#AaL}
 
-```{r wk1_setup,include = TRUE, eval = TRUE, echo=FALSE}
-  knitr::opts_chunk$set(echo = TRUE, eval = TRUE, 
-                        message =FALSE, warning = FALSE,
-                        fig.align='center')
-```
 
-```{r wk1_loading, echo=FALSE}
-# Load packages 
-  pacman::p_load(tidyverse, sf, osmdata, OpenStreetMap)
-# Load data
-  aoi_sf <- st_read('./data/CourseProject.gpkg', 'AOI', quiet = TRUE)
-  load('./figures/osm.R')
-```
+
+
 
 ## Choosing your landscape
 
@@ -70,25 +25,28 @@ While you are free to focus on anywhere in the world, you will have to find your
 Unless you are experienced in finding and working with geospatial data, you are strongly advised to select a landscape in a CONUS state.
 
 The main priority is to select an *interesting landscape*---in this case, one that has a diversity of land ownership and/or land uses, ideally with a variety of conservation-focused land, whether parks, wildlife management areas, or any other public land. 
-Figure \@ref(fig:ThreeLandscapes) offers some examples of 'boring' and 'interesting' landscapes in terms of the course project.
+Figure \@ref(fig:ThreeLandscapes) offers some examples of "boring" and "interesting" landscapes in terms of the course project.
 
-```{r ThreeLandscapes, eval = TRUE, echo=FALSE, out.width="65%", fig.cap="Three Midwestern landscapes with variable potential for analysis in the course project. Buffalo Center, Iowa, is almost entirely surrounded by cropland and isn't a good example of patchines or heterogeneity. The area around Forest City, Iowa, has some patches of green in the croploand matrix. The area northeast of Bemidji, Minnesota, appears to have a mosaic of land ownership."}
-knitr::include_graphics('./figures/ThreeLandscapes.png')
-```
+<div class="figure" style="text-align: center">
+<img src="./figures/ThreeLandscapes.png" alt="Three Midwestern landscapes with variable potential for analysis in the course project. Buffalo Center, Iowa, is almost entirely surrounded by cropland and isn't a good example of patchines or heterogeneity. The area around Forest City, Iowa, has some patches of green in the croploand matrix. The area northeast of Bemidji, Minnesota, appears to have a mosaic of land ownership." width="65%" />
+<p class="caption">Three Midwestern landscapes with variable potential for analysis in the course project. Buffalo Center, Iowa, is almost entirely surrounded by cropland and isn't a good example of patchines or heterogeneity. The area around Forest City, Iowa, has some patches of green in the croploand matrix. The area northeast of Bemidji, Minnesota, appears to have a mosaic of land ownership.</p>
+</div>
 
 ## Create an AOI from a point 
 
-To create an AOI from a single point, one can either begin with known coordinates or use the *osmdata* package.
+To create an AOI from a single point, one can either begin with known coordinates or use the *osmdata* package (@padgham2017).
 The example course project focuses on Unity Environmental University, and starts with coordinates found on Google Maps (Fig. \@ref(fig:UnityGoogleMaps)). 
 
-```{r UnityGoogleMaps, echo=FALSE, out.width="75%", fig.cap="After right-clicking on the pin--or in this case, very near it--Google Maps gives the coordinates in WGS 84 format (EPSG:4326)."}
-knitr::include_graphics('./figures/UnityGoogleMaps.png')
-```
+<div class="figure" style="text-align: center">
+<img src="./figures/UnityGoogleMaps.png" alt="After right-clicking on the pin--or in this case, very near it--Google Maps gives the coordinates in WGS 84 format (EPSG:4326)." width="75%" />
+<p class="caption">After right-clicking on the pin--or in this case, very near it--Google Maps gives the coordinates in WGS 84 format (EPSG:4326).</p>
+</div>
 
 As always, the first step in beginning an **R** session is to load the required packages. 
 After restarting **R**, always make sure you have all the necessary packages loaded; remember, the full list of required packages are in the [package-checking chunk](#PackCheckChunk) above.
 
-```{r wk1_packages}
+
+``` r
 # Load required packages:
   pacman::p_load(tidyverse, sf, osmdata, OpenStreetMap)
 ```
@@ -99,21 +57,23 @@ The example uses 5000 meters (5 km $\approx$ 3.1 mi).
 You might find that you want to use a larger buffer to create a more extensive AOI, in which case, you can repeat these steps after adjusting the value assigned here to `buff`. 
 Considerations for adjusting this value for your landscape are discussed below.
 
-```{r eval = FALSE}
+
+``` r
 # Define buffer size:
   buff = 5000   # 5km/3.1 mi buffer around point locations
 ```
 
 ### AOI from known point coordinates 
 
-```{r, eval=FALSE}
-# If one knows the coordinates, create AOI from point
+
+``` r
+# If one knows the coordinates, create AOI from point (coords unique to example)
   unity_pt <-
     c(-70.25754, 43.905648) %>% # Known coordinates as Longitude, Latitude
     st_point() %>%  # convert coords to simple feature (sf) with point geometry
     st_sfc(crs = "EPSG:4326") %>%   # define original CRS for simple feasure
     st_transform(3857) %>%          # Convert CRS in degrees to CRS in meters
-    st_buffer(buff) 
+    st_buffer(buff)                 # Buffer the point by 'buff' meters
 ```
 
 ### AOI from a place-name lookup 
@@ -123,10 +83,11 @@ Because these exercises rely primarily on `sf` objects whenever possible, the fo
 But the returned polygon can vary in size--the one for Unity's campus is very small. 
 To ensure consistent output from these two alternative approaches to AOI creation, this script generalizes this process for any sized polygon by extracting and proceeding with a point determined as the centroid of the polygon:
 
-```{r eval = FALSE}
+
+``` r
 # No coords? No prob: osmdata package facilitates look-up by name
   unity_osm <-  
-    getbb(place_name = 'Unity Environmental University', 
+    getbb(place_name = 'Unity Environmental University', # unique to example
           format_out = "sf_polygon") %>%
       st_transform(3857) %>%
       st_centroid() %>%
@@ -135,11 +96,12 @@ To ensure consistent output from these two alternative approaches to AOI creatio
  
 ### Circular AOI as square 
 
-Buffering around points generates a circle. 
+Buffering around a point generates a circle. 
 AOIs are often angular, which is more compatible with raster data. 
 Convert circular AOIs to squares by redefining the AOI from the bounding box of the buffer circle (maximum spatial extent of the feature in X and Y dimensions): 
 
-```{r eval = FALSE}
+
+``` r
 # Select accordingly based on how you defined the initial point
   # If you created your sf point feature with known coordinates:
     aoi_sf <-   
@@ -162,16 +124,23 @@ The following script works through each.
 
 To find the coordinates of a polygon's center point, use `st_centroid()` followed by `st_coordinates()`:
 
-```{r}
+
+``` r
 aoi_sf %>%
   st_centroid() %>%
   st_coordinates()
 ```
 
+```
+##             X       Y
+## [1,] -7821017 5450853
+```
+
 While a meters-based CRS is essential for most analyses, the coordinates aren't intuitive with respect to latitude and longitude in degrees. 
 Let's re-project: 
 
-```{r}
+
+``` r
 cent <-
   aoi_sf %>%
     st_transform(4326) %>%
@@ -179,47 +148,85 @@ cent <-
     st_coordinates() %>%
     round(2)
 cent
-``` 
+```
+
+```
+##           X     Y
+## [1,] -70.26 43.91
+```
 
 Area is easily calculated with `st_area`, but watch out, it defaults to square meters and ought to be converted to something more useful, like square kilometers:
 
-```{r}
+
+``` r
 SqKm <- 
   aoi_sf %>%
-    st_area() * 1e-6 
+    st_area() * 1e-6 # arithmetic for sq meters to sq kilometers
 as.numeric(SqKm)
+```
+
+```
+## [1] 100.266
 ```
 
 To calculate the spatial extent of the AOI, first find the corners of the *bounding box*---the smallest rectangle that encloses all features in the layer---with `st_bbox`:
 
-```{r}
+
+``` r
 bb <-
   aoi_sf %>%
     st_bbox()
 bb
 ```
 
+```
+##     xmin     ymin     xmax     ymax 
+## -7826022  5445845 -7816011  5455861
+```
+
 When in a meters-based CRS, distance is simply the difference of the extreme coordinates. 
 To clean it up a bit, convert meters to kilometers: 
 
-```{r}
+
+``` r
 ew = bb[4] - bb[2]
 ns = bb[3] - bb[1]
-tibble(`East-West` = ew*0.001, 
-       `North-South` = ns*0.001) %>%
+# use tibble to create a tidy table from scratch
+tibble(EastWest = ew*0.001, # arithmetic for m to km
+       NorthSouth = ns*0.001) %>%
   round(1) 
+```
+
+```
+## # A tibble: 1 × 2
+##   EastWest NorthSouth
+##      <dbl>      <dbl>
+## 1       10         10
 ```
 
 One can build a neat little table that contains all of this information: 
 
-```{r tab.cap="Basic descriptive statistics of the AOI."}
+
+``` r
+# Enclose a column name with ` ` to include spaces and characters like ( )
 tibble(`Centroid (deg Long Lat) ` = paste0(cent[1], ', ', cent[2]), 
        `Area (Sq Km)` = as.numeric(SqKm %>% round(1)), 
        `East-West (km)` = round(ew*0.001, 1), 
        `North-South (km)` = round(ns*0.001, 1)) %>%
-  t() %>%
+  t() %>% # transpose (flip) columns to rows
   knitr::kable()
 ```
+
+
+
+Table: Basic descriptive statistics of the AOI.
+
+|                        |              |
+|:-----------------------|:-------------|
+|Centroid (deg Long Lat) |-70.26, 43.91 |
+|Area (Sq Km)            |100.3         |
+|East-West (km)          |10            |
+|North-South (km)        |10            |
 
 ### Write AOI to Geopackage on disk
 
@@ -236,7 +243,8 @@ However, the script will use the (more convenient) geopackage format:
 |Layer-specific and variable CRS      |    No             |   Yes               |
 
 
-```{r eval=FALSE}
+
+``` r
 # Create a Geopackage called CourseProject in the current working directory.
 # Add aoi_sf as a polygon feature as layer called AOI
   st_write(aoi_sf, './CourseProject.gpkg', 'AOI')
@@ -247,36 +255,52 @@ However, the script will use the (more convenient) geopackage format:
 One of the main drawbacks of using **R** as a GIS is the lack of base imagery when viewing data using standard plot devices. 
 For example, it is difficult to assess an AOI when it just pops up as a square:
 
-```{r, out.width="50%", fig.cap="The square AOI as it appears when plotted."}
+
+``` r
 ggplot() + theme_bw() +
   geom_sf(data = aoi_sf)
 ```
 
+<div class="figure" style="text-align: center">
+<img src="01-AdoptALandscape_files/figure-html/unnamed-chunk-11-1.png" alt="The square AOI as it appears when plotted." width="50%" />
+<p class="caption">The square AOI as it appears when plotted.</p>
+</div>
+
 For the most part, you will find it much easier to use QGIS to visualize vector data over a base layer---as just one example, there is a QGIS plugin called "BasemapTiles" that offers several options for base layers.
 
 But it is also possible to fetch base layer data to create more information-rich maps in **R**. 
-This section demonstrates how to fetch OpenStreetMap data as a background for the AOI using `OpenStreetMap::openmap`^[Note: *OpenStreetMap* requires Java to be installed on your machine. If you don't have Java installed, you'll get an error such as "`error: JAVA_HOME cannot be determined from the Registry`". If you get such an error, go install Jave from [https://java.com/en/download/manual.jsp](https://java.com/en/download/manual.jsp) and come back.]. 
+This section demonstrates how to fetch OpenStreetMap data as a background for the AOI with the `openmap` function from the *OpenStreetMap*^[*OpenStreetMap* requires Java to be installed on your machine. If you don't have Java installed, you'll get an error such as "`error: JAVA_HOME cannot be determined from the Registry`". If you get such an error, go install Jave from [https://java.com/en/download/manual.jsp](https://java.com/en/download/manual.jsp) and come back.] package (@fellows2025). 
 
 ### Tweak coordinates for request
 
 Purely for aesthetic reasons, let's first put a buffer around the AOI so we can see better where it sits on the map---and what it excludes from the landscape. 
 This script bumps the bounding box out 2km from the AOI and returns the coordinates of the upper left and lower right corners:
 
-```{r}
+
+``` r
 aoi_sf %>%
     st_buffer(2000) %>%
     st_transform(4326) %>%
     st_bbox()
 ```
 
+```
+##      xmin      ymin      xmax      ymax 
+## -70.32032  43.86028 -70.19446  43.95099
+```
+
 Identifying which coordinates define upper left and lower right can be tricky. 
 Create an object for each, defined as such. 
 Note that to get a nice fit between your AOI and the map data that are pulled down from OpenStreetMap might take some tweaking of the tenths and hundreths of the coordinates; you'll need to play around with that on your own for your AOI.
 
-```{r, eval = FALSE} 
+
+``` r
 # This might take some tweaking and re-running to get really nice:
   ul = c(43.985, -70.32)   # Y max, X min
   lr = c(43.815, -70.20)   # Y min, X max
+# NOTE: These values are unique to the example! 
+# Your landscape will have different values. 
+# You cannot copy-paste this chunk without editing to complete your assignment.
 ```
 
 *As you tweak, remember that since the earth is squished and not a perfect sphere, degrees are not the same size in both dimensions. Latitude (Y coordinates) are more sensitive, so use thousandths. Hundreths are often sufficient for longitude (X coordinates).*
@@ -289,7 +313,8 @@ Define paramters for desired output and request map tiles via `OpenStreetMap::op
 10 is about as small as you probably want to go; by 15, you'll probably be waiting a long time for the data to download. 
 * `type` defines the format of the base map. Run `?openmap` to see your options, and try them out.
 
-```{r eval=FALSE}
+
+``` r
 osm <- openmap(ul,
                lr,
                zoom = 13,    # level of detail. Larger = slower
@@ -301,24 +326,28 @@ osm <- openmap(ul,
 
 View the output (Fig. \@ref(fig:UnityOSM)): 
 
-```{r eval=FALSE}
+
+``` r
 plot(osm)
 ```
 
-```{r UnityOSM, echo=FALSE, out.width="90%", fig.cap="OpenStreetMap base layer for landscape around Unity Environmental University."}
-knitr::include_graphics('./figures/UnityOSM.png')
-```
+<div class="figure" style="text-align: center">
+<img src="./figures/UnityOSM.png" alt="OpenStreetMap base layer for landscape around Unity Environmental University." width="90%" />
+<p class="caption">OpenStreetMap base layer for landscape around Unity Environmental University.</p>
+</div>
 
 Next, overlay the AOI. 
 This instance of `plot` will add object to the active plot device (Fig. \@ref(fig:UnityAOI)).
 
-```{r eval=FALSE}
+
+``` r
 plot(aoi_sf, add = TRUE, lwd = 2)
 ```
 
-```{r UnityAOI, echo=FALSE, out.width="90%", fig.cap="The AOI over the OpenStreetMap base layer for landscape around Unity Environmental University."}
-knitr::include_graphics('./figures/UnityAOI.png')
-```
+<div class="figure" style="text-align: center">
+<img src="./figures/UnityAOI.png" alt="The AOI over the OpenStreetMap base layer for landscape around Unity Environmental University." width="90%" />
+<p class="caption">The AOI over the OpenStreetMap base layer for landscape around Unity Environmental University.</p>
+</div>
 
 This is the image you need to complete the Week 1 assignment. 
 If you are not using R Markdown to build your document for submission, you can save the map from R Studio: right-click on the plot and select "Save image as..." or use the Export menu in the plot view panel.
@@ -336,94 +365,3 @@ After you've viewed your AOI over a base map, determine if you ought to make adj
 Remember, you want an interesting landscape with different types of land uses, ownership, and features (Fig. \@ref(fig:ThreeLandscapes)). 
 If you zoom in on your landscape and the basemap doesn't show any green or brown features, you will likely struggle to complete the course project. 
 If this is the case, consider increasing the spatial extent, scooting your AOI a bit to capture a more interesting chunk of that area, or select a whole new area entirely. 
-
-<!--chapter:end:01-AdoptALandscape.Rmd-->
-
-
-# Vector data: Protected lands ownership {#VecDat}
-
-Placeholder
-
-
-## Fetch and process PAD-US data
-## Summarize land tenure
-### View and clean data
-### Summarize land ownership
-
-<!--chapter:end:02-VectorData.Rmd-->
-
-
-# Raster data: Categorical and continuous vegetation data
-
-Placeholder
-
-
-## Categorical land cover data
-### Summarize land cover
-### Combine raster and vector data
-## Continuous environmental data 
-### Fetch Landsat multispectral data 
-### Calculate vegetation index 
-### Apply continuous data 
-
-<!--chapter:end:03-RasterData.Rmd-->
-
-# Identify, describe IAPs
-
-For this week's assignment, you will conduct Internet research on important entities (Interested and Affected Parties, or IAPs) in your landscape and submit a report summarizing who they are; what their footprint is in the landscape (physically, economically, culturally, politically, etc); and what you have learned about their objectives, perspectives, and concerns from natural resource management, sustainability, and conservation perspectives.
-
-Such entities might include: 
-
-* Large landowners 
-* Major organizations 
-* Municipalities
-* Schools or universities
-
-To identify these entities, start with the PAD-US database and scrutinize places identified in services like OpenStreetMap. 
-Search for these entities on the Internet. 
-If there is a municipality in your landscape or nearby, you can research the municipality, find a local newspaper online, etc. 
-
-Using the landscape around Unity Environmental University as an example, two interesting IAPs include:
-
-* The Royal River Conservation Trust, which owns several tracts in the landscape. They appear to be an engaging partner. 
-[Their website](https://www.rrct.org/) gives their mission and even their strategic plan.
-
-* Recall there was a sliver of land belonging to a larger chunk of forest owned by the University of Maine Foundation. An Internet search suggests that this tract might be one of the 23 Green Endowment Lands that fall under the University of Maine's [https://forest.umaine.edu/university-forests/](University Forests).
-
-<!--chapter:end:04-IAP.Rmd-->
-
-# Key processes and issues
-
-Combine knowledge of relevant ecological processes (disturbances, habitat connectivity, etc) from course readings with your own research into Interested and Affected Parties in your landscape to identify key ecological processes and potential conservation issues in your landscape.
-
-<!--chapter:end:05-KeyProcessesIssues.Rmd-->
-
-
-# Landscape Metrics
-
-Placeholder
-
-
-## Getting started
-## Landscape-level metrics
-## Class-level metrics 
-### Summary statistics
-### Aggregation Index
-## Patch-level metrics 
-### Summarizing patch number and area
-### Evaluating patch configuration 
-
-<!--chapter:end:06-LandscapeMetrics.Rmd-->
-
-# Submit Landscape Action Plan
-
-Compile weekly assignments into final written Landscape Action Plan (minimum 10-12 pages).
-
-<!--chapter:end:07-WrittenLAP.Rmd-->
-
-# Landscape Action Plan presentation
-
-Create and share a narrated presentation of your Landscape Action Plan for review by your course peers.
-
-<!--chapter:end:08-FinalPresentation.Rmd-->
-

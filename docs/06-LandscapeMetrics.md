@@ -655,7 +655,7 @@ mef_p_stats %>%
   facet_wrap(~Class)
 ```
 
-<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-23-1.png" alt="" width="672" />
+![](06-LandscapeMetrics_files/figure-epub3/unnamed-chunk-23-1.png)<!-- -->
 
 Indeed, both forest types have many small patches. 
 Neither have many patches larger than about 50 ha, and all Evergreen Forest patches are less than 100 ha while Mixed Forest has a few patches larger than 100 ha. 
@@ -690,7 +690,7 @@ ggplot() + theme_void(18) +
 ```
 
 <div class="figure">
-<img src="06-LandscapeMetrics_files/figure-html/ViewPatches-1.png" alt="Patches of two forest types identified by the `lsm_p_area` function." width="672" />
+<img src="06-LandscapeMetrics_files/figure-epub3/ViewPatches-1.png" alt="Patches of two forest types identified by the `lsm_p_area` function."  />
 <p class="caption">(\#fig:ViewPatches)Patches of two forest types identified by the `lsm_p_area` function.</p>
 </div>
 
@@ -877,7 +877,7 @@ ggplot() + theme_void(18) +
         legend.title = element_blank())
 ```
 
-<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-27-1.png" alt="" width="672" />
+![](06-LandscapeMetrics_files/figure-epub3/unnamed-chunk-27-1.png)<!-- -->
 
 Now we can see some of the patterns summarized in Table \@ref(tab:ForCore)---lots of small patches, several large ones. 
 
@@ -912,7 +912,7 @@ We can filter the patch raster by `patchID` to plot only the patches with the la
   plot(legend = F)
 ```
 
-<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-28-1.png" alt="" width="672" />
+![](06-LandscapeMetrics_files/figure-epub3/unnamed-chunk-28-1.png)<!-- -->
 
 Raster data can be tricky to manipulate. 
 Now that the data aren't terribly large, it is safe to convert to vector data, which are often a lot easier to plot and wrangle. 
@@ -943,7 +943,7 @@ Combine the `merge` and `get_patches` functions to extract the patch data for th
 ```
 
 <div class="figure">
-<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-29-1.png" alt="The patches with the largest core area in each of two dominant forest types in the landscape around Unity Environmental University." width="672" />
+<img src="06-LandscapeMetrics_files/figure-epub3/unnamed-chunk-29-1.png" alt="The patches with the largest core area in each of two dominant forest types in the landscape around Unity Environmental University."  />
 <p class="caption">(\#fig:unnamed-chunk-29)The patches with the largest core area in each of two dominant forest types in the landscape around Unity Environmental University.</p>
 </div>
 
@@ -965,7 +965,7 @@ ggplot() + theme_void(14) +
 ```
 
 <div class="figure">
-<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-30-1.png" alt="All PAD-US tracts and the largest patches of two dominant forest types in the AOI." width="672" />
+<img src="06-LandscapeMetrics_files/figure-epub3/unnamed-chunk-30-1.png" alt="All PAD-US tracts and the largest patches of two dominant forest types in the AOI."  />
 <p class="caption">(\#fig:unnamed-chunk-30)All PAD-US tracts and the largest patches of two dominant forest types in the AOI.</p>
 </div>
 
@@ -988,7 +988,7 @@ One can use GIS functions to zoom in and learn more by combining with the PAD-US
 ```
 
 <div class="figure">
-<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-31-1.png" alt="Tracts identified in the PAD-US dataset that overlay the largest patch of Mixed Forest in the landscape around Unity Environmental University." width="672" />
+<img src="06-LandscapeMetrics_files/figure-epub3/unnamed-chunk-31-1.png" alt="Tracts identified in the PAD-US dataset that overlay the largest patch of Mixed Forest in the landscape around Unity Environmental University."  />
 <p class="caption">(\#fig:unnamed-chunk-31)Tracts identified in the PAD-US dataset that overlay the largest patch of Mixed Forest in the landscape around Unity Environmental University.</p>
 </div>
 

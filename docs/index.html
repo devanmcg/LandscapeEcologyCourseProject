@@ -158,7 +158,7 @@ div.csl-indent {
       <nav role="navigation">
 
 <ul class="summary">
-<li><a href="./">SNRM 610 Landscape Ecology</a></li>
+<li><a href="./">Landscape Ecology</a></li>
 
 <li class="divider"></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introduction to the Course Project</a>
@@ -262,8 +262,8 @@ div.csl-indent {
             <section class="normal" id="section-">
 <div id="header">
 <h1 class="title">Landscape Ecology Course Project Handbook</h1>
-<h2 class="subtitle"><em>Script and worked examples of weekly assignments for the SNRM 610 course project</em></h2>
-<p class="date"><em>Last compiled: 2026-12-15</em></p>
+<h2 class="subtitle"><em>Script and worked examples of weekly assignments for the course project</em></h2>
+<p class="date"><em>Last compiled: 2026-12-16</em></p>
 </div>
 <div id="intro" class="section level1 unnumbered hasAnchor">
 <h1>Introduction to the Course Project<a href="index.html#intro" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -350,11 +350,11 @@ You might have issues with specific dependencies or software version mis-matches
 <p>The <strong>R</strong> script for the worked examples is written in <code>tidy</code> format, generally following the <a href="https://style.tidyverse.org/">tidyverse style guide</a>.
 This means a heavy reliance on</p>
 <ul>
-<li>Data wrangling with <code>dplyr</code> verbs and those of other standard <code>tidyverse</code> packages</li>
+<li>Data wrangling with <code>dplyr</code> verbs and those of other standard <code>tidyverse</code> packages (<span class="citation">Wickham et al. (<a href="#ref-wickham2019">2019</a>)</span>)</li>
 <li><code>ggplot2</code> for visualization</li>
 <li><a href="https://style.tidyverse.org/pipes.html">Pipes</a>! These continue to use the <code>%&gt;%</code> operator and occassionally the <code>.</code> convention, which is not supported by the more modern <code>|&gt;</code> pipe operator; alter pipe operators at your own risk. <span class="math inline">\(\dagger\)</span></li>
-<li>The <a href="https://r-spatial.github.io/sf/">simple features (<code>sf</code>)</a> package for geospatial data in vector format</li>
-<li>Raster data are handled with <a href="https://rspatial.github.io/terra/index.html"><code>terra</code></a> supported by <a href="https://dieghernan.github.io/tidyterra/"><code>tidyterra</code></a></li>
+<li>The <a href="https://r-spatial.github.io/sf/">simple features (<code>sf</code>)</a> (<span class="citation">Pebesma (<a href="#ref-pebesma2018">2018</a>)</span>) package for geospatial data in vector format</li>
+<li>Raster data are handled with <a href="https://rspatial.github.io/terra/index.html"><code>terra</code></a> (<span class="citation">Hijmans et al. (<a href="#ref-hijmans2026">2026</a>)</span>) supported by <a href="https://dieghernan.github.io/tidyterra/"><code>tidyterra</code></a> (<span class="citation">Hernangómez (<a href="#ref-hernangomez2023">2023</a>)</span>)</li>
 </ul>
 <p>If you already do a lot of work in <strong>R</strong> and have your own preferences—<em>e.g.</em> <code>stars</code> vs <code>terra</code>—you are certainly not required to write your code as above or use these specific packages.
 But for those less familiar with <strong>R</strong>, the script provided will require only minimal modification for you to complete the tasks required for weekly assignments and the course project.</p>
@@ -392,6 +392,21 @@ Examples include (unfortunately hyperlinks to code chunks might not work):</p>
 Always copy-paste with care and critical thought.
 <em>If you are trying to apply script from this example to your landscape and get an error and/or crazy output, check that there isn’t a value or name you need to manually adjust.</em></p>
 
+</div>
+</div>
+<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-hernangomez2023" class="csl-entry">
+Hernangómez D (2023) Using the <span class="nocase">tidyverse</span> with <span class="nocase">terra</span> objects: The <span class="nocase">tidyterra</span> package. Journal of Open Source Software 8:5751. <a href="https://doi.org/10.21105/joss.05751">https://doi.org/10.21105/joss.05751</a>
+</div>
+<div id="ref-hijmans2026" class="csl-entry">
+Hijmans RJ, Brown A, Barbosa AM, et al (2026) <a href="https://doi.org/10.32614/CRAN.package.terra"><span class="nocase">terra</span>: Spatial data analysis</a>
+</div>
+<div id="ref-pebesma2018" class="csl-entry">
+Pebesma E (2018) <span class="nocase">Simple Features for <span>R</span>: Standardized Support for Spatial Vector Data</span>. <span>The R Journal</span> 10:439–446. <a href="https://doi.org/10.32614/RJ-2018-009">https://doi.org/10.32614/RJ-2018-009</a>
+</div>
+<div id="ref-wickham2019" class="csl-entry">
+Wickham H, Averick M, Bryan J, et al (2019) Welcome to the <span class="nocase">tidyverse</span>. Journal of Open Source Software 4:1686. <a href="https://doi.org/10.21105/joss.01686">https://doi.org/10.21105/joss.01686</a>
 </div>
 </div>
             </section>
@@ -442,7 +457,7 @@ gitbook.start({
     "link": null,
     "text": null
   },
-  "download": ["SNRM610CourseProject.pdf", "SNRM610CourseProject.epub"],
+  "download": ["CourseProjectHandbook.pdf", "CourseProjectHandbook.epub"],
   "search": {
     "engine": "fuse",
     "options": null

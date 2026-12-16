@@ -27,7 +27,7 @@ options(dplyr.summarise.inform = FALSE)
 A common type of categorical raster data in landscape ecology is land cover classification. 
 While there are numerous criteria and sources for land cover classifications, this example uses the [USGS National Land Cover Database](https://www.usgs.gov/centers/eros/science/annual-national-land-cover-database) for the conterminous US.
 
-Land cover classifications from the National Land Cover Database can be retrieved with the `get_nlcd` function from the *FedData* package, which takes the AOI and returns a cropped `SpatRaster` object. 
+Land cover classifications from the National Land Cover Database can be retrieved with the `get_nlcd` function from the *FedData* package (@bocinsky2025), which takes the AOI and returns a cropped `SpatRaster` object. 
 `SpatRaster` is the native format of the *terra* package, which is a good option for working with rasterized data in **R**.
 
 ```{r eval=FALSE}
@@ -244,7 +244,7 @@ There is a [vast array of spectral indices](https://awesome-spectral-indices.git
 Recall also from the course readings that there are several options for remotely-sensed imagery available; again, purely for example purposes (and to be consistent with the resolution of data used above), this script uses data from [NASA's Landsat program](https://science.nasa.gov/mission/landsat/). 
 
 And finally, there are many ways to access remotely-sensed imagery, each with advantages and disadvantages that tend to become more or less important depending on the quirks of a specific project.
-The script here uses the *rsi* package, which allows one to both (1) pull raw imagery from freely-available [SpatioTemporal Asset Catalogs](https://stacspec.org/en) and (2) calculate common spectral indices.  
+The script here uses the *rsi* package (@rsi), which allows one to both (1) pull raw imagery from freely-available [SpatioTemporal Asset Catalogs](https://stacspec.org/en) and (2) calculate common spectral indices.  
 
 ```{r eval = FALSE}
 # Load Remote Sensing Imagery package

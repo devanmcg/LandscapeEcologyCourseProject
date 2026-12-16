@@ -21,7 +21,7 @@ While continuous data can be categorized---*e.g.* Low, Medium, High---continuous
 A common type of categorical raster data in landscape ecology is land cover classification. 
 While there are numerous criteria and sources for land cover classifications, this example uses the [USGS National Land Cover Database](https://www.usgs.gov/centers/eros/science/annual-national-land-cover-database) for the conterminous US.
 
-Land cover classifications from the National Land Cover Database can be retrieved with the `get_nlcd` function from the *FedData* package, which takes the AOI and returns a cropped `SpatRaster` object. 
+Land cover classifications from the National Land Cover Database can be retrieved with the `get_nlcd` function from the *FedData* package (@bocinsky2025), which takes the AOI and returns a cropped `SpatRaster` object. 
 `SpatRaster` is the native format of the *terra* package, which is a good option for working with rasterized data in **R**.
 
 
@@ -48,7 +48,7 @@ plot(lc_sr)
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-html/lcaoiplot-1.png" alt="Land cover data for the AOI from the National Land Cover Database plotted with the base plot function. Note that the default CRS for the NLCD gives this plot a major rotation to align data from the extreme east of the country (Maine) with North in a map projection centered over the US." width="672" />
+<img src="03-RasterData_files/figure-epub3/lcaoiplot-1.png" alt="Land cover data for the AOI from the National Land Cover Database plotted with the base plot function. Note that the default CRS for the NLCD gives this plot a major rotation to align data from the extreme east of the country (Maine) with North in a map projection centered over the US."  />
 <p class="caption">(\#fig:lcaoiplot)Land cover data for the AOI from the National Land Cover Database plotted with the base plot function. Note that the default CRS for the NLCD gives this plot a major rotation to align data from the extreme east of the country (Maine) with North in a map projection centered over the US.</p>
 </div>
       
@@ -64,7 +64,7 @@ ggplot() + theme_void() +
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-html/lcaoigg-1.png" alt="Land cover data for the AOI from the National Land Cover Database plotted with a tidyterra geom. Note the projection correction and the AOI overlay (dark outline)." width="672" />
+<img src="03-RasterData_files/figure-epub3/lcaoigg-1.png" alt="Land cover data for the AOI from the National Land Cover Database plotted with a tidyterra geom. Note the projection correction and the AOI overlay (dark outline)."  />
 <p class="caption">(\#fig:lcaoigg)Land cover data for the AOI from the National Land Cover Database plotted with a tidyterra geom. Note the projection correction and the AOI overlay (dark outline).</p>
 </div>
 
@@ -88,7 +88,7 @@ lc_sf %>%
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-html/lcaoivec-1.png" alt="Land cover data converted from raster to vector and plotted with geom\_sf." width="672" />
+<img src="03-RasterData_files/figure-epub3/lcaoivec-1.png" alt="Land cover data converted from raster to vector and plotted with geom\_sf."  />
 <p class="caption">(\#fig:lcaoivec)Land cover data converted from raster to vector and plotted with geom\_sf.</p>
 </div>
 
@@ -175,7 +175,7 @@ ggplot() + theme_void() +
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-html/PinelandLC-1.png" alt="Map of land cover classifications for Pineland Public Land, a state park near Unity Environmental University." width="672" />
+<img src="03-RasterData_files/figure-epub3/PinelandLC-1.png" alt="Map of land cover classifications for Pineland Public Land, a state park near Unity Environmental University."  />
 <p class="caption">(\#fig:PinelandLC)Map of land cover classifications for Pineland Public Land, a state park near Unity Environmental University.</p>
 </div>
 
@@ -250,7 +250,7 @@ pacman::p_load(spatialEco) # provides sf_dissolve() shortcut function
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-html/unnamed-chunk-5-1.png" alt="Land cover classifications for two conservation areas near Unity Environmental University: Pineland state park, and the Pisgah Hill private/NGO nature reserve." width="672" />
+<img src="03-RasterData_files/figure-epub3/unnamed-chunk-5-1.png" alt="Land cover classifications for two conservation areas near Unity Environmental University: Pineland state park, and the Pisgah Hill private/NGO nature reserve."  />
 <p class="caption">(\#fig:unnamed-chunk-5)Land cover classifications for two conservation areas near Unity Environmental University: Pineland state park, and the Pisgah Hill private/NGO nature reserve.</p>
 </div>
 
@@ -310,7 +310,7 @@ Here the proportions of each landscape are calculated and presented as a bar gra
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-html/PropBarGraph-1.png" alt="Proportion of two conservation areas near Unity Environmental University assigned to four land cover types in the NLCD." width="576" />
+<img src="03-RasterData_files/figure-epub3/PropBarGraph-1.png" alt="Proportion of two conservation areas near Unity Environmental University assigned to four land cover types in the NLCD."  />
 <p class="caption">(\#fig:PropBarGraph)Proportion of two conservation areas near Unity Environmental University assigned to four land cover types in the NLCD.</p>
 </div>
 
@@ -324,7 +324,7 @@ There is a [vast array of spectral indices](https://awesome-spectral-indices.git
 Recall also from the course readings that there are several options for remotely-sensed imagery available; again, purely for example purposes (and to be consistent with the resolution of data used above), this script uses data from [NASA's Landsat program](https://science.nasa.gov/mission/landsat/). 
 
 And finally, there are many ways to access remotely-sensed imagery, each with advantages and disadvantages that tend to become more or less important depending on the quirks of a specific project.
-The script here uses the *rsi* package, which allows one to both (1) pull raw imagery from freely-available [SpatioTemporal Asset Catalogs](https://stacspec.org/en) and (2) calculate common spectral indices.  
+The script here uses the *rsi* package (@rsi), which allows one to both (1) pull raw imagery from freely-available [SpatioTemporal Asset Catalogs](https://stacspec.org/en) and (2) calculate common spectral indices.  
 
 
 ``` r
@@ -453,7 +453,7 @@ When multiple layers are stored in a single spatRaster object, `plot` automatica
   plot(ndvi)
 ```
 
-<img src="03-RasterData_files/figure-html/unnamed-chunk-12-1.png" alt="" width="672" />
+![](03-RasterData_files/figure-epub3/unnamed-chunk-12-1.png)<!-- -->
 
 These NDVI data are what we ultimately wanted; while data so far have been stashed in the temp folder, now we can properly write the multi-layer NDVI raster to the local disk: 
 
@@ -492,7 +492,7 @@ pp_lc %>%
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-html/CatLandClassesGG-1.png" alt="Categorical land cover classifications for two conservation areas near Unity Environmental University." width="576" />
+<img src="03-RasterData_files/figure-epub3/CatLandClassesGG-1.png" alt="Categorical land cover classifications for two conservation areas near Unity Environmental University."  />
 <p class="caption">(\#fig:CatLandClassesGG)Categorical land cover classifications for two conservation areas near Unity Environmental University.</p>
 </div>
 
@@ -565,7 +565,7 @@ pp_lc_sum %>%
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-html/NDVItypes-1.png" alt="Seasonal trends in NDVI values for three forest types in two conservation areas near Unity Environmental University." width="768" />
+<img src="03-RasterData_files/figure-epub3/NDVItypes-1.png" alt="Seasonal trends in NDVI values for three forest types in two conservation areas near Unity Environmental University."  />
 <p class="caption">(\#fig:NDVItypes)Seasonal trends in NDVI values for three forest types in two conservation areas near Unity Environmental University.</p>
 </div>
 
